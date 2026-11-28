@@ -69,6 +69,11 @@ export default function QuantityBreaksGuidePage() {
         </Link>, including when Shopify’s own Buy X Get Y discount is enough.
       </p>
       <p>
+        <Link href="/resources/shopify-tiered-discounts">
+          Build tiers with Shopify’s own discounts or an app
+        </Link>, with spend tiers and a boundary test path.
+      </p>
+      <p>
         <Link href={quantityBreaksVideo.path}>
           Watch the Shopify quantity breaks tutorial
         </Link>{" "}({quantityBreaksVideo.runtime}, English captions) to see a

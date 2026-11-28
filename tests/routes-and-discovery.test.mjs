@@ -36,6 +36,7 @@ test("renders every required public route with metadata", async () => {
     "/resources/shopify-quantity-breaks-guide",
     "/resources/shopify-quantity-breaks-video",
     "/resources/shopify-second-item-discount",
+    "/resources/shopify-tiered-discounts",
     "/resources/shopify-b2b-quote-approval-workflow",
     "/tr/shopify-indirim-nasil-yapilir",
     "/about",
@@ -86,6 +87,7 @@ test("ships crawler, AI summary, sitemap, evidence, and Pages assets", async () 
   assert.match(llms, /\$24\.99\/month/);
   assert.match(sitemap, /shopify-quantity-breaks-guide/);
   assert.match(sitemap, /shopify-second-item-discount/);
+  assert.match(sitemap, /shopify-tiered-discounts/);
   assert.match(sitemap, /shopify-b2b-quote-approval-workflow/);
   assert.match(sitemap, /\/tr\/shopify-indirim-nasil-yapilir/);
   assert.match(sitemap, /https:\/\/merchantcanvas\.com\/docs\/multitier-discounts/);
@@ -132,6 +134,7 @@ test("MTD install calls to action and B2B coming-soon status stay truthful", asy
     "/apps/multitier-discounts",
     "/resources/shopify-quantity-breaks-guide",
     "/resources/shopify-second-item-discount",
+    "/resources/shopify-tiered-discounts",
   ];
 
   for (const route of installRoutes) {

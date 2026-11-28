@@ -541,6 +541,20 @@ export const resources = [
     accent: "coral",
   },
   {
+    slug: "shopify-tiered-discounts",
+    category: "Promotion operations",
+    title: "How to create tiered discounts in Shopify",
+    description:
+      "Choose what the tiers count, build them with Shopify's own discounts or an app, and test every tier boundary before launch.",
+    question:
+      "How can a Shopify merchant give a bigger discount as the cart grows, for example 10% off two units and 15% off three?",
+    readingTime: "6 min read",
+    reviewed: "28 November 2026",
+    href: "/resources/shopify-tiered-discounts",
+    linkLabel: "Read the tiered discounts guide",
+    accent: "coral",
+  },
+  {
     slug: "shopify-b2b-quote-approval-workflow",
     category: "B2B operations",
     title: "A practical Shopify B2B quote approval workflow",

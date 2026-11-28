@@ -10,6 +10,7 @@ const QUANTITY_VIDEO_ROUTE = "/resources/shopify-quantity-breaks-video";
 const DOCS_GUIDE_ROUTE = "/docs/multitier-discounts";
 const SECOND_ITEM_ROUTE = "/resources/shopify-second-item-discount";
 const TR_GUIDE_ROUTE = "/tr/shopify-indirim-nasil-yapilir";
+const TIERED_ROUTE = "/resources/shopify-tiered-discounts";
 const PUBLIC_ROUTES = [
   "/",
   "/apps",
@@ -23,6 +24,7 @@ const PUBLIC_ROUTES = [
   "/resources/shopify-quantity-breaks-guide",
   QUANTITY_VIDEO_ROUTE,
   SECOND_ITEM_ROUTE,
+  TIERED_ROUTE,
   "/resources/shopify-b2b-quote-approval-workflow",
   TR_GUIDE_ROUTE,
   "/about",
@@ -74,6 +76,7 @@ const PRODUCT_EXPECTATIONS = {
 const ARTICLE_ROUTES = [
   "/resources/shopify-quantity-breaks-guide",
   SECOND_ITEM_ROUTE,
+  TIERED_ROUTE,
   "/resources/shopify-b2b-quote-approval-workflow",
   TR_GUIDE_ROUTE,
 ];
@@ -81,6 +84,7 @@ const ARTICLE_ROUTES = [
 const PUBLISHED_BY_ROUTE = {
   "/resources/shopify-quantity-breaks-guide": "2026-07-27",
   [SECOND_ITEM_ROUTE]: "2026-11-19",
+  [TIERED_ROUTE]: "2026-11-28",
   "/resources/shopify-b2b-quote-approval-workflow": "2026-07-27",
   [TR_GUIDE_ROUTE]: "2026-11-20",
 };
@@ -94,10 +98,11 @@ const LAST_MODIFIED_BY_ROUTE = {
   "/apps/b2b-quote-approvals": "2026-07-29",
   "/docs": "2026-11-11",
   [DOCS_GUIDE_ROUTE]: "2026-11-15",
-  "/resources": "2026-11-20",
+  "/resources": "2026-11-28",
   "/resources/shopify-quantity-breaks-guide": "2026-11-11",
   [QUANTITY_VIDEO_ROUTE]: "2026-11-06",
   [SECOND_ITEM_ROUTE]: "2026-11-19",
+  [TIERED_ROUTE]: "2026-11-28",
   "/resources/shopify-b2b-quote-approval-workflow": "2026-11-02",
   [TR_GUIDE_ROUTE]: "2026-11-20",
   "/about": "2026-07-29",
@@ -502,6 +507,7 @@ test("sitemap, robots, canonicals, and internal links agree", async () => {
     "/apps/b2b-quote-approvals",
     "/resources/shopify-quantity-breaks-guide",
     SECOND_ITEM_ROUTE,
+    TIERED_ROUTE,
     "/resources/shopify-b2b-quote-approval-workflow",
     TR_GUIDE_ROUTE,
   ]) {
