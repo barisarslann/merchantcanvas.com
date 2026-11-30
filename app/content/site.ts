@@ -581,7 +581,7 @@ export const turkishResources = [
     question:
       "Shopify’da indirim kodu ve sepette indirim nasıl kurulur, ne zaman uygulama gerekir?",
     readingTime: "6 dk okuma",
-    reviewed: "20 Kasım 2026",
+    reviewed: "30 Kasım 2026",
     href: "/tr/shopify-indirim-nasil-yapilir",
     linkLabel: "Türkçe rehberi oku",
     accent: "coral",

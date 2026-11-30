@@ -104,7 +104,7 @@ const LAST_MODIFIED_BY_ROUTE = {
   [SECOND_ITEM_ROUTE]: "2026-11-19",
   [TIERED_ROUTE]: "2026-11-28",
   "/resources/shopify-b2b-quote-approval-workflow": "2026-11-02",
-  [TR_GUIDE_ROUTE]: "2026-11-20",
+  [TR_GUIDE_ROUTE]: "2026-11-30",
   "/about": "2026-07-29",
   "/contact": "2026-07-29",
   "/privacy": "2026-07-29",

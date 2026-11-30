@@ -17,6 +17,7 @@ export const metadata = pageMetadata(
 
 export default function TurkishDiscountGuidePage() {
   const multiTier = products["multitier-discounts"];
+  const turkishListingUrl = `${multiTier.installUrl!}?locale=tr`;
 
   return (
     <ArticleLayout
@@ -25,8 +26,8 @@ export default function TurkishDiscountGuidePage() {
       description={description}
       category="Kampanya rehberi"
       readingTime="6 dk okuma"
-      reviewed="20 Kasım 2026"
-      reviewedIso="2026-11-20"
+      reviewed="30 Kasım 2026"
+      reviewedIso="2026-11-30"
       published="20 Kasım 2026"
       publishedIso="2026-11-20"
       illustration={guideIllustrations.discountsTr}
@@ -183,7 +184,9 @@ export default function TurkishDiscountGuidePage() {
       <h2>MultiTier Discounts ile kurmak</h2>
       <p>
         MultiTier Discounts bizim geliştirdiğimiz bir Shopify uygulaması. App
-        Store’daki adı <strong>MultiTier: Tiered Discounts</strong>.
+        Store’un Türkçe sayfasındaki adı{" "}
+        <strong>MultiTier: Kademeli İndirim</strong>, İngilizce adı{" "}
+        <strong>MultiTier: Tiered Discounts</strong>.
       </p>
       <ul>
         <li>
@@ -240,7 +243,7 @@ export default function TurkishDiscountGuidePage() {
         </div>
         <TrackedLink
           className="button button-primary"
-          href={multiTier.installUrl!}
+          href={turkishListingUrl}
           eventName="install_intent"
           eventData={{
             product: "multitier-discounts",

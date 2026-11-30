@@ -155,7 +155,7 @@ test("MTD install calls to action and B2B coming-soon status stay truthful", asy
     ...turkishHtml.matchAll(/<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi),
   ].filter((match) => /Shopify’dan yükle/i.test(match[2]));
   assert.equal(turkishInstall.length, 1, "Turkish guide install CTA");
-  assert.equal(turkishInstall[0][1], installUrl, "Turkish guide install destination");
+  assert.equal(turkishInstall[0][1], `${installUrl}?locale=tr`, "Turkish guide install destination");
 
   const b2bResponse = await render("/apps/b2b-quote-approvals");
   const b2bHtml = await b2bResponse.text();
