@@ -7,25 +7,28 @@ const BASE = "/apps/multitier-discounts";
 // Captured 2026-11-15 from the actual listing's extensionless policy URLs.
 // The hashes pin every section's normalized visible wording, with only the
 // authorized bariis.arslan@gmail.com -> support@merchantcanvas.com replacement.
-// Privacy includes the live-only optional-support-chat disclosure.
+// Privacy includes the live-only optional-support-chat disclosure. Privacy
+// sections 3, 4, 5, 6 and 10 were updated on 2026-12-03 (setup diagnostics,
+// internal email alerts, PostHog product usage analytics); the rest are unchanged.
 const POLICIES = [
   {
     route: `${BASE}/privacy-policy`,
     sibling: `${BASE}/terms-of-service`,
     title: "Privacy Policy",
+    lastUpdated: "December 3, 2026",
     source: "https://multi-tier-discounts.barisarslan.com.tr/privacy-policy",
     sourceSha256: "65a897e9299e993aa81fff0d476f6bbabcd134f77bb8cf0b5dfce714a4ef195b",
     sections: [
       "67706688fcaaa70077a44a264d51378364d7fba5eb2cf0322b314a203fc706e6",
       "bf6672071f8c49bce5c4c588003a1880f072c39b5a970a4d3818b18cff7f0cb0",
-      "f624e58dba7d111e1b9a2225f46df89b6cf71cfe73d429e6302bfcf6bfade26f",
-      "64514f0de491166150e59a8d6d702e6ce580bdca0809a1980a82f44186baae5c",
-      "b1e4b8c59dc3c76e82d544864221cff680318a00b2cc9d461836c02f527a6a46",
-      "74b57fdfe5828922db2cd752a65b45382a25f152af7a622b61299570ddc11cc8",
+      "6292c858a8e770b791af7bcdaa4604881e6ef5a1f4d3ab02fc7f69859971070c",
+      "bdf10accf9c37bc834f79892b343de8dc6bc6f69f9bbc407f470702431b48d42",
+      "d61606249b64bc03f1635eeadea232c97cb0fcf82440a3a8d64d60ca8fe75691",
+      "a426993d2ab0aa1c50e4a72ee6735e2cc8ea0fe4ea489e403579768f3485d53f",
       "77e38a6f37bc76bdc47235e3b9d32df58473b4aefe6664c08a70a7147c8d3627",
       "2573801e103917e8d82d42cf15cb3fbc31a679eb57a897bbe9b33069adade353",
       "8b473375cdbbde50a8ff081853ba872ba4ff5ae35f704381757d3512cb5be839",
-      "334f3e66e46dc33e8f4eec70e8e87031eb3eca58df9d2096a02c3673785e4645",
+      "473e7b02f793110a27a6fea29df21f8362413d9a5d4d9ef5ef23ecf5ccaa19f8",
       "1f1fe92b3e0a9ab7f970829d935a98486b06e00474715d33ccba5fdde9b0c09a",
       "f510b031e972123de5cabe674de6f55ebc677694850a0c92e3b8b97f84e16e42",
       "630dbbec02d4987b9bfdc4f821ccc50fe794b4b45fc9e01e9fb7c270f1633c42",
@@ -35,6 +38,7 @@ const POLICIES = [
     route: `${BASE}/terms-of-service`,
     sibling: `${BASE}/privacy-policy`,
     title: "Terms of Service",
+    lastUpdated: "March 24, 2026",
     source: "https://multi-tier-discounts.barisarslan.com.tr/terms-of-service",
     sourceSha256: "c1dd877e1bc35d94fc675e8d636aed3e7d4874889ea6fe89d221aeb5d1069952",
     sections: [
@@ -85,7 +89,7 @@ for (const policy of POLICIES) {
     assert.deepEqual(sections, policy.sections, `wording from ${policy.source} (${policy.sourceSha256})`);
     assert.equal([...article.matchAll(/<h1\b/g)].length, 1);
     assert.ok(article.includes(`<h1>${policy.title}</h1>`));
-    assert.match(visibleText(article), /Last updated: March 24, 2026/);
+    assert.ok(visibleText(article).includes(`Last updated: ${policy.lastUpdated}`));
     assert.match(visibleText(article), /Moved to merchantcanvas\.com on November 15, 2026/);
     assert.doesNotMatch(article, /Draft|owner and legal review|bariis\.arslan@gmail\.com/);
     assert.ok(article.includes('href="mailto:support@merchantcanvas.com"'));
@@ -104,4 +108,12 @@ test("app privacy retains its optional support disclosure without loading chat",
   assert.ok(html.includes('href="https://www.tawk.to/privacy-policy/"'));
   assert.match(visibleText(html), /No chat connection is made until you choose to open it\./);
   assert.doesNotMatch(html, /(?:src|href)="https:\/\/(?:embed|va)\.tawk\.to/);
+});
+
+test("app privacy discloses server-only PostHog analytics without loading it", async () => {
+  const html = await render(`${BASE}/privacy-policy`);
+  assert.ok(html.includes('id="product-usage-analytics"'));
+  assert.ok(html.includes('href="https://posthog.com/privacy"'));
+  assert.match(visibleText(html), /no PostHog script runs in Shopify Admin, on your storefront or at checkout/);
+  assert.doesNotMatch(html, /(?:src|href)="https:\/\/[a-z.-]*posthog\.com\/(?:static|array|i\/)/);
 });

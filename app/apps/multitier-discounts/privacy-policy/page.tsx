@@ -27,8 +27,8 @@ export default function MultiTierDiscountsPrivacyPolicy() {
             <p className="eyebrow">MultiTier Discounts · MerchantCanvas</p>
             <h1>Privacy Policy</h1>
             <p><strong>Short version:</strong> We access only the Shopify data needed to run your discount campaigns. We do not sell your data. We do not use it for advertising. You can ask us to delete your data at any time.</p>
-            <span>Last updated: March 24, 2026</span>
-            <p><small>Moved to merchantcanvas.com on November 15, 2026. The policy wording and original revision date are preserved; the contact address and navigation links have been updated.</small></p>
+            <span>Last updated: December 3, 2026</span>
+            <p><small>Moved to merchantcanvas.com on November 15, 2026. Updated on December 3, 2026 to describe setup diagnostics, internal email alerts and product usage analytics.</small></p>
           </div>
         </header>
         <div className={`container narrow legal-body ${styles.policyBody}`}>
@@ -59,6 +59,7 @@ export default function MultiTierDiscountsPrivacyPolicy() {
               <li><strong>Analytics records:</strong> Pseudonymized order references, the campaign applied, discount amounts, and timestamps. Used to power your analytics dashboard. No customer names, emails, phone numbers, or addresses are stored.</li>
               <li><strong>App settings:</strong> Your preferred language, discount threshold settings, and onboarding state.</li>
               <li><strong>Feedback records:</strong> Merchant-submitted ratings, comments, plan, and campaign count at the time of submission.</li>
+              <li><strong>Setup diagnostics:</strong> When enabled for new installations, a pseudonymous store and installation reference, the campaign form steps you reach, save attempts, fixed warning categories, and the time of the first successful save. Collected only during the first seven days of an installation. These records contain no form values, campaign or product names, resource IDs, discount codes, staff or shopper details, or session recordings.</li>
             </ul>
             <p>We do <strong>not</strong> store customer names, email addresses, phone numbers, or shipping addresses.</p>
           </section>
@@ -72,6 +73,7 @@ export default function MultiTierDiscountsPrivacyPolicy() {
               <li>Sync discount widget data to your storefront (via Shopify metafields)</li>
               <li>Process billing through Shopify&apos;s built-in billing API</li>
               <li>Review merchant feedback, debug issues, and improve the app experience</li>
+              <li>Understand how stores set up and use the app, so we can fix setup problems and improve onboarding</li>
             </ul>
             <p>We do <strong>not</strong> use your data for advertising, profiling, or selling to third parties.</p>
           </section>
@@ -82,6 +84,8 @@ export default function MultiTierDiscountsPrivacyPolicy() {
               <li><strong>Shopify:</strong> All discount operations go through the Shopify API. Shopify&apos;s own privacy policy applies to data processed on their platform.</li>
               <li><strong>Infrastructure providers:</strong> We use hosting, database, CDN, and security infrastructure providers to operate the app securely and reliably.</li>
               <li id="optional-support-chat"><strong>Optional support chat and tickets (tawk.to):</strong> Opening the chat bubble loads an isolated tawk.to chat frame in Admin; Contact support can also open chat in a separate tab. No chat connection is made until you choose to open it. You can create a support ticket by emailing the provided ticket address. Messages and contact details you choose to submit are processed by tawk.to to provide support; tawk.to also receives technical connection information such as your IP address and browser details when chat is loaded. The app does not automatically send your shop identity, campaign data, customer data or Shopify authentication tokens to this service. Chat scripts cannot access the Admin form or authentication URL, and no chat is added to the storefront or checkout. See <a href="https://www.tawk.to/privacy-policy/" target="_blank" rel="noopener noreferrer">tawk.to&apos;s privacy policy</a> for its processing practices. Please do not send passwords, access tokens or customer personal data through chat or tickets.</li>
+              <li id="product-usage-analytics"><strong>Product usage analytics (PostHog, EU):</strong> When enabled, our server sends a limited set of app usage events to PostHog, hosted in the European Union, so we can see where merchants get stuck during setup. Events are sent from our server only: no PostHog script runs in Shopify Admin, on your storefront or at checkout, and shoppers are not tracked. Your store is identified by a pseudonymous reference (a keyed hash), not by its name or domain. Events contain fixed values only, such as the app page opened, the offer type saved, whether the offer appears on your product page, your app plan and Shopify plan, store language and country, theme type, and time since install. They never contain form values, campaign or product names, resource IDs, discount codes, staff or shopper details, IP addresses, or session recordings. See <a href="https://posthog.com/privacy" target="_blank" rel="noopener noreferrer">PostHog&apos;s privacy policy</a>.</li>
+              <li><strong>Internal email alerts (Google Workspace):</strong> When enabled, setup and uninstall alerts are sent to our own support mailbox through Google Workspace. They may include your store&apos;s Shopify domain, a pseudonymous reference, and the time of the first Admin visit or of the uninstall. They contain no shopper data or campaign settings.</li>
             </ul>
             <p>We may also disclose information if required to comply with applicable law, regulation, subpoena, court order, or lawful request from a public authority, or to protect our rights, users, or the integrity of the app.</p>
           </section>
@@ -90,6 +94,8 @@ export default function MultiTierDiscountsPrivacyPolicy() {
             <ul>
               <li><strong>Active stores:</strong> Data is retained for as long as the app is installed on your store.</li>
               <li><strong>After uninstallation:</strong> When you uninstall the app, your session is immediately deleted. Campaign and analytics data is retained for up to 30 days for recovery and support purposes, then permanently deleted.</li>
+              <li><strong>Setup diagnostics:</strong> Deleted after 30 days, or earlier on a shop deletion request.</li>
+              <li><strong>Product usage analytics:</strong> Kept for up to 12 months, then deleted. Deleted within 30 days of a shop deletion request.</li>
               <li><strong>On request:</strong> You may request immediate deletion of all data associated with your store at any time by contacting us.</li>
             </ul>
           </section>
@@ -120,7 +126,7 @@ export default function MultiTierDiscountsPrivacyPolicy() {
           </section>
           <section>
             <h2>10. Cookies and Technical Logs</h2>
-            <p>The app itself (running inside Shopify Admin) does not use cookies independently. Shopify manages session handling within their admin iframe. The storefront badge extension does not set any cookies.</p>
+            <p>The app itself (running inside Shopify Admin) does not use cookies independently. Shopify manages session handling within their admin iframe. The storefront badge extension does not set any cookies. Product usage analytics is sent from our server and sets no cookies in Admin or on your storefront.</p>
             <p>Our infrastructure and security providers may process standard technical request data such as IP address, browser metadata, timestamps, and error logs for security, abuse prevention, uptime monitoring, and debugging.</p>
           </section>
           <section>
