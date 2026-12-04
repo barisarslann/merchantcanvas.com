@@ -27,8 +27,8 @@ export default function MultiTierDiscountsPrivacyPolicy() {
             <p className="eyebrow">MultiTier Discounts · MerchantCanvas</p>
             <h1>Privacy Policy</h1>
             <p><strong>Short version:</strong> We access only the Shopify data needed to run your discount campaigns. We do not sell your data. We do not use it for advertising. You can ask us to delete your data at any time.</p>
-            <span>Last updated: December 3, 2026</span>
-            <p><small>Moved to merchantcanvas.com on November 15, 2026. Updated on December 3, 2026 to describe setup diagnostics, internal email alerts and product usage analytics.</small></p>
+            <span>Last updated: December 4, 2026</span>
+            <p><small>Moved to merchantcanvas.com on November 15, 2026. Updated on December 3, 2026 to describe setup diagnostics, internal email alerts and product usage analytics, and on December 4, 2026 to clarify how long product usage analytics is kept.</small></p>
           </div>
         </header>
         <div className={`container narrow legal-body ${styles.policyBody}`}>
@@ -95,7 +95,7 @@ export default function MultiTierDiscountsPrivacyPolicy() {
               <li><strong>Active stores:</strong> Data is retained for as long as the app is installed on your store.</li>
               <li><strong>After uninstallation:</strong> When you uninstall the app, your session is immediately deleted. Campaign and analytics data is retained for up to 30 days for recovery and support purposes, then permanently deleted.</li>
               <li><strong>Setup diagnostics:</strong> Deleted after 30 days, or earlier on a shop deletion request.</li>
-              <li><strong>Product usage analytics:</strong> Kept for up to 12 months, then deleted. Deleted within 30 days of a shop deletion request.</li>
+              <li><strong>Product usage analytics:</strong> Kept for one year. PostHog removes expired events in a monthly cleanup, so some may remain for up to about two months longer. Deleted within 30 days of a shop deletion request.</li>
               <li><strong>On request:</strong> You may request immediate deletion of all data associated with your store at any time by contacting us.</li>
             </ul>
           </section>

@@ -93,7 +93,7 @@ const LAST_MODIFIED_BY_ROUTE = {
   "/": "2026-11-02",
   "/apps": "2026-11-02",
   "/apps/multitier-discounts": "2026-11-11",
-  "/apps/multitier-discounts/privacy-policy": "2026-12-03",
+  "/apps/multitier-discounts/privacy-policy": "2026-12-04",
   "/apps/multitier-discounts/terms-of-service": "2026-11-15",
   "/apps/b2b-quote-approvals": "2026-07-29",
   "/docs": "2026-11-11",

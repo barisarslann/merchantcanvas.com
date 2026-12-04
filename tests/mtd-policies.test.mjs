@@ -9,13 +9,14 @@ const BASE = "/apps/multitier-discounts";
 // authorized bariis.arslan@gmail.com -> support@merchantcanvas.com replacement.
 // Privacy includes the live-only optional-support-chat disclosure. Privacy
 // sections 3, 4, 5, 6 and 10 were updated on 2026-12-03 (setup diagnostics,
-// internal email alerts, PostHog product usage analytics); the rest are unchanged.
+// internal email alerts, PostHog product usage analytics); section 6 again on
+// 2026-12-04 (PostHog's one-year retention and monthly cleanup); the rest are unchanged.
 const POLICIES = [
   {
     route: `${BASE}/privacy-policy`,
     sibling: `${BASE}/terms-of-service`,
     title: "Privacy Policy",
-    lastUpdated: "December 3, 2026",
+    lastUpdated: "December 4, 2026",
     source: "https://multi-tier-discounts.barisarslan.com.tr/privacy-policy",
     sourceSha256: "65a897e9299e993aa81fff0d476f6bbabcd134f77bb8cf0b5dfce714a4ef195b",
     sections: [
@@ -24,7 +25,7 @@ const POLICIES = [
       "6292c858a8e770b791af7bcdaa4604881e6ef5a1f4d3ab02fc7f69859971070c",
       "bdf10accf9c37bc834f79892b343de8dc6bc6f69f9bbc407f470702431b48d42",
       "d61606249b64bc03f1635eeadea232c97cb0fcf82440a3a8d64d60ca8fe75691",
-      "a426993d2ab0aa1c50e4a72ee6735e2cc8ea0fe4ea489e403579768f3485d53f",
+      "6294a81740214332fc0527fb41f8262c75f5351009bd0307f8c45e753b7eb0ba",
       "77e38a6f37bc76bdc47235e3b9d32df58473b4aefe6664c08a70a7147c8d3627",
       "2573801e103917e8d82d42cf15cb3fbc31a679eb57a897bbe9b33069adade353",
       "8b473375cdbbde50a8ff081853ba872ba4ff5ae35f704381757d3512cb5be839",
