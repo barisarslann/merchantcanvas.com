@@ -217,6 +217,21 @@ test("server guide retains every legacy anchor and tutorial with a non-autoloadi
   assert.match(visibleText(html), /synthetic Fieldnote Supply/);
 });
 
+test("site-owned guide additions render inside their sections without touching the imported edition", async () => {
+  const data = await guide();
+  const html = await render(ROUTE);
+  const section = (id) => html.match(new RegExp(`<section\\b[^>]*id="${id}"[^>]*>([\\s\\S]*?)</section>`, "i"))?.[1] ?? "";
+  const quickStart = visibleText(section("quick-start"));
+  assert.match(quickStart, /Show the offer on your product page/);
+  assert.match(quickStart, /Add to product page/);
+  assert.match(quickStart, /Drag the block above the Buy buttons, then click Save/);
+  const widgets = visibleText(section("widgets"));
+  assert.match(widgets, /Quantity offer cards and Collection offer/);
+  assert.match(widgets, /such as Quantity Tiers and Collection Upsell, keep working/);
+  const imported = data.sections.flatMap(item => item.parts).map(part => part.html ?? "").join("\n");
+  assert.doesNotMatch(imported, /Quantity offer cards|Add to product page/, "additions stay out of the imported JSON");
+});
+
 test("documentation has its own canonical and breadcrumb without duplicating the watch-page schema", async () => {
   const html = await render(ROUTE);
   const documents = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)]

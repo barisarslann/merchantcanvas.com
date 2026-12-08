@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Fragment } from "react";
+import { Fragment, type ReactNode } from "react";
 import { StructuredData } from "../../components/StructuredData";
 import guide from "../../content/mtd-guide.json";
 import { absoluteUrl, pageMetadata, websiteId } from "../../lib/metadata";
@@ -21,6 +21,44 @@ STORY: Find a campaign task, follow verified demo steps, watch only when needed,
 FIRST VIEWPORT: Compact title and edition note, product links, sticky contents beside first chapter.
 FORM: Specified manual migration; 17 anchored sections and 13 on-demand tutorials; no concept seed.
 -->`;
+
+// Site-owned additions for app changes released after the imported edition.
+// Kept outside mtd-guide.json so a re-import of the source guide keeps them.
+const supplements: Record<string, ReactNode> = {
+  "quick-start": (
+    <>
+      <h3>Show the offer on your product page</h3>
+      <p>
+        Customers see an offer on the product page only after its block is in your published theme. For most
+        automatic offers, MTD helps you add it right after you save.
+      </p>
+      <ol>
+        <li>Save the offer. If the matching block is not on your product template yet, MTD shows <strong>Add to product page</strong>.</li>
+        <li>Select it. Shopify&apos;s theme editor opens your product template with the MTD block added.</li>
+        <li>Drag the block above the Buy buttons, then click <strong>Save</strong>.</li>
+        <li>Back in MTD, the offer shows <strong>Added to theme template</strong>. Open the product page and check the offer as a customer.</li>
+      </ol>
+    </>
+  ),
+  widgets: (
+    <>
+      <h3>Quantity offer cards and Collection offer</h3>
+      <p>Two newer product page blocks. MTD suggests them through <strong>Add to product page</strong>.</p>
+      <ul>
+        <li>
+          <strong>Quantity offer cards</strong> are for percentage quantity breaks counted once per cart line, the
+          default. Each tier is a card with its unit price and total.
+        </li>
+        <li><strong>Collection offer</strong> is for collection offers. Its app credit line is off by default.</li>
+      </ul>
+      <p>
+        Their text follows the storefront language in English, German, Spanish, French, Italian, Japanese, Dutch,
+        Portuguese and Turkish. Blocks you already placed, such as Quantity Tiers and Collection Upsell, keep
+        working; you don&apos;t need to replace them.
+      </p>
+    </>
+  ),
+};
 
 const schema = {
   "@context": "https://schema.org",
@@ -89,6 +127,7 @@ export default function MultiTierDiscountsGuide() {
                   </Fragment>
                 );
               })}
+              {supplements[section.id] ? <div className={styles.prose}>{supplements[section.id]}</div> : null}
             </section>
           ))}
           <footer className={styles.guideFooter}>
