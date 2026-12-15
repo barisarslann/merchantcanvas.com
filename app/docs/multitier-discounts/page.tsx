@@ -42,14 +42,18 @@ const supplements: Record<string, ReactNode> = {
   ),
   widgets: (
     <>
-      <h3>Quantity offer cards and Collection offer</h3>
+      <h3>Quantity offer cards and Mix and match offer</h3>
       <p>Two newer product page blocks. MTD suggests them through <strong>Add to product page</strong>.</p>
       <ul>
         <li>
           <strong>Quantity offer cards</strong> are for percentage quantity breaks counted once per cart line, the
           default. Each tier is a card with its unit price and total.
         </li>
-        <li><strong>Collection offer</strong> is for collection offers. Its app credit line is off by default.</li>
+        <li>
+          <strong>Mix and match offer</strong>, formerly Collection offer, is for collection offers and for
+          store-wide offers on the 2nd or 3rd item, such as 10% off the 2nd item. Its app credit line is off by
+          default.
+        </li>
       </ul>
       <p>
         Their text follows the storefront language in English, German, Spanish, French, Italian, Japanese, Dutch,

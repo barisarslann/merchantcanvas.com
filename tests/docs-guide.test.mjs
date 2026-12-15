@@ -226,7 +226,8 @@ test("site-owned guide additions render inside their sections without touching t
   assert.match(quickStart, /Add to product page/);
   assert.match(quickStart, /Drag the block above the Buy buttons, then click Save/);
   const widgets = visibleText(section("widgets"));
-  assert.match(widgets, /Quantity offer cards and Collection offer/);
+  assert.match(widgets, /Quantity offer cards and Mix and match offer/);
+  assert.match(widgets, /Mix and match offer\s*, formerly Collection offer, is for collection offers and for store-wide offers/);
   assert.match(widgets, /such as Quantity Tiers and Collection Upsell, keep working/);
   const imported = data.sections.flatMap(item => item.parts).map(part => part.html ?? "").join("\n");
   assert.doesNotMatch(imported, /Quantity offer cards|Add to product page/, "additions stay out of the imported JSON");
