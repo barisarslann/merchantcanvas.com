@@ -62,6 +62,81 @@ const supplements: Record<string, ReactNode> = {
       </p>
     </>
   ),
+  "quantity-breaks": (
+    <>
+      <h3>Changes since this edition</h3>
+      <ul>
+        <li>
+          <strong>Quantity counting:</strong> Quantity Breaks counts <strong>Each cart line separately</strong> by
+          default. Choose <strong>All eligible products together</strong> to add up the units of every selected
+          product.
+        </li>
+        <li>
+          <strong>No quantity limit:</strong> every unit of a line that reaches a tier gets its percentage. There is
+          no discounted-quantity limit to set.
+        </li>
+        <li>
+          <strong>Fixed amounts:</strong> a fixed amount comes off each cart line once, not off every unit. With
+          &ldquo;$5 off from 3 units,&rdquo; three units on one line save $5 in total. To discount every unit, use a
+          percentage.
+        </li>
+        <li>
+          <strong>Price tier names:</strong> price tiers leave item 1 at full price, so the form names them
+          &ldquo;Tier 1 &mdash; item 2&rdquo; and &ldquo;Tier 2 &mdash; item 3&rdquo;. The screenshot above is from an
+          earlier version.
+        </li>
+      </ul>
+      <h3 id="first-item-positions">1st item 20%, 2nd item 30%</h3>
+      <p>
+        Use this when the first item should be discounted too, and each item has its own rate. The items can be
+        different products or several units of one product.
+      </p>
+      <ol>
+        <li>
+          Create a new campaign from the template <strong>1st item 20% off, 2nd item 30% off</strong>. Or choose{" "}
+          <strong>Quantity Breaks</strong> in Conditions, then <strong>Discount each unit by position</strong>.
+        </li>
+        <li>Select the products or variants that count, up to 100.</li>
+        <li>In Rewards, set the percentage of each position. You can use up to 5 positions.</li>
+        <li>Review, save inactive and test before you activate.</li>
+      </ol>
+      <div className="table-wrap">
+        <table>
+          <caption>Calculated examples: 1st item 20%, 2nd item 30%</caption>
+          <thead>
+            <tr><th>Cart</th><th>Discount</th><th>Total</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>One item at $100</td><td>$20</td><td>$80</td></tr>
+            <tr><td>$100 and $50</td><td>$20 + $15</td><td>$115</td></tr>
+            <tr><td>$100, $50 and $10</td><td>$20 + $15; the $10 item stays at full price</td><td>$125</td></tr>
+            <tr><td>Two units of a $100 item</td><td>$20 + $30</td><td>$150</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        All units of the selected items are counted together, highest price first. Only percentages work here, and
+        units after the last position stay at full price. An existing campaign cannot be switched to this mode: create
+        a new one, then stop the old one. The storefront blocks do not show this offer yet, so describe it on the
+        product page yourself. The cart and checkout show the price of each unit next to the line, in English.
+      </p>
+      <p>
+        <strong>Refunds:</strong> Shopify refunds the average discounted price of a line. If a customer buys two units
+        of the same $100 item for $150 and returns one, Shopify suggests $75, not $80 or $70.
+      </p>
+    </>
+  ),
+  "cart-value": (
+    <>
+      <h3>Once per order</h3>
+      <p>
+        For a new fixed cart-value discount, choose <strong>Once per order</strong> in Rewards to give only the highest
+        qualifying tier once across eligible products. Excluded products stay at full price and do not count toward
+        the spending threshold unless you enable that option. The reward applies only in the store currency. Existing
+        campaigns keep their original calculation.
+      </p>
+    </>
+  ),
 };
 
 const schema = {

@@ -229,8 +229,19 @@ test("site-owned guide additions render inside their sections without touching t
   assert.match(widgets, /Quantity offer cards and Mix and match offer/);
   assert.match(widgets, /Mix and match offer\s*, formerly Collection offer, is for collection offers and for store-wide offers/);
   assert.match(widgets, /such as Quantity Tiers and Collection Upsell, keep working/);
+  const quantity = section("quantity-breaks");
+  assert.match(quantity, /<h3 id="first-item-positions">1st item 20%, 2nd item 30%<\/h3>/);
+  const quantityText = visibleText(quantity);
+  assert.match(quantityText, /template 1st item 20% off, 2nd item 30% off/);
+  assert.match(quantityText, /Discount each unit by position/);
+  assert.match(quantityText, /Two units of a \$100 item\s*\$20 \+ \$30\s*\$150/);
+  assert.match(quantityText, /a fixed amount comes off each cart line once, not off every unit/);
+  assert.match(quantityText, /Tier 1 — item 2/);
+  assert.match(quantityText, /Shopify suggests \$75, not \$80 or \$70/);
+  assert.match(visibleText(section("cart-value")), /choose Once per order in Rewards/);
   const imported = data.sections.flatMap(item => item.parts).map(part => part.html ?? "").join("\n");
   assert.doesNotMatch(imported, /Quantity offer cards|Add to product page/, "additions stay out of the imported JSON");
+  assert.doesNotMatch(imported, /first-item-positions|Once per order/, "push 3 additions stay out of the imported JSON");
 });
 
 test("documentation has its own canonical and breadcrumb without duplicating the watch-page schema", async () => {
