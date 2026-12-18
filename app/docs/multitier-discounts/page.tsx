@@ -52,7 +52,7 @@ const supplements: Record<string, ReactNode> = {
         </li>
         <li>
           Conditions, Rewards and Review &amp; launch work as described. If the offer has a product-page card, the card
-          customers see appears below the tiers in Rewards. <strong>Preview</strong> is on Rewards and on Review &amp;
+          customers see appears below the tiers in Rewards. <strong>Preview</strong>{" "}is on Rewards and on Review &amp;
           launch.
         </li>
       </ol>
@@ -108,12 +108,12 @@ const supplements: Record<string, ReactNode> = {
           no discounted-quantity limit to set.
         </li>
         <li>
-          <strong>Fixed amounts:</strong> a fixed amount comes off each cart line once, not off every unit. With
+          <strong>Fixed amounts:</strong>{" "}a fixed amount comes off each cart line once, not off every unit. With
           &ldquo;$5 off from 3 units,&rdquo; three units on one line save $5 in total. To discount every unit, use a
           percentage.
         </li>
         <li>
-          <strong>Price tier names:</strong> price tiers leave item 1 at full price, so the form names them
+          <strong>Price tier names:</strong>{" "}price tiers leave item 1 at full price, so the form names them
           &ldquo;Tier 1 &mdash; item 2&rdquo; and &ldquo;Tier 2 &mdash; item 3&rdquo;. The screenshot above is from an
           earlier version.
         </li>
