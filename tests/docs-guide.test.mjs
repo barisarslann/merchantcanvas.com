@@ -222,6 +222,10 @@ test("site-owned guide additions render inside their sections without touching t
   const html = await render(ROUTE);
   const section = (id) => html.match(new RegExp(`<section\\b[^>]*id="${id}"[^>]*>([\\s\\S]*?)</section>`, "i"))?.[1] ?? "";
   const quickStart = visibleText(section("quick-start"));
+  assert.match(quickStart, /Changes since this edition: choosing the offer/);
+  assert.match(quickStart, /In Choose campaign type\s*, pick a recipe under Start with a popular recipe/);
+  assert.match(quickStart, /The Offer step asks What do you want to offer\?/);
+  assert.match(quickStart, /open More options and select Discount Code/);
   assert.match(quickStart, /Show the offer on your product page/);
   assert.match(quickStart, /Add to product page/);
   assert.match(quickStart, /Drag the block above the Buy buttons, then click Save/);
@@ -232,7 +236,11 @@ test("site-owned guide additions render inside their sections without touching t
   const quantity = section("quantity-breaks");
   assert.match(quantity, /<h3 id="first-item-positions">1st item 20%, 2nd item 30%<\/h3>/);
   const quantityText = visibleText(quantity);
-  assert.match(quantityText, /template 1st item 20% off, 2nd item 30% off/);
+  assert.match(quantityText, /recipe 1st item 20% off, 2nd item 30% off/);
+  assert.match(quantityText, /start from the Quantity breaks recipe/);
+  assert.match(visibleText(section("buy-x-get-y")), /now named Buy X, get a free gift/);
+  assert.match(visibleText(section("gifts")), /now named Gift at cart threshold/);
+  assert.match(visibleText(section("combinations")), /Discount Code is now under More options in the Offer step/);
   assert.match(quantityText, /Discount each unit by position/);
   assert.match(quantityText, /Two units of a \$100 item\s*\$20 \+ \$30\s*\$150/);
   assert.match(quantityText, /a fixed amount comes off each cart line once, not off every unit/);
@@ -242,6 +250,7 @@ test("site-owned guide additions render inside their sections without touching t
   const imported = data.sections.flatMap(item => item.parts).map(part => part.html ?? "").join("\n");
   assert.doesNotMatch(imported, /Quantity offer cards|Add to product page/, "additions stay out of the imported JSON");
   assert.doesNotMatch(imported, /first-item-positions|Once per order/, "push 3 additions stay out of the imported JSON");
+  assert.doesNotMatch(imported, /Choose campaign type|choose-offer/, "offer step additions stay out of the imported JSON");
 });
 
 test("documentation has its own canonical and breadcrumb without duplicating the watch-page schema", async () => {

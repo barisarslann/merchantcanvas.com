@@ -27,6 +27,35 @@ FORM: Specified manual migration; 17 anchored sections and 13 on-demand tutorial
 const supplements: Record<string, ReactNode> = {
   "quick-start": (
     <>
+      <h3 id="choose-offer">Changes since this edition: choosing the offer</h3>
+      <p>
+        The steps above, the video, and the chooser and Offer screenshots in this guide show an earlier version.
+        Campaigns now start like this:
+      </p>
+      <ol>
+        <li>
+          Select <strong>Create New Campaign</strong>. In <strong>Choose campaign type</strong>, pick a recipe under{" "}
+          <strong>Start with a popular recipe</strong>, or a format under <strong>Build a custom campaign</strong>:
+          Tiered discount, Buy X Get Y or Gift offer. <strong>More recipes</strong> lists the rest.
+        </li>
+        <li>
+          The <strong>Offer</strong> step asks <strong>What do you want to offer?</strong> and shows your choice.{" "}
+          <strong>Change</strong> picks another offer and starts the form over.
+        </li>
+        <li>
+          Check the campaign name. MTD suggests one from the first tier, such as &ldquo;Buy 3, save 15%&rdquo;; you can
+          edit it. Then choose percentage or fixed amount.
+        </li>
+        <li>
+          Offers are automatic by default. To use a discount code instead, open <strong>More options</strong> and select{" "}
+          <strong>Discount Code</strong>.
+        </li>
+        <li>
+          Conditions, Rewards and Review &amp; launch work as described. If the offer has a product-page card, the card
+          customers see appears below the tiers in Rewards. <strong>Preview</strong> is on Rewards and on Review &amp;
+          launch.
+        </li>
+      </ol>
       <h3>Show the offer on your product page</h3>
       <p>
         Customers see an offer on the product page only after its block is in your published theme. For most
@@ -67,6 +96,9 @@ const supplements: Record<string, ReactNode> = {
       <h3>Changes since this edition</h3>
       <ul>
         <li>
+          <strong>Recipe name:</strong> start from the <strong>Quantity breaks</strong> recipe in Choose campaign type.
+        </li>
+        <li>
           <strong>Quantity counting:</strong> Quantity Breaks counts <strong>Each cart line separately</strong> by
           default. Choose <strong>All eligible products together</strong> to add up the units of every selected
           product.
@@ -93,7 +125,7 @@ const supplements: Record<string, ReactNode> = {
       </p>
       <ol>
         <li>
-          Create a new campaign from the template <strong>1st item 20% off, 2nd item 30% off</strong>. Or choose{" "}
+          Create a new campaign from the recipe <strong>1st item 20% off, 2nd item 30% off</strong>. Or choose{" "}
           <strong>Quantity Breaks</strong> in Conditions, then <strong>Discount each unit by position</strong>.
         </li>
         <li>Select the products or variants that count, up to 100.</li>
@@ -123,6 +155,33 @@ const supplements: Record<string, ReactNode> = {
       <p>
         <strong>Refunds:</strong> Shopify refunds the average discounted price of a line. If a customer buys two units
         of the same $100 item for $150 and returns one, Shopify suggests $75, not $80 or $70.
+      </p>
+    </>
+  ),
+  "buy-x-get-y": (
+    <>
+      <h3>Changes since this edition</h3>
+      <p>
+        The Buy X Get Y recipe is now named <strong>Buy X, get a free gift</strong>. <strong>Buy X Get Y</strong> is also
+        under Build a custom campaign.
+      </p>
+    </>
+  ),
+  gifts: (
+    <>
+      <h3>Changes since this edition</h3>
+      <p>
+        The gift-threshold recipe is now named <strong>Gift at cart threshold</strong>. <strong>Gift offer</strong> is
+        under Build a custom campaign.
+      </p>
+    </>
+  ),
+  combinations: (
+    <>
+      <h3>Changes since this edition</h3>
+      <p>
+        <strong>Discount Code</strong> is now under <strong>More options</strong> in the Offer step. Offers are
+        automatic until you choose it.
       </p>
     </>
   ),
