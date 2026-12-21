@@ -20,6 +20,13 @@ export const guideIllustrations = {
     alt: "Rewards step of a Buy X Get Y campaign with the Sun notebook selected as the free product, 100% off, quantity one.",
     caption: "Real Rewards screen of a Buy X Get Y campaign in the MultiTier Discounts demo store, not a customer result. The Sun notebook is the free item.",
   },
+  spendProgressCart: {
+    src: "/images/shopify-spend-more-save-more-cart.jpg",
+    width: 1200,
+    height: 900,
+    alt: "Cart with one $24 notebook and a Cart Progress bar saying the shopper is $26 away from the first reward at $50.",
+    caption: "Real cart in the MultiTier Discounts demo store, not a customer result. Cart Progress shows $26 left to reach the $50 reward.",
+  },
   discountsTr: {
     src: "/images/shopify-indirim-rehberi-tr.png",
     width: 1200,

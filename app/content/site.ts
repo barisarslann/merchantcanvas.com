@@ -583,6 +583,20 @@ export const resources = [
     accent: "coral",
   },
   {
+    slug: "shopify-spend-more-save-more",
+    category: "Promotion operations",
+    title: "Spend more, save more: cart value tiers in Shopify",
+    description:
+      "Build spend tiers with Shopify's own order discounts, stop them from stacking, see what counts toward the minimum, and test every threshold.",
+    question:
+      "How can a Shopify merchant give $10 off at $75 and $25 off at $150 without both discounts applying at once?",
+    readingTime: "6 min read",
+    reviewed: "21 December 2026",
+    href: "/resources/shopify-spend-more-save-more",
+    linkLabel: "Read the spend more, save more guide",
+    accent: "coral",
+  },
+  {
     slug: "shopify-b2b-quote-approval-workflow",
     category: "B2B operations",
     title: "A practical Shopify B2B quote approval workflow",
