@@ -6,6 +6,13 @@ export const guideIllustrations = {
     alt: "Quantity breaks count units on one cart line; price-position rules give the second and third eligible units different rewards.",
     caption: "Illustrative campaign mechanics, not an app screenshot or customer result. Eligibility and sorting determine the actual discount.",
   },
+  freeGiftCart: {
+    src: "/images/shopify-free-gift-with-purchase-cart.jpg",
+    width: 1200,
+    height: 900,
+    alt: "Cart with three Coral notebooks at $72 and one Sun notebook added automatically as a free gift at $0, with a cart message saying the free tier is unlocked.",
+    caption: "Real cart in the MultiTier Discounts demo store, not a customer result. Three $24 notebooks pass the $50 minimum and the $12 gift is added at $0.",
+  },
   discountsTr: {
     src: "/images/shopify-indirim-rehberi-tr.png",
     width: 1200,

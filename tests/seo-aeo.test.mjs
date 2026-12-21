@@ -11,6 +11,7 @@ const DOCS_GUIDE_ROUTE = "/docs/multitier-discounts";
 const SECOND_ITEM_ROUTE = "/resources/shopify-second-item-discount";
 const TR_GUIDE_ROUTE = "/tr/shopify-indirim-nasil-yapilir";
 const TIERED_ROUTE = "/resources/shopify-tiered-discounts";
+const FREE_GIFT_ROUTE = "/resources/shopify-free-gift-with-purchase";
 const PUBLIC_ROUTES = [
   "/",
   "/apps",
@@ -25,6 +26,7 @@ const PUBLIC_ROUTES = [
   QUANTITY_VIDEO_ROUTE,
   SECOND_ITEM_ROUTE,
   TIERED_ROUTE,
+  FREE_GIFT_ROUTE,
   "/resources/shopify-b2b-quote-approval-workflow",
   TR_GUIDE_ROUTE,
   "/about",
@@ -77,6 +79,7 @@ const ARTICLE_ROUTES = [
   "/resources/shopify-quantity-breaks-guide",
   SECOND_ITEM_ROUTE,
   TIERED_ROUTE,
+  FREE_GIFT_ROUTE,
   "/resources/shopify-b2b-quote-approval-workflow",
   TR_GUIDE_ROUTE,
 ];
@@ -85,6 +88,7 @@ const PUBLISHED_BY_ROUTE = {
   "/resources/shopify-quantity-breaks-guide": "2026-07-27",
   [SECOND_ITEM_ROUTE]: "2026-11-19",
   [TIERED_ROUTE]: "2026-11-28",
+  [FREE_GIFT_ROUTE]: "2026-12-21",
   "/resources/shopify-b2b-quote-approval-workflow": "2026-07-27",
   [TR_GUIDE_ROUTE]: "2026-11-20",
 };
@@ -98,11 +102,12 @@ const LAST_MODIFIED_BY_ROUTE = {
   "/apps/b2b-quote-approvals": "2026-07-29",
   "/docs": "2026-11-11",
   [DOCS_GUIDE_ROUTE]: "2026-11-15",
-  "/resources": "2026-11-28",
+  "/resources": "2026-12-21",
   "/resources/shopify-quantity-breaks-guide": "2026-11-11",
   [QUANTITY_VIDEO_ROUTE]: "2026-11-06",
   [SECOND_ITEM_ROUTE]: "2026-11-19",
   [TIERED_ROUTE]: "2026-11-28",
+  [FREE_GIFT_ROUTE]: "2026-12-21",
   "/resources/shopify-b2b-quote-approval-workflow": "2026-11-02",
   [TR_GUIDE_ROUTE]: "2026-11-30",
   "/about": "2026-07-29",
@@ -508,6 +513,7 @@ test("sitemap, robots, canonicals, and internal links agree", async () => {
     "/resources/shopify-quantity-breaks-guide",
     SECOND_ITEM_ROUTE,
     TIERED_ROUTE,
+    FREE_GIFT_ROUTE,
     "/resources/shopify-b2b-quote-approval-workflow",
     TR_GUIDE_ROUTE,
   ]) {
@@ -700,7 +706,11 @@ test("article JSON-LD uses real dates and stable publisher relationships", async
     assert.ok(sourceImage, `${route}: structured image is visible`);
     assert.match(
       visiblePageText(html),
-      turkish ? /Örnek çizim.*ekran görüntüsü.*değil/ : /Illustrative.*not.*(?:app|product) screenshot/,
+      turkish
+        ? /Örnek çizim.*ekran görüntüsü.*değil/
+        : route === FREE_GIFT_ROUTE
+          ? /Real cart in the MultiTier Discounts demo store, not a customer result/
+          : /Illustrative.*not.*(?:app|product) screenshot/,
     );
     const imageInfo = await sharp(await readFile(new URL(`../public${imagePath}`, import.meta.url))).metadata();
     assert.equal(imageInfo.width, article.image.width);

@@ -555,6 +555,20 @@ export const resources = [
     accent: "coral",
   },
   {
+    slug: "shopify-free-gift-with-purchase",
+    category: "Promotion operations",
+    title: "How to give a free gift with purchase in Shopify",
+    description:
+      "Use Shopify's own Buy X Get Y discount for a free gift, see why the gift isn't added for the shopper, and test the cart before launch.",
+    question:
+      "How can a Shopify merchant give a free product when an order reaches an amount, for example a free notebook over $50?",
+    readingTime: "6 min read",
+    reviewed: "21 December 2026",
+    href: "/resources/shopify-free-gift-with-purchase",
+    linkLabel: "Read the free gift with purchase guide",
+    accent: "coral",
+  },
+  {
     slug: "shopify-b2b-quote-approval-workflow",
     category: "B2B operations",
     title: "A practical Shopify B2B quote approval workflow",
