@@ -12,6 +12,9 @@ const SECOND_ITEM_ROUTE = "/resources/shopify-second-item-discount";
 const TR_GUIDE_ROUTE = "/tr/shopify-indirim-nasil-yapilir";
 const TIERED_ROUTE = "/resources/shopify-tiered-discounts";
 const FREE_GIFT_ROUTE = "/resources/shopify-free-gift-with-purchase";
+const BXGY_ROUTE = "/resources/shopify-buy-x-get-y";
+// Guides whose image is a real demo-store screenshot rather than an illustration.
+const REAL_SCREENSHOT_ROUTES = new Set([FREE_GIFT_ROUTE, BXGY_ROUTE]);
 const PUBLIC_ROUTES = [
   "/",
   "/apps",
@@ -27,6 +30,7 @@ const PUBLIC_ROUTES = [
   SECOND_ITEM_ROUTE,
   TIERED_ROUTE,
   FREE_GIFT_ROUTE,
+  BXGY_ROUTE,
   "/resources/shopify-b2b-quote-approval-workflow",
   TR_GUIDE_ROUTE,
   "/about",
@@ -80,6 +84,7 @@ const ARTICLE_ROUTES = [
   SECOND_ITEM_ROUTE,
   TIERED_ROUTE,
   FREE_GIFT_ROUTE,
+  BXGY_ROUTE,
   "/resources/shopify-b2b-quote-approval-workflow",
   TR_GUIDE_ROUTE,
 ];
@@ -89,6 +94,7 @@ const PUBLISHED_BY_ROUTE = {
   [SECOND_ITEM_ROUTE]: "2026-11-19",
   [TIERED_ROUTE]: "2026-11-28",
   [FREE_GIFT_ROUTE]: "2026-12-21",
+  [BXGY_ROUTE]: "2026-12-21",
   "/resources/shopify-b2b-quote-approval-workflow": "2026-07-27",
   [TR_GUIDE_ROUTE]: "2026-11-20",
 };
@@ -108,6 +114,7 @@ const LAST_MODIFIED_BY_ROUTE = {
   [SECOND_ITEM_ROUTE]: "2026-11-19",
   [TIERED_ROUTE]: "2026-11-28",
   [FREE_GIFT_ROUTE]: "2026-12-21",
+  [BXGY_ROUTE]: "2026-12-21",
   "/resources/shopify-b2b-quote-approval-workflow": "2026-11-02",
   [TR_GUIDE_ROUTE]: "2026-11-30",
   "/about": "2026-07-29",
@@ -514,6 +521,7 @@ test("sitemap, robots, canonicals, and internal links agree", async () => {
     SECOND_ITEM_ROUTE,
     TIERED_ROUTE,
     FREE_GIFT_ROUTE,
+    BXGY_ROUTE,
     "/resources/shopify-b2b-quote-approval-workflow",
     TR_GUIDE_ROUTE,
   ]) {
@@ -708,8 +716,8 @@ test("article JSON-LD uses real dates and stable publisher relationships", async
       visiblePageText(html),
       turkish
         ? /Örnek çizim.*ekran görüntüsü.*değil/
-        : route === FREE_GIFT_ROUTE
-          ? /Real cart in the MultiTier Discounts demo store, not a customer result/
+        : REAL_SCREENSHOT_ROUTES.has(route)
+          ? /Real .*in the MultiTier Discounts demo store, not a customer result/
           : /Illustrative.*not.*(?:app|product) screenshot/,
     );
     const imageInfo = await sharp(await readFile(new URL(`../public${imagePath}`, import.meta.url))).metadata();

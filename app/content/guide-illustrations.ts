@@ -13,6 +13,13 @@ export const guideIllustrations = {
     alt: "Cart with three Coral notebooks at $72 and one Sun notebook added automatically as a free gift at $0, with a cart message saying the free tier is unlocked.",
     caption: "Real cart in the MultiTier Discounts demo store, not a customer result. Three $24 notebooks pass the $50 minimum and the $12 gift is added at $0.",
   },
+  buyXGetYSetup: {
+    src: "/images/shopify-buy-x-get-y-setup.jpg",
+    width: 1200,
+    height: 900,
+    alt: "Rewards step of a Buy X Get Y campaign with the Sun notebook selected as the free product, 100% off, quantity one.",
+    caption: "Real Rewards screen of a Buy X Get Y campaign in the MultiTier Discounts demo store, not a customer result. The Sun notebook is the free item.",
+  },
   discountsTr: {
     src: "/images/shopify-indirim-rehberi-tr.png",
     width: 1200,

@@ -569,6 +569,20 @@ export const resources = [
     accent: "coral",
   },
   {
+    slug: "shopify-buy-x-get-y",
+    category: "Promotion operations",
+    title: "How to set up Buy X Get Y in Shopify",
+    description:
+      "Set up buy one get one free and other Buy X Get Y offers with Shopify's own discount, decide uses per order, and test the cart before launch.",
+    question:
+      "How can a Shopify merchant run a buy one get one free offer, or give one product free with another?",
+    readingTime: "6 min read",
+    reviewed: "21 December 2026",
+    href: "/resources/shopify-buy-x-get-y",
+    linkLabel: "Read the Buy X Get Y guide",
+    accent: "coral",
+  },
+  {
     slug: "shopify-b2b-quote-approval-workflow",
     category: "B2B operations",
     title: "A practical Shopify B2B quote approval workflow",
