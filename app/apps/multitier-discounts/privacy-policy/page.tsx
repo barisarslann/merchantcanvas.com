@@ -27,8 +27,8 @@ export default function MultiTierDiscountsPrivacyPolicy() {
             <p className="eyebrow">MultiTier Discounts · MerchantCanvas</p>
             <h1>Privacy Policy</h1>
             <p><strong>Short version:</strong> We access only the Shopify data needed to run your discount campaigns. We do not sell your data. We do not use it for advertising. You can ask us to delete your data at any time.</p>
-            <span>Last updated: December 11, 2026</span>
-            <p><small>Moved to merchantcanvas.com on November 15, 2026. Updated on December 3, 2026 to describe setup diagnostics, internal email alerts and product usage analytics; on December 4, 2026 to clarify how long product usage analytics is kept; and on December 11, 2026 to describe alerts about failed campaign saves and the setup summary in uninstall alerts.</small></p>
+            <span>Last updated: December 21, 2026</span>
+            <p><small>Moved to merchantcanvas.com on November 15, 2026. Updated on December 3, 2026 to describe setup diagnostics, internal email alerts and product usage analytics; on December 4, 2026 to clarify how long product usage analytics is kept; on December 11, 2026 to describe alerts about failed campaign saves and the setup summary in uninstall alerts; and on December 21, 2026 to describe daily order counts.</small></p>
           </div>
         </header>
         <div className={`container narrow legal-body ${styles.policyBody}`}>
@@ -44,7 +44,7 @@ export default function MultiTierDiscountsPrivacyPolicy() {
               <li><strong>Shop information:</strong> Store name, domain, timezone, currency code, and IANA timezone. Used to configure discount campaigns correctly.</li>
               <li><strong>OAuth session token:</strong> Used to authenticate your store and maintain your session within the app. Required by Shopify&apos;s embedded app standard.</li>
               <li><strong>Products and collections:</strong> Product titles, IDs, variants, and collection memberships. Used only when you select products or collections as campaign targets.</li>
-              <li><strong>Orders:</strong> Order line items and applied discounts. Used to calculate campaign analytics and discount attribution. We access only the order data required to attribute discounts created by the app.</li>
+              <li><strong>Orders:</strong> Order line items and applied discounts. Used to calculate campaign analytics and discount attribution, and to count each day&apos;s orders so we can check that your campaigns apply. We access only the order data required for these purposes.</li>
               <li><strong>Customer tags:</strong> Tag names only. Used when you configure customer-segment targeting for a campaign.</li>
               <li><strong>Discount nodes:</strong> We create and manage Shopify discount records on your behalf when you activate a campaign.</li>
               <li><strong>Merchant feedback submissions:</strong> Ratings and written feedback that you voluntarily submit inside the app. Used only for support and product improvement.</li>
@@ -57,6 +57,7 @@ export default function MultiTierDiscountsPrivacyPolicy() {
               <li><strong>Session data:</strong> Your store&apos;s Shopify OAuth access token and session identifier. Required for the app to function. Access tokens are stored encrypted at the application layer.</li>
               <li><strong>Campaign configurations:</strong> Names, discount tiers, trigger settings, start/end dates, and usage limits you define. This is the core data of the app.</li>
               <li><strong>Analytics records:</strong> Pseudonymized order references, the campaign applied, discount amounts, and timestamps. Used to power your analytics dashboard. No customer names, emails, phone numbers, or addresses are stored.</li>
+              <li><strong>Daily order counts:</strong> For each day, the number of orders your store received, how many got a discount from the app, and how many got another discount. Used to check that your active campaigns apply to real orders. Test orders are not counted. These are counts only, with no order references, amounts, products or customer details.</li>
               <li><strong>App settings:</strong> Your preferred language, discount threshold settings, and onboarding state.</li>
               <li><strong>Feedback records:</strong> Merchant-submitted ratings, comments, plan, and campaign count at the time of submission.</li>
               <li><strong>Setup diagnostics:</strong> When enabled for new installations, a pseudonymous store and installation reference, the campaign form steps you reach, the starter templates you open, save attempts, fixed warning and error categories (such as the HTTP status of a failed save or the type of error shown on an app page), and the time of the first successful save. Collected only during the first seven days of an installation. These records contain no form values, error messages, campaign or product names, resource IDs, discount codes, staff or shopper details, or session recordings.</li>
@@ -95,6 +96,7 @@ export default function MultiTierDiscountsPrivacyPolicy() {
               <li><strong>Active stores:</strong> Data is retained for as long as the app is installed on your store.</li>
               <li><strong>After uninstallation:</strong> When you uninstall the app, your session is immediately deleted. Campaign and analytics data is retained for up to 30 days for recovery and support purposes, then permanently deleted.</li>
               <li><strong>Setup diagnostics:</strong> Deleted after 30 days, or earlier on a shop deletion request.</li>
+              <li><strong>Daily order counts:</strong> Kept for 90 days. Deleted with your other data after uninstallation, or earlier on a shop deletion request.</li>
               <li><strong>Product usage analytics:</strong> Kept for one year. PostHog removes expired events in a monthly cleanup, so some may remain for up to about two months longer. Deleted within 30 days of a shop deletion request.</li>
               <li><strong>On request:</strong> You may request immediate deletion of all data associated with your store at any time by contacting us.</li>
             </ul>
