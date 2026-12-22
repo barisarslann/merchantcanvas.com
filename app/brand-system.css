@@ -1291,11 +1291,13 @@ html[data-theme="dark"] .button-primary:hover {
 }
 
 .answer-first {
+  padding: 28px;
   border-color: var(--interactive-accent);
   background: var(--promo-surface);
 }
 
 .article-body blockquote {
+  padding-inline: 28px;
   border-left-color: var(--interactive-accent);
   background: var(--paper-soft);
 }
@@ -1305,6 +1307,7 @@ html[data-theme="dark"] .button-primary:hover {
 }
 
 .article-table > div {
+  padding-inline: 18px;
   border-bottom-color: var(--line);
 }
 
