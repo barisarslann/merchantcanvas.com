@@ -1107,6 +1107,9 @@ html[data-theme="dark"] .button-primary:hover {
 }
 
 .trial {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
   background: var(--promo-surface);
   color: var(--ink);
 }
@@ -1314,6 +1317,10 @@ html[data-theme="dark"] .button-primary:hover {
 .article-table-head {
   background: var(--inverse);
   color: var(--inverse-ink);
+}
+
+.status-flow {
+  flex-wrap: wrap;
 }
 
 .status-flow span {
