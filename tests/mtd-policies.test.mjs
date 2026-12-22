@@ -12,13 +12,14 @@ const BASE = "/apps/multitier-discounts";
 // internal email alerts, PostHog product usage analytics); section 6 again on
 // 2026-12-04 (PostHog's one-year retention and monthly cleanup); sections 3 and 5 on
 // 2026-12-11 (failed-save alerts and the uninstall setup summary); sections 2, 3 and 6
-// on 2026-12-21 (daily order counts); the rest are unchanged.
+// on 2026-12-21 (daily order counts); sections 6 and 9 on 2026-12-22 (encrypted database
+// backups in Cloudflare R2, EU); the rest are unchanged.
 const POLICIES = [
   {
     route: `${BASE}/privacy-policy`,
     sibling: `${BASE}/terms-of-service`,
     title: "Privacy Policy",
-    lastUpdated: "December 21, 2026",
+    lastUpdated: "December 22, 2026",
     source: "https://multi-tier-discounts.barisarslan.com.tr/privacy-policy",
     sourceSha256: "65a897e9299e993aa81fff0d476f6bbabcd134f77bb8cf0b5dfce714a4ef195b",
     sections: [
@@ -27,10 +28,10 @@ const POLICIES = [
       "0f3f0a4924dbc183f6b2169847df09a4e8277ee145f280daee238839c5212ad4",
       "bdf10accf9c37bc834f79892b343de8dc6bc6f69f9bbc407f470702431b48d42",
       "33fce429b9742474416903884d14485074b0ca280b25de71dfd4d55db3618954",
-      "30283f3c5a00d0195e3b561d45e63a1efd2d9cdc313a29a1765615bb20aed64d",
+      "d1a17bd316e886c68366e774fd7dc8a1898a9cd960c9b337b4a5ed907a062ad9",
       "77e38a6f37bc76bdc47235e3b9d32df58473b4aefe6664c08a70a7147c8d3627",
       "2573801e103917e8d82d42cf15cb3fbc31a679eb57a897bbe9b33069adade353",
-      "8b473375cdbbde50a8ff081853ba872ba4ff5ae35f704381757d3512cb5be839",
+      "92ce3a07b106b7fd824f09594c3dcc8797bf97c39837cd7cddb2d785177ee11d",
       "473e7b02f793110a27a6fea29df21f8362413d9a5d4d9ef5ef23ecf5ccaa19f8",
       "1f1fe92b3e0a9ab7f970829d935a98486b06e00474715d33ccba5fdde9b0c09a",
       "f510b031e972123de5cabe674de6f55ebc677694850a0c92e3b8b97f84e16e42",

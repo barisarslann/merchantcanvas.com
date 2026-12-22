@@ -27,8 +27,8 @@ export default function MultiTierDiscountsPrivacyPolicy() {
             <p className="eyebrow">MultiTier Discounts · MerchantCanvas</p>
             <h1>Privacy Policy</h1>
             <p><strong>Short version:</strong> We access only the Shopify data needed to run your discount campaigns. We do not sell your data. We do not use it for advertising. You can ask us to delete your data at any time.</p>
-            <span>Last updated: December 21, 2026</span>
-            <p><small>Moved to merchantcanvas.com on November 15, 2026. Updated on December 3, 2026 to describe setup diagnostics, internal email alerts and product usage analytics; on December 4, 2026 to clarify how long product usage analytics is kept; on December 11, 2026 to describe alerts about failed campaign saves and the setup summary in uninstall alerts; and on December 21, 2026 to describe daily order counts.</small></p>
+            <span>Last updated: December 22, 2026</span>
+            <p><small>Moved to merchantcanvas.com on November 15, 2026. Updated on December 3, 2026 to describe setup diagnostics, internal email alerts and product usage analytics; on December 4, 2026 to clarify how long product usage analytics is kept; on December 11, 2026 to describe alerts about failed campaign saves and the setup summary in uninstall alerts; on December 21, 2026 to describe daily order counts; and on December 22, 2026 to describe encrypted database backups.</small></p>
           </div>
         </header>
         <div className={`container narrow legal-body ${styles.policyBody}`}>
@@ -98,6 +98,7 @@ export default function MultiTierDiscountsPrivacyPolicy() {
               <li><strong>Setup diagnostics:</strong> Deleted after 30 days, or earlier on a shop deletion request.</li>
               <li><strong>Daily order counts:</strong> Kept for 90 days. Deleted with your other data after uninstallation, or earlier on a shop deletion request.</li>
               <li><strong>Product usage analytics:</strong> Kept for one year. PostHog removes expired events in a monthly cleanup, so some may remain for up to about two months longer. Deleted within 30 days of a shop deletion request.</li>
+              <li><strong>Backups:</strong> We keep encrypted database backups for about 30 days so we can recover from a server failure. A copy is stored with Cloudflare R2 in the European Union. Data that is deleted, including after uninstallation or a deletion request, can remain in these backups until they expire, about 30 days later. Backups are only used to recover from a failure.</li>
               <li><strong>On request:</strong> You may request immediate deletion of all data associated with your store at any time by contacting us.</li>
             </ul>
           </section>
@@ -123,7 +124,7 @@ export default function MultiTierDiscountsPrivacyPolicy() {
           </section>
           <section>
             <h2>9. Security</h2>
-            <p>We take reasonable precautions to protect your data. Access tokens and stored protected order references are encrypted or pseudonymized at the application layer, backups can be encrypted, and our server infrastructure uses HTTPS exclusively. Database access is restricted to application-level authentication only.</p>
+            <p>We take reasonable precautions to protect your data. Access tokens and stored protected order references are encrypted or pseudonymized at the application layer, database backups are encrypted, and our server infrastructure uses HTTPS exclusively. Database access is restricted to application-level authentication only.</p>
             <p>No method of transmission over the internet is 100% secure. If you become aware of any security concern, please notify us immediately at <a href="mailto:support@merchantcanvas.com">support@merchantcanvas.com</a>.</p>
           </section>
           <section>
