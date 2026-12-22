@@ -14,8 +14,9 @@ const TIERED_ROUTE = "/resources/shopify-tiered-discounts";
 const FREE_GIFT_ROUTE = "/resources/shopify-free-gift-with-purchase";
 const BXGY_ROUTE = "/resources/shopify-buy-x-get-y";
 const SPEND_ROUTE = "/resources/shopify-spend-more-save-more";
+const MIX_MATCH_ROUTE = "/resources/shopify-mix-and-match-discount";
 // Guides whose image is a real demo-store screenshot rather than an illustration.
-const REAL_SCREENSHOT_ROUTES = new Set([FREE_GIFT_ROUTE, BXGY_ROUTE, SPEND_ROUTE]);
+const REAL_SCREENSHOT_ROUTES = new Set([FREE_GIFT_ROUTE, BXGY_ROUTE, SPEND_ROUTE, MIX_MATCH_ROUTE]);
 const PUBLIC_ROUTES = [
   "/",
   "/apps",
@@ -33,6 +34,7 @@ const PUBLIC_ROUTES = [
   FREE_GIFT_ROUTE,
   BXGY_ROUTE,
   SPEND_ROUTE,
+  MIX_MATCH_ROUTE,
   "/resources/shopify-b2b-quote-approval-workflow",
   TR_GUIDE_ROUTE,
   "/about",
@@ -88,6 +90,7 @@ const ARTICLE_ROUTES = [
   FREE_GIFT_ROUTE,
   BXGY_ROUTE,
   SPEND_ROUTE,
+  MIX_MATCH_ROUTE,
   "/resources/shopify-b2b-quote-approval-workflow",
   TR_GUIDE_ROUTE,
 ];
@@ -99,6 +102,7 @@ const PUBLISHED_BY_ROUTE = {
   [FREE_GIFT_ROUTE]: "2026-12-21",
   [BXGY_ROUTE]: "2026-12-21",
   [SPEND_ROUTE]: "2026-12-21",
+  [MIX_MATCH_ROUTE]: "2026-12-22",
   "/resources/shopify-b2b-quote-approval-workflow": "2026-07-27",
   [TR_GUIDE_ROUTE]: "2026-11-20",
 };
@@ -106,20 +110,21 @@ const PUBLISHED_BY_ROUTE = {
 const LAST_MODIFIED_BY_ROUTE = {
   "/": "2026-11-02",
   "/apps": "2026-11-02",
-  "/apps/multitier-discounts": "2026-11-11",
+  "/apps/multitier-discounts": "2026-12-22",
   "/apps/multitier-discounts/privacy-policy": "2026-12-04",
   "/apps/multitier-discounts/terms-of-service": "2026-11-15",
   "/apps/b2b-quote-approvals": "2026-07-29",
   "/docs": "2026-11-11",
   [DOCS_GUIDE_ROUTE]: "2026-11-15",
-  "/resources": "2026-12-21",
-  "/resources/shopify-quantity-breaks-guide": "2026-11-11",
+  "/resources": "2026-12-22",
+  "/resources/shopify-quantity-breaks-guide": "2026-12-22",
   [QUANTITY_VIDEO_ROUTE]: "2026-11-06",
   [SECOND_ITEM_ROUTE]: "2026-11-19",
-  [TIERED_ROUTE]: "2026-11-28",
+  [TIERED_ROUTE]: "2026-12-22",
   [FREE_GIFT_ROUTE]: "2026-12-21",
   [BXGY_ROUTE]: "2026-12-21",
   [SPEND_ROUTE]: "2026-12-21",
+  [MIX_MATCH_ROUTE]: "2026-12-22",
   "/resources/shopify-b2b-quote-approval-workflow": "2026-11-02",
   [TR_GUIDE_ROUTE]: "2026-11-30",
   "/about": "2026-07-29",
@@ -528,6 +533,7 @@ test("sitemap, robots, canonicals, and internal links agree", async () => {
     FREE_GIFT_ROUTE,
     BXGY_ROUTE,
     SPEND_ROUTE,
+    MIX_MATCH_ROUTE,
     "/resources/shopify-b2b-quote-approval-workflow",
     TR_GUIDE_ROUTE,
   ]) {

@@ -25,8 +25,8 @@ export default function TieredDiscountsPage() {
       description={description}
       category="Promotion operations"
       readingTime="6 min read"
-      reviewed="28 November 2026"
-      reviewedIso="2026-11-28"
+      reviewed="22 December 2026"
+      reviewedIso="2026-12-22"
       published="28 November 2026"
       publishedIso="2026-11-28"
       illustration={guideIllustrations.quantityBreaks}
@@ -156,12 +156,16 @@ export default function TieredDiscountsPage() {
 
       <h2>Different products in one cart</h2>
       <p>
-        Quantity Breaks count units on one cart line. Three units of one variant
-        reach a three-unit tier; one unit each of three different products does
-        not. Shopify can also split the same variant into separate lines, so
-        don’t judge the result by the rows you see. If different products should
-        count together, use a spend tier or position rules, and test that exact
-        cart.
+        With Each cart line separately, Quantity Breaks count units on one cart
+        line. Three units of one variant reach a three-unit tier; one unit each
+        of three different products does not. Shopify can also split the same
+        variant into separate lines, so don’t judge the result by the rows you
+        see. If different products should count together, choose All eligible
+        products together in Quantity counting, and test that exact cart. The{" "}
+        <Link href="/resources/shopify-mix-and-match-discount">
+          mix and match guide
+        </Link>{" "}
+        covers this setup.
       </p>
 
       <h2>Check the margin at every tier</h2>

@@ -257,7 +257,7 @@ export const products: Record<Product["slug"], Product> = {
       {
         question: "Are quantity breaks the same as second-item discounts?",
         answer:
-          "No. MTD Quantity Breaks evaluate the quantity on each cart line and use its highest matching tier. Price-position rules assign separate rewards to positions such as the second and third eligible unit. Sorting and per-line discounted quantity limits affect the result; test repeated units and split lines before launch.",
+          "No. MTD Quantity Breaks count each cart line separately by default and use its highest matching tier; All eligible products together adds up different products instead. Price-position rules assign separate rewards to positions such as the second and third eligible unit. Sorting and per-line discounted quantity limits affect the result; test repeated units and split lines before launch.",
       },
       {
         question: "Is there a setup guide with video tutorials?",
@@ -549,7 +549,7 @@ export const resources = [
     question:
       "How can a Shopify merchant give a bigger discount as the cart grows, for example 10% off two units and 15% off three?",
     readingTime: "6 min read",
-    reviewed: "28 November 2026",
+    reviewed: "22 December 2026",
     href: "/resources/shopify-tiered-discounts",
     linkLabel: "Read the tiered discounts guide",
     accent: "coral",
@@ -594,6 +594,20 @@ export const resources = [
     reviewed: "21 December 2026",
     href: "/resources/shopify-spend-more-save-more",
     linkLabel: "Read the spend more, save more guide",
+    accent: "coral",
+  },
+  {
+    slug: "shopify-mix-and-match-discount",
+    category: "Promotion operations",
+    title: "Mix and match discounts in Shopify",
+    description:
+      "Let different products count toward one quantity tier with Shopify's own discounts or an app, keep tiers from stacking, and test mixed carts.",
+    question:
+      "How can a Shopify merchant give 10% off any 3 items from a collection and 15% off any 5?",
+    readingTime: "6 min read",
+    reviewed: "22 December 2026",
+    href: "/resources/shopify-mix-and-match-discount",
+    linkLabel: "Read the mix and match guide",
     accent: "coral",
   },
   {

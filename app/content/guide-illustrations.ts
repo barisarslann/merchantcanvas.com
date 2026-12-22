@@ -27,6 +27,13 @@ export const guideIllustrations = {
     alt: "Cart with one $24 notebook and a Cart Progress bar saying the shopper is $26 away from the first reward at $50.",
     caption: "Real cart in the MultiTier Discounts demo store, not a customer result. Cart Progress shows $26 left to reach the $50 reward.",
   },
+  mixAndMatchSetup: {
+    src: "/images/shopify-mix-and-match-discount-setup.jpg",
+    width: 1200,
+    height: 900,
+    alt: "Conditions step of a Quantity Breaks campaign with three notebooks selected and Quantity counting set to All eligible products together.",
+    caption: "Real campaign form in the MultiTier Discounts demo store, not a customer result. The three notebooks count together toward each tier.",
+  },
   discountsTr: {
     src: "/images/shopify-indirim-rehberi-tr.png",
     width: 1200,
