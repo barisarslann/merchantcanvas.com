@@ -611,6 +611,20 @@ export const resources = [
     accent: "coral",
   },
   {
+    slug: "shopify-scripts-replacement",
+    category: "Promotion operations",
+    title: "How to replace Shopify Scripts discounts",
+    description:
+      "See what Shopify's own discounts cover after Scripts, rebuild tiered and gift Scripts in one app, and check that each discount still applies.",
+    question:
+      "How can a Shopify Plus store rebuild the tiered discounts and gifts its Scripts used to give?",
+    readingTime: "8 min read",
+    reviewed: "24 December 2026",
+    href: "/resources/shopify-scripts-replacement",
+    linkLabel: "Read the Scripts replacement guide",
+    accent: "coral",
+  },
+  {
     slug: "shopify-b2b-quote-approval-workflow",
     category: "B2B operations",
     title: "A practical Shopify B2B quote approval workflow",
