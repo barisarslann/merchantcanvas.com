@@ -170,7 +170,15 @@ export default function AutomaticDiscountLimitPage() {
           another campaign, and another slot.
         </li>
         <li>A code campaign is a discount code, not an automatic discount.</li>
-        <li>When you stop a campaign, its Shopify discount is deactivated.</li>
+        <li>
+          An inactive campaign doesn’t take a slot. When you stop a campaign
+          or save it as an inactive draft, its Shopify discount isn’t active
+          or scheduled.
+        </li>
+        <li>
+          If your store already has 25, the app tells you when you save or
+          turn on a campaign, with a link to Discounts.
+        </li>
         <li>
           On the Pro plan, “unlimited campaigns” means the app sets no cap.
           Shopify’s limit of 25 still applies to automatic campaigns.
