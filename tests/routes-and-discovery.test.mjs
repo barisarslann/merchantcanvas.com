@@ -44,6 +44,7 @@ test("renders every required public route with metadata", async () => {
     "/resources/shopify-scripts-replacement",
     "/resources/multitier-discounts-vs-kite",
     "/resources/multitier-discounts-vs-discounty",
+    "/resources/shopify-script-tags-deprecation",
     "/resources/shopify-b2b-quote-approval-workflow",
     "/tr/shopify-indirim-nasil-yapilir",
     "/about",
@@ -102,6 +103,7 @@ test("ships crawler, AI summary, sitemap, evidence, and Pages assets", async () 
   assert.match(sitemap, /shopify-scripts-replacement/);
   assert.match(sitemap, /multitier-discounts-vs-kite/);
   assert.match(sitemap, /multitier-discounts-vs-discounty/);
+  assert.match(sitemap, /shopify-script-tags-deprecation/);
   assert.match(sitemap, /shopify-b2b-quote-approval-workflow/);
   assert.match(sitemap, /\/tr\/shopify-indirim-nasil-yapilir/);
   assert.match(sitemap, /https:\/\/merchantcanvas\.com\/docs\/multitier-discounts/);
@@ -156,6 +158,7 @@ test("MTD install calls to action and B2B coming-soon status stay truthful", asy
     "/resources/shopify-scripts-replacement",
     "/resources/multitier-discounts-vs-kite",
     "/resources/multitier-discounts-vs-discounty",
+    "/resources/shopify-script-tags-deprecation",
   ];
 
   for (const route of installRoutes) {

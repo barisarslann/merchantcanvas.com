@@ -625,6 +625,20 @@ export const resources = [
     accent: "coral",
   },
   {
+    slug: "shopify-script-tags-deprecation",
+    category: "Promotion operations",
+    title: "Shopify script tags stop on March 1, 2027",
+    description:
+      "Find the discount, gift and upsell widgets that still load through script tags, what to turn on in the theme editor, and how to test your offers before March 1, 2027.",
+    question:
+      "Which Shopify storefront widgets stop showing when script tags end on March 1, 2027, and what should a store turn on?",
+    readingTime: "6 min read",
+    reviewed: "24 December 2026",
+    href: "/resources/shopify-script-tags-deprecation",
+    linkLabel: "Read the script tags guide",
+    accent: "coral",
+  },
+  {
     slug: "multitier-discounts-vs-kite",
     category: "App comparison",
     title: "Kite vs MultiTier Discounts",
