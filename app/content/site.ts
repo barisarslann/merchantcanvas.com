@@ -625,6 +625,34 @@ export const resources = [
     accent: "coral",
   },
   {
+    slug: "multitier-discounts-vs-kite",
+    category: "App comparison",
+    title: "Kite vs MultiTier Discounts",
+    description:
+      "Free plans, order limits, Shopify Plus, customer tags, checkout gifts and analytics side by side, from public listings checked on 24 December 2026.",
+    question:
+      "How do Kite and MultiTier Discounts compare on price, order limits and targeting for Shopify discounts?",
+    readingTime: "5 min read",
+    reviewed: "24 December 2026",
+    href: "/resources/multitier-discounts-vs-kite",
+    linkLabel: "Read the Kite comparison",
+    accent: "coral",
+  },
+  {
+    slug: "multitier-discounts-vs-discounty",
+    category: "App comparison",
+    title: "Discounty vs MultiTier Discounts",
+    description:
+      "Free plans, tiers, gifts, variant limits, POS, customer targeting and price editing side by side, from public listings checked on 24 December 2026.",
+    question:
+      "How do Discounty and MultiTier Discounts compare on tiers, gifts, variant limits and price editing?",
+    readingTime: "5 min read",
+    reviewed: "24 December 2026",
+    href: "/resources/multitier-discounts-vs-discounty",
+    linkLabel: "Read the Discounty comparison",
+    accent: "coral",
+  },
+  {
     slug: "shopify-b2b-quote-approval-workflow",
     category: "B2B operations",
     title: "A practical Shopify B2B quote approval workflow",
