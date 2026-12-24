@@ -19,6 +19,7 @@ const SCRIPTS_ROUTE = "/resources/shopify-scripts-replacement";
 const VS_KITE_ROUTE = "/resources/multitier-discounts-vs-kite";
 const VS_DISCOUNTY_ROUTE = "/resources/multitier-discounts-vs-discounty";
 const SCRIPT_TAGS_ROUTE = "/resources/shopify-script-tags-deprecation";
+const LIMIT_ROUTE = "/resources/shopify-automatic-discount-limit";
 // Guides whose image is a real demo-store screenshot rather than an illustration.
 const REAL_SCREENSHOT_ROUTES = new Set([FREE_GIFT_ROUTE, BXGY_ROUTE, SPEND_ROUTE, MIX_MATCH_ROUTE, SCRIPTS_ROUTE, VS_KITE_ROUTE, VS_DISCOUNTY_ROUTE, SCRIPT_TAGS_ROUTE]);
 const PUBLIC_ROUTES = [
@@ -43,6 +44,7 @@ const PUBLIC_ROUTES = [
   VS_KITE_ROUTE,
   VS_DISCOUNTY_ROUTE,
   SCRIPT_TAGS_ROUTE,
+  LIMIT_ROUTE,
   "/resources/shopify-b2b-quote-approval-workflow",
   TR_GUIDE_ROUTE,
   "/about",
@@ -103,6 +105,7 @@ const ARTICLE_ROUTES = [
   VS_KITE_ROUTE,
   VS_DISCOUNTY_ROUTE,
   SCRIPT_TAGS_ROUTE,
+  LIMIT_ROUTE,
   "/resources/shopify-b2b-quote-approval-workflow",
   TR_GUIDE_ROUTE,
 ];
@@ -119,6 +122,7 @@ const PUBLISHED_BY_ROUTE = {
   [VS_KITE_ROUTE]: "2026-12-24",
   [VS_DISCOUNTY_ROUTE]: "2026-12-24",
   [SCRIPT_TAGS_ROUTE]: "2026-12-24",
+  [LIMIT_ROUTE]: "2026-12-24",
   "/resources/shopify-b2b-quote-approval-workflow": "2026-07-27",
   [TR_GUIDE_ROUTE]: "2026-11-20",
 };
@@ -145,6 +149,7 @@ const LAST_MODIFIED_BY_ROUTE = {
   [VS_KITE_ROUTE]: "2026-12-24",
   [VS_DISCOUNTY_ROUTE]: "2026-12-24",
   [SCRIPT_TAGS_ROUTE]: "2026-12-24",
+  [LIMIT_ROUTE]: "2026-12-24",
   "/resources/shopify-b2b-quote-approval-workflow": "2026-11-02",
   [TR_GUIDE_ROUTE]: "2026-11-30",
   "/about": "2026-07-29",
@@ -558,6 +563,7 @@ test("sitemap, robots, canonicals, and internal links agree", async () => {
     VS_KITE_ROUTE,
     VS_DISCOUNTY_ROUTE,
     SCRIPT_TAGS_ROUTE,
+    LIMIT_ROUTE,
     "/resources/shopify-b2b-quote-approval-workflow",
     TR_GUIDE_ROUTE,
   ]) {

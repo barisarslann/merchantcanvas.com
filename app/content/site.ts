@@ -639,6 +639,20 @@ export const resources = [
     accent: "coral",
   },
   {
+    slug: "shopify-automatic-discount-limit",
+    category: "Promotion operations",
+    title: "How to stay under Shopify’s 25 automatic discount limit",
+    description:
+      "See what takes one of Shopify's 25 automatic discount slots, why tiers for each product fill the list, and five ways to make room.",
+    question:
+      "What counts toward Shopify's limit of 25 automatic discounts, and how can a store stay under it?",
+    readingTime: "6 min read",
+    reviewed: "24 December 2026",
+    href: "/resources/shopify-automatic-discount-limit",
+    linkLabel: "Read the automatic discount limit guide",
+    accent: "coral",
+  },
+  {
     slug: "multitier-discounts-vs-kite",
     category: "App comparison",
     title: "Kite vs MultiTier Discounts",
