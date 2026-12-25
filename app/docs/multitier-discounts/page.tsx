@@ -196,6 +196,30 @@ const supplements: Record<string, ReactNode> = {
       </p>
     </>
   ),
+  theme: (
+    <>
+      <h3>Cart drawer apps</h3>
+      <p>
+        Gift Auto-Add works beside cart drawer apps such as UpCart and Slide Cart. When MTD adds or removes a gift,
+        the app&apos;s drawer shows the change, and MTD does not open the theme&apos;s own drawer over it.
+      </p>
+      <ul>
+        <li>
+          If the drawer app has its own free gift or reward feature, set up each gift in one app only. Two apps
+          handling the same gift can conflict.
+        </li>
+        <li>
+          The Cart Progress block shows on the cart page and in a theme drawer that accepts app blocks. It does not
+          show inside a cart drawer app. Use the drawer app&apos;s own progress bar there, or add Cart Progress to the
+          cart page.
+        </li>
+      </ul>
+      <p>
+        With the drawer app turned on, test add, remove, add again, remove again and checkout, as with any other cart
+        change.
+      </p>
+    </>
+  ),
 };
 
 const schema = {

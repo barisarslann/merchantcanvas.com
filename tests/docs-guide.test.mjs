@@ -247,10 +247,15 @@ test("site-owned guide additions render inside their sections without touching t
   assert.match(quantityText, /Tier 1 — item 2/);
   assert.match(quantityText, /Shopify suggests \$75, not \$80 or \$70/);
   assert.match(visibleText(section("cart-value")), /choose Once per order in Rewards/);
+  const theme = visibleText(section("theme"));
+  assert.match(theme, /Gift Auto-Add works beside cart drawer apps such as UpCart and Slide Cart/);
+  assert.match(theme, /set up each gift in one app only/);
+  assert.match(theme, /It does not show inside a cart drawer app/);
   const imported = data.sections.flatMap(item => item.parts).map(part => part.html ?? "").join("\n");
   assert.doesNotMatch(imported, /Quantity offer cards|Add to product page/, "additions stay out of the imported JSON");
   assert.doesNotMatch(imported, /first-item-positions|Once per order/, "push 3 additions stay out of the imported JSON");
   assert.doesNotMatch(imported, /Choose campaign type|choose-offer/, "offer step additions stay out of the imported JSON");
+  assert.doesNotMatch(imported, /UpCart|Slide Cart/, "cart drawer additions stay out of the imported JSON");
 });
 
 test("documentation has its own canonical and breadcrumb without duplicating the watch-page schema", async () => {
