@@ -27,8 +27,8 @@ export default function MultiTierDiscountsPrivacyPolicy() {
             <p className="eyebrow">MultiTier Discounts · MerchantCanvas</p>
             <h1>Privacy Policy</h1>
             <p><strong>Short version:</strong> We access only the Shopify data needed to run your discount campaigns. We do not sell your data. We do not use it for advertising. You can ask us to delete your data at any time.</p>
-            <span>Last updated: December 22, 2026</span>
-            <p><small>Moved to merchantcanvas.com on November 15, 2026. Updated on December 3, 2026 to describe setup diagnostics, internal email alerts and product usage analytics; on December 4, 2026 to clarify how long product usage analytics is kept; on December 11, 2026 to describe alerts about failed campaign saves and the setup summary in uninstall alerts; on December 21, 2026 to describe daily order counts; and on December 22, 2026 to describe encrypted database backups.</small></p>
+            <span>Last updated: December 27, 2026</span>
+            <p><small>Moved to merchantcanvas.com on November 15, 2026. Updated on December 3, 2026 to describe setup diagnostics, internal email alerts and product usage analytics; on December 4, 2026 to clarify how long product usage analytics is kept; on December 11, 2026 to describe alerts about failed campaign saves and the setup summary in uninstall alerts; on December 21, 2026 to describe daily order counts; on December 22, 2026 to describe encrypted database backups; and on December 27, 2026 to describe daily order totals.</small></p>
           </div>
         </header>
         <div className={`container narrow legal-body ${styles.policyBody}`}>
@@ -44,7 +44,7 @@ export default function MultiTierDiscountsPrivacyPolicy() {
               <li><strong>Shop information:</strong> Store name, domain, timezone, currency code, and IANA timezone. Used to configure discount campaigns correctly.</li>
               <li><strong>OAuth session token:</strong> Used to authenticate your store and maintain your session within the app. Required by Shopify&apos;s embedded app standard.</li>
               <li><strong>Products and collections:</strong> Product titles, IDs, variants, and collection memberships. Used only when you select products or collections as campaign targets.</li>
-              <li><strong>Orders:</strong> Order line items and applied discounts. Used to calculate campaign analytics and discount attribution, and to count each day&apos;s orders so we can check that your campaigns apply. We access only the order data required for these purposes.</li>
+              <li><strong>Orders:</strong> Order line items, product total, currency and applied discounts. Used to calculate campaign analytics and discount attribution, to count each day&apos;s orders so we can check that your campaigns apply, and to add up each day&apos;s order value for reports in the app. We access only the order data required for these purposes.</li>
               <li><strong>Customer tags:</strong> Tag names only. Used when you configure customer-segment targeting for a campaign.</li>
               <li><strong>Discount nodes:</strong> We create and manage Shopify discount records on your behalf when you activate a campaign.</li>
               <li><strong>Merchant feedback submissions:</strong> Ratings and written feedback that you voluntarily submit inside the app. Used only for support and product improvement.</li>
@@ -57,7 +57,8 @@ export default function MultiTierDiscountsPrivacyPolicy() {
               <li><strong>Session data:</strong> Your store&apos;s Shopify OAuth access token and session identifier. Required for the app to function. Access tokens are stored encrypted at the application layer.</li>
               <li><strong>Campaign configurations:</strong> Names, discount tiers, trigger settings, start/end dates, and usage limits you define. This is the core data of the app.</li>
               <li><strong>Analytics records:</strong> Pseudonymized order references, the campaign applied, discount amounts, and timestamps. Used to power your analytics dashboard. No customer names, emails, phone numbers, or addresses are stored.</li>
-              <li><strong>Daily order counts:</strong> For each day, the number of orders your store received, how many got a discount from the app, and how many got another discount. Used to check that your active campaigns apply to real orders. Test orders are not counted. These are counts only, with no order references, amounts, products or customer details.</li>
+              <li><strong>Daily order counts and totals:</strong> For each day, the number of orders your store received, how many got a discount from the app, and how many got another discount. For orders with a discount from the app, with another discount and with no discount, we also store the total order value in your store&apos;s currency. Order value is the product total after discounts when the order was placed. It does not include shipping or tips, it includes tax if your prices include tax, and later refunds are not deducted. Used to check that your active campaigns apply to real orders, and for reports in the app, such as average order value. Test orders are not included. If a group has only one order that day, its total is that order&apos;s value. These counts and totals contain no order references, products or customer details.</li>
+              <li><strong>Duplicate order check:</strong> To avoid counting an order twice, we keep a pseudonymized order reference and the time we received it, apart from the totals, for up to 3 days.</li>
               <li><strong>App settings:</strong> Your preferred language, discount threshold settings, and onboarding state.</li>
               <li><strong>Feedback records:</strong> Merchant-submitted ratings, comments, plan, and campaign count at the time of submission.</li>
               <li><strong>Setup diagnostics:</strong> When enabled for new installations, a pseudonymous store and installation reference, the campaign form steps you reach, the starter templates you open, save attempts, fixed warning and error categories (such as the HTTP status of a failed save or the type of error shown on an app page), and the time of the first successful save. Collected only during the first seven days of an installation. These records contain no form values, error messages, campaign or product names, resource IDs, discount codes, staff or shopper details, or session recordings.</li>
@@ -70,7 +71,7 @@ export default function MultiTierDiscountsPrivacyPolicy() {
             <ul>
               <li>Display and manage your discount campaigns within the app</li>
               <li>Apply campaign logic at checkout via Shopify Functions</li>
-              <li>Show analytics on your campaign performance</li>
+              <li>Show analytics on your campaign performance and reports on your daily order totals</li>
               <li>Sync discount widget data to your storefront (via Shopify metafields)</li>
               <li>Process billing through Shopify&apos;s built-in billing API</li>
               <li>Review merchant feedback, debug issues, and improve the app experience</li>
@@ -96,7 +97,7 @@ export default function MultiTierDiscountsPrivacyPolicy() {
               <li><strong>Active stores:</strong> Data is retained for as long as the app is installed on your store.</li>
               <li><strong>After uninstallation:</strong> When you uninstall the app, your session is immediately deleted. Campaign and analytics data is retained for up to 30 days for recovery and support purposes, then permanently deleted.</li>
               <li><strong>Setup diagnostics:</strong> Deleted after 30 days, or earlier on a shop deletion request.</li>
-              <li><strong>Daily order counts:</strong> Kept for 90 days. Deleted with your other data after uninstallation, or earlier on a shop deletion request.</li>
+              <li><strong>Daily order counts and totals:</strong> Kept for 90 days. The order references used to avoid counting an order twice are kept for up to 3 days. All of them are deleted with your other data after uninstallation, or earlier on a shop deletion request.</li>
               <li><strong>Product usage analytics:</strong> Kept for one year. PostHog removes expired events in a monthly cleanup, so some may remain for up to about two months longer. Deleted within 30 days of a shop deletion request.</li>
               <li><strong>Backups:</strong> We keep encrypted database backups for about 30 days so we can recover from a server failure. A copy is stored with Cloudflare R2 in the European Union. Data that is deleted, including after uninstallation or a deletion request, can remain in these backups until they expire, about 30 days later. Backups are only used to recover from a failure.</li>
               <li><strong>On request:</strong> You may request immediate deletion of all data associated with your store at any time by contacting us.</li>

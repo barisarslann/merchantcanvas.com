@@ -13,22 +13,23 @@ const BASE = "/apps/multitier-discounts";
 // 2026-12-04 (PostHog's one-year retention and monthly cleanup); sections 3 and 5 on
 // 2026-12-11 (failed-save alerts and the uninstall setup summary); sections 2, 3 and 6
 // on 2026-12-21 (daily order counts); sections 6 and 9 on 2026-12-22 (encrypted database
-// backups in Cloudflare R2, EU); the rest are unchanged.
+// backups in Cloudflare R2, EU); sections 2, 3, 4 and 6 on 2026-12-27 (daily order totals
+// and the duplicate order check); the rest are unchanged.
 const POLICIES = [
   {
     route: `${BASE}/privacy-policy`,
     sibling: `${BASE}/terms-of-service`,
     title: "Privacy Policy",
-    lastUpdated: "December 22, 2026",
+    lastUpdated: "December 27, 2026",
     source: "https://multi-tier-discounts.barisarslan.com.tr/privacy-policy",
     sourceSha256: "65a897e9299e993aa81fff0d476f6bbabcd134f77bb8cf0b5dfce714a4ef195b",
     sections: [
       "67706688fcaaa70077a44a264d51378364d7fba5eb2cf0322b314a203fc706e6",
-      "2332b926884831151eec580b341842d8b85e5d2abfa28c0ddb2f14c8c5546bc7",
-      "0f3f0a4924dbc183f6b2169847df09a4e8277ee145f280daee238839c5212ad4",
-      "bdf10accf9c37bc834f79892b343de8dc6bc6f69f9bbc407f470702431b48d42",
+      "8c3f98a0f2703dcf20f2b8cbcc36fb4d046b4855ff929f511da6bd97054bc8ec",
+      "1e7677749789e756c525053c9bfa63cac6f9bfe37e4391b3afe16673110500e3",
+      "5641d216db5cae2d062c182bf6191b642d8094ae5d2c11336300b29dd22109f1",
       "33fce429b9742474416903884d14485074b0ca280b25de71dfd4d55db3618954",
-      "d1a17bd316e886c68366e774fd7dc8a1898a9cd960c9b337b4a5ed907a062ad9",
+      "61bdc2316c9dd331cf98eca1fb6f6f8b432b5be538640c1f865ba883039e3d02",
       "77e38a6f37bc76bdc47235e3b9d32df58473b4aefe6664c08a70a7147c8d3627",
       "2573801e103917e8d82d42cf15cb3fbc31a679eb57a897bbe9b33069adade353",
       "92ce3a07b106b7fd824f09594c3dcc8797bf97c39837cd7cddb2d785177ee11d",
@@ -120,4 +121,12 @@ test("app privacy discloses server-only PostHog analytics without loading it", a
   assert.ok(html.includes('href="https://posthog.com/privacy"'));
   assert.match(visibleText(html), /no PostHog script runs in Shopify Admin, on your storefront or at checkout/);
   assert.doesNotMatch(html, /(?:src|href)="https:\/\/[a-z.-]*posthog\.com\/(?:static|array|i\/)/);
+});
+
+test("app privacy says what the daily order totals hold and for how long", async () => {
+  const text = visibleText(await render(`${BASE}/privacy-policy`));
+  assert.match(text, /total order value in your store's currency/);
+  assert.match(text, /it includes tax if your prices include tax, and later refunds are not deducted/);
+  assert.match(text, /pseudonymized order reference and the time we received it, apart from the totals, for up to 3 days/);
+  assert.match(text, /Daily order counts and totals: Kept for 90 days\./);
 });
