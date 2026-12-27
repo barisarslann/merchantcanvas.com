@@ -20,8 +20,9 @@ const VS_KITE_ROUTE = "/resources/multitier-discounts-vs-kite";
 const VS_DISCOUNTY_ROUTE = "/resources/multitier-discounts-vs-discounty";
 const SCRIPT_TAGS_ROUTE = "/resources/shopify-script-tags-deprecation";
 const LIMIT_ROUTE = "/resources/shopify-automatic-discount-limit";
+const FREE_APPS_ROUTE = "/resources/free-shopify-discount-apps";
 // Guides whose image is a real demo-store screenshot rather than an illustration.
-const REAL_SCREENSHOT_ROUTES = new Set([FREE_GIFT_ROUTE, BXGY_ROUTE, SPEND_ROUTE, MIX_MATCH_ROUTE, SCRIPTS_ROUTE, VS_KITE_ROUTE, VS_DISCOUNTY_ROUTE, SCRIPT_TAGS_ROUTE]);
+const REAL_SCREENSHOT_ROUTES = new Set([FREE_GIFT_ROUTE, BXGY_ROUTE, SPEND_ROUTE, MIX_MATCH_ROUTE, SCRIPTS_ROUTE, VS_KITE_ROUTE, VS_DISCOUNTY_ROUTE, SCRIPT_TAGS_ROUTE, FREE_APPS_ROUTE]);
 const PUBLIC_ROUTES = [
   "/",
   "/apps",
@@ -45,6 +46,7 @@ const PUBLIC_ROUTES = [
   VS_DISCOUNTY_ROUTE,
   SCRIPT_TAGS_ROUTE,
   LIMIT_ROUTE,
+  FREE_APPS_ROUTE,
   "/resources/shopify-b2b-quote-approval-workflow",
   TR_GUIDE_ROUTE,
   "/about",
@@ -88,6 +90,7 @@ const ARTICLE_ROUTES = [
   VS_DISCOUNTY_ROUTE,
   SCRIPT_TAGS_ROUTE,
   LIMIT_ROUTE,
+  FREE_APPS_ROUTE,
   "/resources/shopify-b2b-quote-approval-workflow",
   TR_GUIDE_ROUTE,
 ];
@@ -105,6 +108,7 @@ const PUBLISHED_BY_ROUTE = {
   [VS_DISCOUNTY_ROUTE]: "2026-12-24",
   [SCRIPT_TAGS_ROUTE]: "2026-12-24",
   [LIMIT_ROUTE]: "2026-12-24",
+  [FREE_APPS_ROUTE]: "2026-12-27",
   "/resources/shopify-b2b-quote-approval-workflow": "2026-07-27",
   [TR_GUIDE_ROUTE]: "2026-11-20",
 };
@@ -133,6 +137,7 @@ const LAST_MODIFIED_BY_ROUTE = {
   [SCRIPT_TAGS_ROUTE]: "2026-12-24",
   [LIMIT_ROUTE]: "2026-12-24",
   "/resources/shopify-b2b-quote-approval-workflow": "2026-12-27",
+  [FREE_APPS_ROUTE]: "2026-12-27",
   [TR_GUIDE_ROUTE]: "2026-11-30",
   "/about": "2026-12-27",
   "/contact": "2026-12-27",
@@ -546,6 +551,7 @@ test("sitemap, robots, canonicals, and internal links agree", async () => {
     VS_DISCOUNTY_ROUTE,
     SCRIPT_TAGS_ROUTE,
     LIMIT_ROUTE,
+    FREE_APPS_ROUTE,
     "/resources/shopify-b2b-quote-approval-workflow",
     TR_GUIDE_ROUTE,
   ]) {

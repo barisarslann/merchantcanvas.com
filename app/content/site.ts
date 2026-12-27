@@ -604,6 +604,20 @@ export const resources = [
     accent: "coral",
   },
   {
+    slug: "free-shopify-discount-apps",
+    category: "App comparison",
+    title: "Free Shopify discount apps with no order limit",
+    description:
+      "Ten free plans side by side: which limit orders or revenue, which limit offers or products, and which one fits, from public listings checked on 27 December 2026.",
+    question:
+      "Which Shopify discount apps have a free plan without an order or revenue limit, and what do they limit instead?",
+    readingTime: "6 min read",
+    reviewed: "27 December 2026",
+    href: "/resources/free-shopify-discount-apps",
+    linkLabel: "Read the free apps comparison",
+    accent: "coral",
+  },
+  {
     slug: "multitier-discounts-vs-kite",
     category: "App comparison",
     title: "Kite vs MultiTier Discounts",

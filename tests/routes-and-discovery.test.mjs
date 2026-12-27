@@ -46,6 +46,7 @@ test("renders every required public route with metadata", async () => {
     "/resources/multitier-discounts-vs-discounty",
     "/resources/shopify-script-tags-deprecation",
     "/resources/shopify-automatic-discount-limit",
+    "/resources/free-shopify-discount-apps",
     "/resources/shopify-b2b-quote-approval-workflow",
     "/tr/shopify-indirim-nasil-yapilir",
     "/about",
@@ -108,6 +109,7 @@ test("ships crawler, AI summary, sitemap, evidence, and Pages assets", async () 
   assert.match(sitemap, /multitier-discounts-vs-discounty/);
   assert.match(sitemap, /shopify-script-tags-deprecation/);
   assert.match(sitemap, /shopify-automatic-discount-limit/);
+  assert.match(sitemap, /free-shopify-discount-apps/);
   assert.match(sitemap, /shopify-b2b-quote-approval-workflow/);
   assert.match(sitemap, /\/tr\/shopify-indirim-nasil-yapilir/);
   assert.match(sitemap, /https:\/\/merchantcanvas\.com\/docs\/multitier-discounts/);
@@ -164,6 +166,7 @@ test("MTD install calls to action and BundleCanvas coming-soon status stay truth
     "/resources/multitier-discounts-vs-discounty",
     "/resources/shopify-script-tags-deprecation",
     "/resources/shopify-automatic-discount-limit",
+    "/resources/free-shopify-discount-apps",
   ];
 
   for (const route of installRoutes) {

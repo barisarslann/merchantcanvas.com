@@ -1673,6 +1673,11 @@ html[data-theme="dark"] .footer-button:hover {
 }
 
 @media (max-width: 760px) {
+  html[data-theme="dark"] .comparison-table [role="row"]:not(.comparison-head) span:first-child,
+  html[data-theme="dark"] .article-table [role="row"]:not(.article-table-head) span:first-child {
+    color: var(--accent);
+  }
+
   .container,
   .container.narrow {
     width: min(100% - 32px, 1240px);
