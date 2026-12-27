@@ -24,8 +24,8 @@ export default function SecondItemDiscountPage() {
       description={description}
       category="Promotion operations"
       readingTime="6 min read"
-      reviewed="19 November 2026"
-      reviewedIso="2026-11-19"
+      reviewed="27 December 2026"
+      reviewedIso="2026-12-27"
       published="19 November 2026"
       publishedIso="2026-11-19"
       illustration={guideIllustrations.quantityBreaks}
@@ -34,7 +34,7 @@ export default function SecondItemDiscountPage() {
         "Decide which item is the second: the cheaper one, the more expensive one, or the one added second.",
         "Shopify's own Buy X Get Y discount can cover a simple second-item offer.",
         "Use position rules when the second and third items need different rewards.",
-        "Two units on one cart line fill one position, so test repeated items separately.",
+        "For two units of the same item, use a rule that counts units, not cart lines.",
       ]}
     >
       <p className="answer-first">
@@ -134,18 +134,53 @@ export default function SecondItemDiscountPage() {
 
       <h2>Two units of the same item</h2>
       <p>
-        Position rules count eligible cart lines. Two units of the same variant
-        on one line fill one position, not two. Shopify can also group
+        Price-position rules count eligible cart lines. Two units of the same
+        variant on one line fill one position, not two. Shopify can also group
         identical units on one line or split them by line properties, so do not
         judge the result by the rows you see.
       </p>
       <p>
-        If the offer is “buy two of the same product, get the second half
-        price”, a quantity break can give the same total. Two $18 units with
-        the second at 50% off cost $27; two units at 25% off each also cost
-        $27. The totals only match at exactly two units. At three units, 25%
-        off each saves more than one half-price item, so write the expected
-        total for two, three and four units before you choose.
+        To give half price on the second unit of the same item, count units
+        instead of cart lines. In MultiTier Discounts:
+      </p>
+      <ol>
+        <li>Create a new Quantity Breaks campaign and choose “Discount each unit by position”.</li>
+        <li>Select the eligible products or variants, up to 100.</li>
+        <li>Set position 1 to 0% and position 2 to 50%.</li>
+        <li>For “Units after the last position”, choose “No further discount”.</li>
+      </ol>
+      <p>
+        This makes one unit half price, not every second unit. The last setting
+        decides what happens from the third unit on, so choose the offer you
+        mean:
+      </p>
+      <div className="article-table" role="table" aria-label="Cart totals for units of the same $18 item">
+        <div role="row" className="article-table-head">
+          <span role="columnheader">Offer on an $18 item</span>
+          <span role="columnheader">Units after the last position</span>
+          <span role="columnheader">Total for 2, 3 and 4 units</span>
+        </div>
+        <div role="row">
+          <span role="cell">Only the second unit is half price</span>
+          <span role="cell">No further discount</span>
+          <span role="cell">$27, $45, $63</span>
+        </div>
+        <div role="row">
+          <span role="cell">Every unit after the first is half price</span>
+          <span role="cell">Keep the last rate</span>
+          <span role="cell">$27, $36, $45</span>
+        </div>
+        <div role="row">
+          <span role="cell">One of each pair is half price</span>
+          <span role="cell">Repeat the position sequence</span>
+          <span role="cell">$27, $45, $54</span>
+        </div>
+      </div>
+      <p>
+        A plain quantity break of 25% off each unit also costs $27 for two, but
+        the totals match only there: three units cost $40.50 and four cost $54.
+        Write the expected total for two, three and four units before you
+        choose.
       </p>
 
       <h2>Check the margin</h2>

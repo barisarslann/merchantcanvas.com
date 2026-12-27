@@ -1053,6 +1053,15 @@ html[data-theme="dark"] .button-primary:hover {
   color: var(--muted);
 }
 
+.pricing-note a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.pricing-note + .pricing-note {
+  margin-top: var(--space-1);
+}
+
 .plan-eligibility {
   margin: 0 0 var(--space-2);
   color: var(--muted);

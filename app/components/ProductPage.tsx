@@ -49,7 +49,7 @@ export function ProductPage({ product }: { product: Product }) {
         ...(installUrl ? { downloadUrl: installUrl } : {}),
         description: product.definition,
         mainEntityOfPage: { "@id": pageId },
-        offers: product.plans.map((plan) => {
+        ...(product.plans.length > 0 ? { offers: product.plans.map((plan) => {
           const offerAvailability =
             product.availabilityStatus === "live" &&
             plan.presentation === "card"
@@ -68,7 +68,7 @@ export function ProductPage({ product }: { product: Product }) {
               `${plan.limit}. ${plan.bestFor}. ${plan.eligibility}. ${product.availability}`,
             offeredBy: { "@id": organizationId },
           };
-        }),
+        }) } : {}),
         provider: { "@id": organizationId },
       },
       {
@@ -351,15 +351,31 @@ export function ProductPage({ product }: { product: Product }) {
             <div className="section-heading">
               <div>
                 <p className="eyebrow">Plans, pricing, and availability</p>
-                <h2>Choose by workflow depth, not feature count</h2>
+                <h2>
+                  {product.plans.length > 0
+                    ? "Choose by workflow depth, not feature count"
+                    : "Plans will be published before launch"}
+                </h2>
               </div>
               <p>
-                Clear limits and suitability make the package differences easy
-                to scan.
+                {product.plans.length > 0
+                  ? "Clear limits and suitability make the package differences easy to scan."
+                  : "The limits are in the answers below, so you can check the fit now."}
               </p>
             </div>
-            <PricingGrid plans={product.plans} />
+            {product.plans.length > 0 && <PricingGrid plans={product.plans} />}
             <p className="pricing-note">{product.pricingNote}</p>
+            {product.policies && (
+              <p className="pricing-note">
+                Before you install:{" "}
+                {product.policies.map((policy, index) => (
+                  <span key={policy.href}>
+                    {index > 0 && " · "}
+                    <Link href={policy.href}>{policy.label}</Link>
+                  </span>
+                ))}
+              </p>
+            )}
           </div>
         </section>
 
@@ -380,21 +396,23 @@ export function ProductPage({ product }: { product: Product }) {
           </div>
         </section>
 
-        <section className="section">
-          <div className="container related-resource">
-            <div>
-              <p className="eyebrow">Related guide</p>
-              <h2>{product.resource.title}</h2>
-              <p>{product.resource.description}</p>
+        {product.resource && (
+          <section className="section">
+            <div className="container related-resource">
+              <div>
+                <p className="eyebrow">Related guide</p>
+                <h2>{product.resource.title}</h2>
+                <p>{product.resource.description}</p>
+              </div>
+              <Link
+                className="button button-secondary"
+                href={product.resource.href}
+              >
+                {product.resource.linkLabel}
+              </Link>
             </div>
-            <Link
-              className="button button-secondary"
-              href={product.resource.href}
-            >
-              {product.resource.linkLabel}
-            </Link>
-          </div>
-        </section>
+          </section>
+        )}
 
         <section className={`closing-cta accent-${product.accent}`}>
           <div className="container closing-cta-inner">
@@ -450,10 +468,7 @@ export function ProductPage({ product }: { product: Product }) {
 }
 
 function ProductWorkflowVisual({ product }: { product: Product }) {
-  const labels =
-    product.slug === "multitier-discounts"
-      ? ["Offer", "Target", "Guardrails", "Checkout"]
-      : ["Quote", "Review", "Approval", "Draft order"];
+  const labels = product.workflowLabels;
 
   return (
     <div

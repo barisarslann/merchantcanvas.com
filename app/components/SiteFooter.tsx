@@ -18,8 +18,8 @@ export function SiteFooter() {
             />
           </Link>
           <p>
-            MultiTier Discounts is live for Shopify promotion workflows. B2B
-            Quote Approvals is coming soon.
+            MultiTier Discounts is live for Shopify promotion workflows.
+            BundleCanvas is coming soon.
           </p>
           <nav className="footer-social" aria-label="MerchantCanvas social profiles">
             {siteConfig.socialProfiles.map((profile) => (
@@ -32,7 +32,7 @@ export function SiteFooter() {
         <div>
           <h2>Products</h2>
           <Link href="/apps/multitier-discounts">MultiTier Discounts</Link>
-          <Link href="/apps/b2b-quote-approvals">B2B Quote Approvals</Link>
+          <Link href="/apps/bundlecanvas">BundleCanvas</Link>
           <Link href="/apps">All apps</Link>
         </div>
         <div>

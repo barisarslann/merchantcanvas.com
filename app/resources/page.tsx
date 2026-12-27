@@ -3,8 +3,8 @@ import { mtdEducation, resources, turkishResources } from "../content/site";
 import { pageMetadata } from "../lib/metadata";
 
 export const metadata = pageMetadata(
-  "Shopify promotion and B2B guides",
-  "Practical MerchantCanvas guides for Shopify quantity breaks, tiered promotions, B2B quote approvals, and draft-order workflows.",
+  "Shopify discount and promotion guides",
+  "Practical MerchantCanvas guides for Shopify quantity breaks, tiered discounts, free gifts, Buy X Get Y, and the limits to check before launch.",
   "/resources",
 );
 
@@ -14,11 +14,10 @@ export default function ResourcesPage() {
       <section className="page-hero page-hero-resources">
         <div className="container narrow">
           <p className="eyebrow">MerchantCanvas resources</p>
-          <h1>Shopify workflow guides for quantity breaks and B2B quote approvals.</h1>
+          <h1>Shopify guides for discounts, quantity breaks, and free gifts.</h1>
           <p className="page-lead">
-            Original, implementation-aware notes on Shopify promotion planning
-            and B2B quote operations. Clear enough to use, specific enough to
-            challenge your current process.
+            How to plan an offer, when Shopify’s own discounts are enough, and
+            what to test in the cart and at checkout before you launch.
           </p>
         </div>
       </section>
@@ -105,7 +104,7 @@ export default function ResourcesPage() {
             <span>Changelogs</span>
             <span>Campaign planning tools</span>
             <span>Discount margin calculators</span>
-            <span>B2B workflow templates</span>
+            <span>Box and bundle guides</span>
             <span>Agency implementation guides</span>
             <span>Permissioned case studies</span>
           </div>

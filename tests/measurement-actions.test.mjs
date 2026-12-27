@@ -174,7 +174,7 @@ test("contact mailto survives denied measurement and throwing tracking/storage",
 test("contact query topics and static-form disclosure are preserved", async () => {
   for (const [product, topic] of [
     ["multitier-discounts", "MultiTier Discounts fit, pricing, or implementation"],
-    ["b2b-quote-approvals", "B2B Quote Approvals launch update"],
+    ["bundlecanvas", "BundleCanvas launch update"],
   ]) {
     const app = await loadComponent("ContactForm");
     app.location.search = `?product=${product}`;

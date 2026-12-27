@@ -17,9 +17,8 @@ export default function AboutPage() {
           <h1>MerchantCanvas is a Shopify app studio for defined merchant workflows.</h1>
           <p className="page-lead">
             MerchantCanvas builds focused apps that turn a difficult merchant
-            workflow into a clear, operable system. The ambition is a
-            recognisable portfolio of four to five products—not a consultancy
-            disguised as software.
+            workflow into a clear, operable system. Each app does one job, and
+            its page says plainly what it does not do.
           </p>
         </div>
       </section>
@@ -61,9 +60,8 @@ export default function AboutPage() {
             <span>02</span>
             <h2>Technically capable</h2>
             <p>
-              Shopify Functions, Admin APIs, company context, draft orders,
-              theme integrations, and billing are foundations—not marketing
-              decoration.
+              Shopify Functions, Admin APIs, theme app blocks, and billing are
+              foundations—not marketing decoration.
             </p>
           </article>
           <article>
@@ -93,8 +91,6 @@ export default function AboutPage() {
             <h2>Clarity also comes from saying no.</h2>
           </div>
           <ul>
-            <li>A generic AI agency</li>
-            <li>A Shopify development consultancy</li>
             <li>A theme or template marketplace</li>
             <li>A broad “growth hacking” suite</li>
             <li>A collection of unrelated micro-tools</li>

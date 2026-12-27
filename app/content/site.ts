@@ -2,7 +2,7 @@ export const siteConfig = {
   name: "MerchantCanvas",
   legalName: "MerchantCanvas",
   description:
-    "MerchantCanvas publishes MultiTier Discounts for Shopify promotion workflows and is preparing B2B Quote Approvals.",
+    "MerchantCanvas publishes MultiTier Discounts for Shopify promotion workflows and is preparing BundleCanvas.",
   url:
     process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
     "https://merchantcanvas.com",
@@ -46,7 +46,7 @@ export type Plan = {
 };
 
 export type Product = {
-  slug: "multitier-discounts" | "b2b-quote-approvals";
+  slug: "multitier-discounts" | "bundlecanvas";
   name: string;
   listingName?: string;
   shortName: string;
@@ -65,11 +65,13 @@ export type Product = {
   usefulWhen: string[];
   notFor: string[];
   workflow: { step: string; title: string; copy: string }[];
+  workflowLabels: [string, string, string, string];
   capabilities: { title: string; copy: string }[];
   plans: Plan[];
   pricingNote: string;
+  policies?: { label: string; href: string }[];
   faq: { question: string; answer: string }[];
-  resource: {
+  resource?: {
     title: string;
     href: string;
     linkLabel: string;
@@ -158,6 +160,7 @@ export const products: Record<Product["slug"], Product> = {
           "Use storefront widgets to explain progress, then let Shopify Functions apply qualifying checkout logic.",
       },
     ],
+    workflowLabels: ["Offer", "Target", "Guardrails", "Checkout"],
     capabilities: [
       {
         title: "Discount the second and third items differently",
@@ -248,6 +251,11 @@ export const products: Record<Product["slug"], Product> = {
     ],
     pricingNote:
       "Every plan includes the standard campaign types; plans differ by the number of active campaigns, and the checkout mystery-gift presentation is Plus-only. Unlimited means no app-side cap; Shopify's own discount limits still apply. The public Shopify App Store listing shows Free, Starter, Pro, and Plus. Plus is available only to eligible Shopify Plus stores and is presented separately here from the three standard plans.",
+    policies: [
+      { label: "Privacy policy", href: "/apps/multitier-discounts/privacy-policy" },
+      { label: "Terms of service", href: "/apps/multitier-discounts/terms-of-service" },
+      { label: "Support", href: "/contact?product=multitier-discounts&intent=support" },
+    ],
     faq: [
       {
         question: "What does the Free plan include?",
@@ -337,175 +345,118 @@ export const products: Record<Product["slug"], Product> = {
       sourceUrl: "https://apps.shopify.com/multitier-discounts/reviews",
     },
   },
-  "b2b-quote-approvals": {
-    slug: "b2b-quote-approvals",
-    name: "B2B Quote Approvals",
-    shortName: "B2B Quotes",
-    category: "B2B operations",
+  // Claims below are limited to what was tried on a development store. Limits were
+  // compared with BundleCanvas docs/help at ee42a2f on 27 December 2026.
+  bundlecanvas: {
+    slug: "bundlecanvas",
+    name: "BundleCanvas",
+    shortName: "BundleCanvas",
+    category: "Boxes and bundles",
     accent: "blue",
-    eyebrow: "Shopify B2B sales operations",
-    headline:
-      "Approve Shopify B2B quotes and turn agreed terms into draft orders.",
+    eyebrow: "Shopify box and bundle builder",
+    headline: "Let shoppers build their own box on Shopify.",
     definition:
-      "B2B Quote Approvals is a Shopify Admin app for creating, reviewing, approving, sharing, and converting wholesale quotes into Shopify draft orders.",
+      "BundleCanvas is a Shopify app for selling fixed sets and boxes that shoppers fill themselves, with each product in the box listed at checkout and on the order.",
     summary:
-      "Keep buyer context, proposed pricing, PO details, approval decisions, revisions, and the draft-order handoff in one operational trail instead of an inbox-and-spreadsheet chain.",
+      "Make a fixed set, a box where the shopper picks a set number of items from your groups, or a capacity box where bigger items take more room. Stock comes off the products inside, and Box Watch warns you when stock stops a box from being filled.",
     availabilityStatus: "coming-soon",
     primaryAction: "Request a launch update",
-    primaryHref:
-      "/contact?product=b2b-quote-approvals&intent=launch-update",
+    primaryHref: "/contact?product=bundlecanvas&intent=launch-update",
     availability:
-      "Coming soon. The app is a feature-complete local beta preparing for production hosting and final Shopify review testing; it is not publicly installable yet.",
+      "Coming soon. BundleCanvas is being tested on Shopify development stores. It is not on the Shopify App Store yet and cannot be installed.",
     for: [
-      "Wholesale teams that manage quotes and approvals inside Shopify operations",
-      "Sales, finance, or operations teams that review value or discount thresholds",
-      "Agencies assessing a focused quote-to-draft-order workflow for a client",
+      "Shopify merchants selling gift boxes, tea or coffee boxes, and starter kits",
+      "Stores that want shoppers to choose what goes in a box at a price the store sets",
+      "Agencies preparing box and kit offers for client stores",
     ],
     usefulWhen: [
-      "Quote decisions are spread across email, spreadsheets, and manual Shopify entry",
-      "Buyer, company, company-location, catalog, PO, and pricing context must stay attached",
-      "Approved or accepted quotes should become Shopify draft orders without re-keying line items",
+      "Shoppers should pick, for example, 6 teas out of 20 and buy them as one box",
+      "Items differ in size, so a box should hold only so much",
+      "Your team packs orders from a list of each product in the box with its SKU",
     ],
     notFor: [
-      "You only need a generic hide-price or request-a-quote form",
-      "You need a full ERP, CRM, customer-account portal, or wholesale suite",
-      "You need a public install today; the production release path is not yet verified",
+      "You sell through Point of Sale, a headless storefront or the Buy Button",
+      "You need subscription boxes; a box can't be bought with a subscription",
+      "You need to install today; BundleCanvas is not on the Shopify App Store yet",
     ],
     workflow: [
       {
         step: "01",
-        title: "Create or receive",
-        copy:
-          "Build a quote in Shopify Admin or receive a narrow storefront request with buyer and line-item context.",
+        title: "Choose the box",
+        copy: "A fixed set, a box with a set number of items, or a capacity box.",
       },
       {
         step: "02",
-        title: "Evaluate",
+        title: "Add the products",
         copy:
-          "Check totals, discount percentage, PO details, expiry, catalog context, and the approval rules that match.",
+          "Make groups, choose the products and how many to pick from each, and set the box price.",
       },
       {
         step: "03",
-        title: "Approve or revise",
+        title: "Add it to your theme",
         copy:
-          "Record approvals, rejections, notes, and revisions in the quote history instead of a parallel inbox thread.",
+          "Add the BundleCanvas block to the product page in the theme editor, with no theme code to edit.",
       },
       {
         step: "04",
-        title: "Hand off to Shopify",
+        title: "Sell and pack",
         copy:
-          "Convert an approved or accepted quote into a Shopify draft order and use Shopify for invoice and payment-link workflows.",
+          "Checkout opens the box into its products. The order lists each one with its SKU, and stock comes off each product.",
       },
     ],
+    workflowLabels: ["Box", "Products", "Theme block", "Order"],
     capabilities: [
       {
-        title: "Give every quote one operational record",
+        title: "Three kinds of box",
         copy:
-          "Keep customer or company context, line items, pricing, discounts, PO number, expiry, notes, status, and history together.",
+          "Sell a fixed set, a box where shoppers pick a set number of items from your groups, or a capacity box where bigger items use more room.",
       },
       {
-        title: "Make approval thresholds explicit",
+        title: "Orders your team can pack",
         copy:
-          "Growth and Pro plans can flag quotes by total value or discount percentage; Pro adds company-aware and multi-step approval controls.",
+          "Checkout and the order list every product in the box with its own SKU, and stock comes off those products rather than the box product.",
       },
       {
-        title: "Keep buyer communication structured",
+        title: "Know before a box sells out",
         copy:
-          "Tokenised buyer links support review, acceptance, rejection, revision requests, and access to a Shopify invoice link when one exists.",
+          "Box Watch warns you when stock stops a box from being filled, and you can choose to show the box as sold out.",
       },
       {
-        title: "Finish in Shopify, not beside it",
+        title: "Easy to leave",
         copy:
-          "Approved or accepted quotes can become Shopify draft orders, preserving the platform as the place for invoicing and payment.",
+          "One button in Settings gives your products back and stops every box. You can also download a file with your box settings.",
       },
     ],
-    plans: [
-      {
-        name: "Starter",
-        price: "$19",
-        cadence: "per month",
-        trial: "14-day free trial",
-        eligibility: "Coming soon — public installation unavailable",
-        presentation: "card",
-        bestFor: "Smaller wholesale teams formalising quote handoff",
-        limit: "25 active quotes",
-        features: [
-          "Quote management and history",
-          "Manual storefront quote-request entry",
-          "Shopify draft-order conversion",
-          "Buyer and line-item context",
-        ],
-      },
-      {
-        name: "Growth",
-        price: "$39",
-        cadence: "per month",
-        trial: "14-day free trial",
-        eligibility: "Coming soon — public installation unavailable",
-        presentation: "card",
-        bestFor: "Teams that need repeatable approval control",
-        limit: "250 active quotes",
-        recommended: true,
-        features: [
-          "Everything in Starter",
-          "Total and discount approval rules",
-          "Visual storefront product and variant picker",
-          "Shopify draft-order conversion",
-        ],
-      },
-      {
-        name: "Pro",
-        price: "$79",
-        cadence: "per month",
-        trial: "14-day free trial",
-        eligibility: "Coming soon — public installation unavailable",
-        presentation: "card",
-        bestFor: "Higher-volume or multi-stakeholder quote desks",
-        limit: "Unlimited active quotes",
-        features: [
-          "Everything in Growth",
-          "Company-aware and multi-step approvals",
-          "Merchant notifications",
-          "Signed outbound webhooks and integrations",
-        ],
-      },
-    ],
+    plans: [],
     pricingNote:
-      "These recurring monthly prices, trial terms, limits, and gates are verified in the current billing implementation. Annual billing and a public install path are not advertised because they are not yet configured for release.",
+      "Pricing: to be announced. Plans and prices will be published here and on the Shopify App Store listing before launch.",
     faq: [
       {
-        question: "Is this a generic request-a-quote form?",
+        question: "Can I install BundleCanvas now?",
         answer:
-          "No. A narrow storefront request entry exists, but the product is centred on the internal approval desk, quote history, buyer decisions, and Shopify draft-order handoff.",
+          "No. BundleCanvas is coming soon. It is not on the Shopify App Store yet, so there is no install link. Request a launch update to hear when it is available.",
       },
       {
-        question: "What makes a quote require approval?",
+        question: "Which sales channels does it work in?",
         answer:
-          "Growth and Pro plans can evaluate active rules based on quote total or discount percentage. Pro can add company-aware and compact multi-step approval workflows.",
+          "The Online Store only. Point of Sale, headless storefronts and the Buy Button are not supported.",
       },
       {
-        question: "Does the app take payment?",
+        question: "What are the limits?",
         answer:
-          "No. Approved or accepted quotes can become Shopify draft orders. Shopify remains responsible for its invoice and payment-link flow.",
+          "A cart holds up to 34 product lines from boxes, and one box can split into up to 34 lines at checkout. A capacity box offers up to 100 variants in up to 8 groups, with up to 16 picks. A box that is too large can't go live, and the app tells you why.",
       },
       {
-        question: "Does this website claim Shopify Plus compatibility?",
+        question: "Can shoppers buy a box with a subscription?",
         answer:
-          "No. Final store-plan compatibility will be published only after production and review testing. The current public description is limited to the implemented Shopify Admin and B2B workflow.",
+          "No. Subscriptions are not supported: a box can't be bought with a subscription.",
       },
       {
-        question: "Can I install it now?",
+        question: "What happens to my products if I stop using it?",
         answer:
-          "A public install URL is not yet verified. Contact MerchantCanvas to discuss pilot fit or receive a launch update.",
+          "In Settings, one button gives your products back so they sell on their own again, and stops every box. Products BundleCanvas created are set to draft. You can download a file with your box settings first.",
       },
     ],
-    resource: {
-      title: "A practical Shopify B2B quote approval workflow",
-      href: "/resources/shopify-b2b-quote-approval-workflow",
-      linkLabel: "Plan a Shopify B2B quote approval workflow",
-      description:
-        "Map the handoffs from request to approval, revision, draft order, and buyer decision without building a second commerce system.",
-    },
   },
 };
 
@@ -535,7 +486,7 @@ export const resources = [
     question:
       "How can a Shopify merchant give a discount to the second item only, without discounting the whole cart?",
     readingTime: "6 min read",
-    reviewed: "19 November 2026",
+    reviewed: "27 December 2026",
     href: "/resources/shopify-second-item-discount",
     linkLabel: "Read the second-item discount guide",
     accent: "coral",
@@ -661,7 +612,7 @@ export const resources = [
     question:
       "How do Kite and MultiTier Discounts compare on price, order limits and targeting for Shopify discounts?",
     readingTime: "5 min read",
-    reviewed: "24 December 2026",
+    reviewed: "27 December 2026",
     href: "/resources/multitier-discounts-vs-kite",
     linkLabel: "Read the Kite comparison",
     accent: "coral",
@@ -675,7 +626,7 @@ export const resources = [
     question:
       "How do Discounty and MultiTier Discounts compare on tiers, gifts, variant limits and price editing?",
     readingTime: "5 min read",
-    reviewed: "24 December 2026",
+    reviewed: "27 December 2026",
     href: "/resources/multitier-discounts-vs-discounty",
     linkLabel: "Read the Discounty comparison",
     accent: "coral",
@@ -689,7 +640,7 @@ export const resources = [
     question:
       "What should a structured quote approval workflow look like for a Shopify B2B team?",
     readingTime: "10 min read",
-    reviewed: "27 July 2026",
+    reviewed: "27 December 2026",
     href: "/resources/shopify-b2b-quote-approval-workflow",
     linkLabel: "Read the B2B quote workflow guide",
     accent: "blue",

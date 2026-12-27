@@ -46,6 +46,6 @@ export const guideIllustrations = {
     width: 1200,
     height: 900,
     alt: "A B2B quote moves from request intake to internal review, buyer decision, and conversion to a Shopify draft order.",
-    caption: "Illustrative workflow, not a product screenshot. Rejection, revision and expiry are separate paths; the B2B app is coming soon.",
+    caption: "Illustrative workflow, not a product screenshot. Rejection, revision and expiry are separate paths.",
   },
 } as const;

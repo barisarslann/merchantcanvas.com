@@ -6,7 +6,7 @@ import { pageMetadata } from "../lib/metadata";
 
 export const metadata = pageMetadata(
   "MultiTier Discounts and upcoming Shopify apps",
-  "Install live Shopify promotion app MultiTier Discounts and preview the coming-soon B2B Quote Approvals workflow.",
+  "Install live Shopify promotion app MultiTier Discounts and preview BundleCanvas, a box and bundle builder that is coming soon.",
   "/apps",
 );
 
@@ -18,11 +18,11 @@ export default function AppsPage() {
       <section className="page-hero page-hero-apps">
         <div className="container narrow">
           <p className="eyebrow">MerchantCanvas app portfolio</p>
-          <h1>One live Shopify promotion app. One B2B app coming soon.</h1>
+          <h1>One live Shopify promotion app. One bundle app coming soon.</h1>
           <p className="page-lead">
             MultiTier Discounts is the primary MerchantCanvas product and is
-            available on the Shopify App Store. B2B Quote Approvals remains
-            indexable for evaluation while its production release is prepared.
+            available on the Shopify App Store. BundleCanvas, for fixed sets and
+            boxes that shoppers fill themselves, is coming soon.
           </p>
         </div>
       </section>
@@ -65,22 +65,22 @@ export default function AppsPage() {
             <div role="row" className="comparison-head">
               <span role="columnheader">Question</span>
               <span role="columnheader">MultiTier Discounts</span>
-              <span role="columnheader">B2B Quote Approvals</span>
+              <span role="columnheader">BundleCanvas</span>
             </div>
             <div role="row">
               <span role="cell">Primary job</span>
               <span role="cell">Tiered promotion campaigns</span>
-              <span role="cell">Wholesale quote decisions</span>
+              <span role="cell">Fixed sets and build-a-box bundles</span>
             </div>
             <div role="row">
               <span role="cell">Main user</span>
               <span role="cell">Ecommerce and marketing teams</span>
-              <span role="cell">Sales, operations, and finance teams</span>
+              <span role="cell">Ecommerce and fulfilment teams</span>
             </div>
             <div role="row">
               <span role="cell">Shopify outcome</span>
               <span role="cell">Qualifying checkout discount</span>
-              <span role="cell">Approved Shopify draft order</span>
+              <span role="cell">Each product listed on the order</span>
             </div>
             <div role="row">
               <span role="cell">Availability</span>
@@ -90,7 +90,7 @@ export default function AppsPage() {
             <div role="row">
               <span role="cell">Not designed as</span>
               <span role="cell">A loyalty or marketing suite</span>
-              <span role="cell">A generic RFQ or wholesale suite</span>
+              <span role="cell">A subscription box or Point of Sale app</span>
             </div>
           </div>
         </div>

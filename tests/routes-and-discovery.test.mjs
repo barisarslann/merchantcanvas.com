@@ -29,7 +29,7 @@ test("renders every required public route with metadata", async () => {
     "/apps/multitier-discounts",
     "/apps/multitier-discounts/privacy-policy",
     "/apps/multitier-discounts/terms-of-service",
-    "/apps/b2b-quote-approvals",
+    "/apps/bundlecanvas",
     "/docs",
     "/docs/multitier-discounts",
     "/resources",
@@ -72,6 +72,7 @@ test("ships crawler, AI summary, sitemap, evidence, and Pages assets", async () 
     "public/sitemap.xml",
     "public/llms.txt",
     "public/_headers",
+    "public/_redirects",
   ];
 
   await Promise.all(
@@ -91,7 +92,8 @@ test("ships crawler, AI summary, sitemap, evidence, and Pages assets", async () 
   assert.match(robots, /ClaudeBot/);
   assert.match(robots, /Google-Extended[\s\S]*Disallow: \//);
   assert.match(llms, /MultiTier Discounts/);
-  assert.match(llms, /B2B Quote Approvals/);
+  assert.match(llms, /BundleCanvas/);
+  assert.doesNotMatch(`${llms}${sitemap}`, /b2b-quote-approvals|B2B Quote Approvals/);
   assert.match(llms, /apps\.shopify\.com\/multitier-discounts/);
   assert.match(llms, /\$24\.99\/month/);
   assert.match(sitemap, /shopify-quantity-breaks-guide/);
@@ -144,7 +146,7 @@ test("ships accessible form defaults and product answer markup", async () => {
   assert.doesNotMatch(productHtml, /\/_vinext\/image/);
 });
 
-test("MTD install calls to action and B2B coming-soon status stay truthful", async () => {
+test("MTD install calls to action and BundleCanvas coming-soon status stay truthful", async () => {
   const installUrl = "https://apps.shopify.com/multitier-discounts";
   const installRoutes = [
     "/",
@@ -184,16 +186,39 @@ test("MTD install calls to action and B2B coming-soon status stay truthful", asy
   assert.equal(turkishInstall.length, 1, "Turkish guide install CTA");
   assert.equal(turkishInstall[0][1], `${installUrl}?locale=tr`, "Turkish guide install destination");
 
-  const b2bResponse = await render("/apps/b2b-quote-approvals");
-  const b2bHtml = await b2bResponse.text();
-  const b2bInstallAnchors = [
-    ...b2bHtml.matchAll(/<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi),
-  ].filter((match) => /Install from Shopify/i.test(match[2]));
+  const bcHtml = await (await render("/apps/bundlecanvas")).text();
+  assert.match(bcHtml, /Coming soon/i);
+  assert.match(bcHtml, /Request a launch update/i);
+  assert.match(bcHtml, /Pricing: to be announced/);
+  assert.doesNotMatch(bcHtml, /Install from Shopify/i, "BundleCanvas has no install CTA");
+  assert.doesNotMatch(bcHtml, /apps\.shopify\.com\/bundlecanvas/i);
+  assert.doesNotMatch(bcHtml, /"downloadUrl":|"offers":/i);
+  assert.doesNotMatch(
+    bcHtml.replace(/<script\b[\s\S]*?<\/script>/gi, ""),
+    /\$\d/,
+    "BundleCanvas page shows no price",
+  );
+});
 
-  assert.match(b2bHtml, /Coming soon/i);
-  assert.match(b2bHtml, /Request a launch update/i);
-  assert.equal(b2bInstallAnchors.length, 0, "B2B product has no install CTA");
-  assert.doesNotMatch(b2bHtml, /"downloadUrl":/i);
+test("the withdrawn B2B app is gone from every page and its old address redirects", async () => {
+  const redirects = await readFile(new URL("../public/_redirects", import.meta.url), "utf8");
+  assert.match(redirects, /^\/apps\/b2b-quote-approvals \/apps 302$/m);
+  for (const route of ["/", "/apps", "/about", "/contact", "/terms", "/resources", "/resources/shopify-b2b-quote-approval-workflow"]) {
+    const html = await (await render(route)).text();
+    assert.doesNotMatch(html, /apps\/b2b-quote-approvals|B2B Quote Approvals/, route);
+  }
+});
+
+test("privacy and terms are final texts and the app page links its own policies", async () => {
+  for (const route of ["/privacy", "/terms"]) {
+    const html = await (await render(route)).text();
+    assert.doesNotMatch(html, /draft|before launch|legal review|owner must/i, route);
+    assert.match(html, /Last updated: 27 December 2026/, route);
+  }
+  const mtdHtml = await (await render("/apps/multitier-discounts")).text();
+  const packages = mtdHtml.slice(mtdHtml.indexOf('id="packages"'));
+  assert.match(packages, /href="\/apps\/multitier-discounts\/privacy-policy"/);
+  assert.match(packages, /href="\/apps\/multitier-discounts\/terms-of-service"/);
 });
 
 test("MTD page shows the one public App Store review without rating markup", async () => {
@@ -206,6 +231,6 @@ test("MTD page shows the one public App Store review without rating markup", asy
   assert.match(mtdHtml, /href="https:\/\/apps\.shopify\.com\/multitier-discounts\/reviews"/);
   assert.doesNotMatch(mtdHtml, /"aggregateRating"|"reviewRating"/);
 
-  const b2bHtml = await (await render("/apps/b2b-quote-approvals")).text();
-  assert.doesNotMatch(b2bHtml, /Shopify App Store review/);
+  const bcHtml = await (await render("/apps/bundlecanvas")).text();
+  assert.doesNotMatch(bcHtml, /Shopify App Store review/);
 });

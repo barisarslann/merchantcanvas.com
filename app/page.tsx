@@ -10,6 +10,11 @@ export const metadata = pageMetadata(
   "/",
 );
 
+// The B2B guide stays on /resources; no B2B app is offered at the moment.
+const homeResources = resources.filter(
+  (resource) => resource.category !== "B2B operations",
+);
+
 export default function Home() {
   const multiTier = products["multitier-discounts"];
   const freePlan = multiTier.plans.find((plan) => plan.name === "Free")!;
@@ -27,7 +32,7 @@ export default function Home() {
               MultiTier Discounts handles quantity breaks, Buy X Get Y,
               cart-value rewards, and gift campaigns. Start with the Free plan
               for {freePlan.limit.toLowerCase()} with every standard campaign type.
-              B2B Quote Approvals is coming soon.
+              BundleCanvas is coming soon.
             </p>
             <div className="hero-actions">
               <TrackedLink
@@ -105,8 +110,8 @@ export default function Home() {
             </div>
             <p>
               MultiTier Discounts is live on Shopify. Free includes {freePlan.limit.toLowerCase()};
-              paid plans start at {starterPlan.price}/month. B2B Quote Approvals
-              is coming soon and cannot be installed yet.
+              paid plans start at {starterPlan.price}/month. BundleCanvas is
+              coming soon and cannot be installed yet.
             </p>
           </div>
           <div className="app-grid">
@@ -125,7 +130,7 @@ export default function Home() {
               <h2>What do you need to manage?</h2>
             </div>
             <p>
-              Choose an app for discount campaigns or wholesale quote approvals.
+              Choose an app for discount campaigns or for boxes and bundles.
             </p>
           </div>
           <div className="decision-grid">
@@ -150,22 +155,23 @@ export default function Home() {
               </TrackedLink>
             </article>
             <article className="decision-coming-soon">
-              <p className="eyebrow">B2B quote operations · Coming soon</p>
-              <h3>Keep wholesale quotes in one place.</h3>
+              <p className="eyebrow">Boxes and bundles · Coming soon</p>
+              <h3>Let shoppers fill a box.</h3>
               <p>
-                The upcoming app brings buyer details, pricing, approvals,
-                and revisions together before creating a Shopify draft order.
+                Sell a ready-made set, or let shoppers pick a set number of
+                items for one box. The order lists every product inside with
+                its SKU.
               </p>
               <TrackedLink
-                href="/apps/b2b-quote-approvals"
+                href="/apps/bundlecanvas"
                 className="text-link text-link-light"
                 eventName="select_app"
                 eventData={{
-                  product: "b2b-quote-approvals",
+                  product: "bundlecanvas",
                   placement: "workflow_decision",
                 }}
               >
-                See B2B Quote Approvals <span aria-hidden="true">→</span>
+                See BundleCanvas <span aria-hidden="true">→</span>
               </TrackedLink>
             </article>
             <article className="decision-contact">
@@ -215,8 +221,8 @@ export default function Home() {
                 <h3>Checkout stays in Shopify</h3>
                 <p>
                   MultiTier Discounts uses Shopify Functions for checkout
-                  discounts. The upcoming B2B app works with Shopify Admin and
-                  draft orders.
+                  discounts. In BundleCanvas, checkout lists every product in
+                  the box.
                 </p>
               </div>
             </article>
@@ -246,7 +252,7 @@ export default function Home() {
             </Link>
           </div>
           <div className="resource-grid">
-            {resources.map((resource) => (
+            {homeResources.map((resource) => (
               <article
                 key={resource.slug}
                 className={`resource-card accent-${resource.accent}`}

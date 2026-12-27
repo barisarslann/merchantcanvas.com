@@ -49,8 +49,8 @@ export default function KiteComparisonPage() {
       description={description}
       category="App comparison"
       readingTime="5 min read"
-      reviewed="24 December 2026"
-      reviewedIso="2026-12-24"
+      reviewed="27 December 2026"
+      reviewedIso="2026-12-27"
       published="24 December 2026"
       publishedIso="2026-12-24"
       illustration={guideIllustrations.spendProgressCart}
@@ -99,7 +99,7 @@ export default function KiteComparisonPage() {
       <ul>
         <li>You want detailed offer analytics, or thousands of unique codes for email, SMS and influencer campaigns.</li>
         <li>You use a slide cart app that Kite lists, such as UpCart or iCart.</li>
-        <li>Your store is on a Basic or Grow plan with under 50 discount orders a month, and you want several offers at once for free.</li>
+        <li>Your store is on a Basic or Grow plan with under 50 discount orders a month. Kite lists a free allowance for discounted orders. Check the active campaign limit for your Shopify plan before running overlapping offers.</li>
         <li>You target Shopify customer segments.</li>
         <li>You want an app with a long review history and the Built for Shopify badge.</li>
       </ul>

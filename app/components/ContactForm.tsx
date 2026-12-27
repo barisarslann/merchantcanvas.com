@@ -10,8 +10,8 @@ export function ContactForm() {
 
   useEffect(() => {
     const product = new URLSearchParams(window.location.search).get("product");
-    if (product === "b2b-quote-approvals" && topicRef.current) {
-      topicRef.current.value = "B2B Quote Approvals launch update";
+    if (product === "bundlecanvas" && topicRef.current) {
+      topicRef.current.value = "BundleCanvas launch update";
     }
     if (product === "multitier-discounts" && topicRef.current) {
       topicRef.current.value =
@@ -102,7 +102,7 @@ export function ContactForm() {
         >
           <option>General question</option>
           <option>MultiTier Discounts fit, pricing, or implementation</option>
-          <option>B2B Quote Approvals launch update</option>
+          <option>BundleCanvas launch update</option>
           <option>Agency or multi-store evaluation</option>
         </select>
       </label>

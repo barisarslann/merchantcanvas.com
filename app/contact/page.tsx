@@ -6,7 +6,7 @@ import { pageMetadata } from "../lib/metadata";
 
 export const metadata = pageMetadata(
   "Contact MerchantCanvas about a Shopify workflow",
-  "Ask about MultiTier Discounts fit, pricing, or implementation, B2B Quote Approvals launch updates, agency evaluation, or a Shopify workflow.",
+  "Ask about MultiTier Discounts fit, pricing, or implementation, BundleCanvas launch updates, agency evaluation, or a Shopify workflow.",
   "/contact",
 );
 
@@ -32,7 +32,7 @@ export default function ContactPage() {
             <ul className="plain-list">
               <li>The Shopify workflow you run today</li>
               <li>The point where manual work or ambiguity appears</li>
-              <li>Relevant store, catalogue, theme, or B2B context</li>
+              <li>Relevant store, catalogue, or theme context</li>
               <li>Whether you are a merchant or evaluating for a client</li>
               <li>Your timing and what a useful next step looks like</li>
             </ul>
@@ -65,13 +65,13 @@ export default function ContactPage() {
             </Link>
           </article>
           <article>
-            <p className="eyebrow">B2B quote operations</p>
-            <h2>B2B Quote Approvals</h2>
+            <p className="eyebrow">Boxes and bundles</p>
+            <h2>BundleCanvas</h2>
             <p>
-              Share the intake, approval, buyer, company, and draft-order
-              handoffs you need to support.
+              Share the sets or boxes you want to sell, how shoppers should fill
+              them, and how your team packs the orders.
             </p>
-            <Link href="/apps/b2b-quote-approvals" className="text-link">
+            <Link href="/apps/bundlecanvas" className="text-link">
               Review product fit <span aria-hidden="true">→</span>
             </Link>
           </article>

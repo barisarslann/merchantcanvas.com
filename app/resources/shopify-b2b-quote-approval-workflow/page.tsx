@@ -1,5 +1,4 @@
 import { ArticleLayout } from "../../components/ArticleLayout";
-import { TrackedLink } from "../../components/TrackedLink";
 import { pageMetadata } from "../../lib/metadata";
 import { guideIllustrations } from "../../content/guide-illustrations";
 
@@ -20,8 +19,8 @@ export default function B2BQuoteWorkflowGuidePage() {
       description={description}
       category="B2B operations"
       readingTime="10 min read"
-      reviewed="2 November 2026"
-      reviewedIso="2026-11-02"
+      reviewed="27 December 2026"
+      reviewedIso="2026-12-27"
       published="27 July 2026"
       publishedIso="2026-07-27"
       illustration={guideIllustrations.b2bQuotes}
@@ -235,28 +234,6 @@ export default function B2BQuoteWorkflowGuidePage() {
         These metrics describe process health. They do not by themselves prove
         that an approval tool increased revenue or win rate.
       </p>
-
-      <div className="article-cta">
-        <div>
-          <p className="eyebrow">Related product</p>
-          <h2>B2B Quote Approvals</h2>
-          <p>
-            A focused Shopify Admin approval desk for wholesale quotes and
-            Shopify draft-order conversion.
-          </p>
-        </div>
-        <TrackedLink
-          className="button button-primary"
-          href="/apps/b2b-quote-approvals"
-          eventName="select_app"
-          eventData={{
-            product: "b2b-quote-approvals",
-            placement: "resource_guide_cta",
-          }}
-        >
-          Explore B2B Quote Approvals
-        </TrackedLink>
-      </div>
     </ArticleLayout>
   );
 }

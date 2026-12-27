@@ -28,7 +28,7 @@ const PUBLIC_ROUTES = [
   "/apps/multitier-discounts",
   "/apps/multitier-discounts/privacy-policy",
   "/apps/multitier-discounts/terms-of-service",
-  "/apps/b2b-quote-approvals",
+  "/apps/bundlecanvas",
   "/docs",
   DOCS_GUIDE_ROUTE,
   "/resources",
@@ -73,24 +73,6 @@ const PRODUCT_EXPECTATIONS = {
     downloadUrl: "https://apps.shopify.com/multitier-discounts",
     faqCount: 9,
   },
-  "/apps/b2b-quote-approvals": {
-    prices: ["19", "39", "79"],
-    plans: ["Starter", "Growth", "Pro"],
-    availability: [
-      "https://schema.org/LimitedAvailability",
-      "https://schema.org/LimitedAvailability",
-      "https://schema.org/LimitedAvailability",
-    ],
-    eligibility: [
-      "Coming soon — public installation unavailable",
-      "Coming soon — public installation unavailable",
-      "Coming soon — public installation unavailable",
-    ],
-    offerUrl:
-      "https://merchantcanvas.com/apps/b2b-quote-approvals#packages",
-    downloadUrl: undefined,
-    faqCount: 5,
-  },
 };
 
 const ARTICLE_ROUTES = [
@@ -128,34 +110,34 @@ const PUBLISHED_BY_ROUTE = {
 };
 
 const LAST_MODIFIED_BY_ROUTE = {
-  "/": "2026-11-02",
-  "/apps": "2026-11-02",
-  "/apps/multitier-discounts": "2026-12-22",
+  "/": "2026-12-27",
+  "/apps": "2026-12-27",
+  "/apps/multitier-discounts": "2026-12-27",
   "/apps/multitier-discounts/privacy-policy": "2026-12-04",
   "/apps/multitier-discounts/terms-of-service": "2026-11-15",
-  "/apps/b2b-quote-approvals": "2026-07-29",
+  "/apps/bundlecanvas": "2026-12-27",
   "/docs": "2026-11-11",
   [DOCS_GUIDE_ROUTE]: "2026-11-15",
-  "/resources": "2026-12-24",
+  "/resources": "2026-12-27",
   "/resources/shopify-quantity-breaks-guide": "2026-12-22",
   [QUANTITY_VIDEO_ROUTE]: "2026-11-06",
-  [SECOND_ITEM_ROUTE]: "2026-11-19",
+  [SECOND_ITEM_ROUTE]: "2026-12-27",
   [TIERED_ROUTE]: "2026-12-22",
   [FREE_GIFT_ROUTE]: "2026-12-21",
   [BXGY_ROUTE]: "2026-12-21",
   [SPEND_ROUTE]: "2026-12-21",
   [MIX_MATCH_ROUTE]: "2026-12-22",
   [SCRIPTS_ROUTE]: "2026-12-24",
-  [VS_KITE_ROUTE]: "2026-12-24",
-  [VS_DISCOUNTY_ROUTE]: "2026-12-24",
+  [VS_KITE_ROUTE]: "2026-12-27",
+  [VS_DISCOUNTY_ROUTE]: "2026-12-27",
   [SCRIPT_TAGS_ROUTE]: "2026-12-24",
   [LIMIT_ROUTE]: "2026-12-24",
-  "/resources/shopify-b2b-quote-approval-workflow": "2026-11-02",
+  "/resources/shopify-b2b-quote-approval-workflow": "2026-12-27",
   [TR_GUIDE_ROUTE]: "2026-11-30",
-  "/about": "2026-07-29",
-  "/contact": "2026-07-29",
-  "/privacy": "2026-07-29",
-  "/terms": "2026-07-29",
+  "/about": "2026-12-27",
+  "/contact": "2026-12-27",
+  "/privacy": "2026-12-27",
+  "/terms": "2026-12-27",
 };
 
 async function loadWorker() {
@@ -551,7 +533,7 @@ test("sitemap, robots, canonicals, and internal links agree", async () => {
 
   for (const route of [
     "/apps/multitier-discounts",
-    "/apps/b2b-quote-approvals",
+    "/apps/bundlecanvas",
     "/resources/shopify-quantity-breaks-guide",
     SECOND_ITEM_ROUTE,
     TIERED_ROUTE,
@@ -848,8 +830,8 @@ test("llms.txt uses linked resource lists without changing product truth", async
   assert.match(llms, /Eligible Shopify Plus stores only/);
   assert.match(llms, /App Store listing shows Free, Starter, Pro, and Plus/);
   assert.doesNotMatch(llms, /App Store listing shows the three standard plans/);
-  assert.match(llms, /Coming-soon Shopify quote-approval workflow\. No public installation URL/);
-  assert.match(llms, /Draft terms pending final business-owner approval/);
+  assert.match(llms, /BundleCanvas\]\([^)]*\): Coming-soon Shopify app[^\n]*No public installation URL/);
+  assert.doesNotMatch(llms, /Draft (?:privacy|terms)/i);
 });
 
 test("MTD education links use the local docs route and avoid automatic video embeds", async () => {
@@ -875,8 +857,8 @@ test("MTD education links use the local docs route and avoid automatic video emb
   assert.ok(quantityHtml.includes(`href="${QUANTITY_VIDEO_ROUTE}"`));
   assert.doesNotMatch(quantityHtml, /<iframe|<video|youtube-nocookie\.com/i);
   assert.match(visiblePageText(quantityHtml), /\$50/);
-  const b2b = await (await render(worker, "/apps/b2b-quote-approvals")).text();
-  assert.ok(!b2b.includes(guide));
+  const bundleCanvas = await (await render(worker, "/apps/bundlecanvas")).text();
+  assert.ok(!bundleCanvas.includes(guide));
 });
 
 test("quantity-break watch page exposes matching VideoObject and a first-party playback facade", async () => {
@@ -921,7 +903,7 @@ test("homepage answers use real plan facts without outcome claims", async () => 
   assert.ok(answer.split(/\s+/).length >= 40 && answer.split(/\s+/).length <= 90);
   assert.match(answer, /^MerchantCanvas builds Shopify apps/);
   assert.match(answer, /Free plan for 1 active campaign with every standard campaign type/);
-  assert.match(answer, /B2B Quote Approvals is coming soon/);
+  assert.match(answer, /BundleCanvas is coming soon/);
   assert.ok(headingOutline(html).filter(h => h.level >= 2 && /\?$/.test(h.text)).length >= 3);
   const productHtml = await (await render(worker, "/apps/multitier-discounts")).text();
   assert.match(visiblePageText(productHtml), /App Store listing shows Free, Starter, Pro, and Plus/);

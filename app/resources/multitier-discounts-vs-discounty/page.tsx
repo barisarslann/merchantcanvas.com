@@ -33,9 +33,9 @@ const rows = [
 ];
 
 const costs = [
-  ["Quantity tiers on 200 variants, one campaign", "$29.90 (Essential)", "$0 (Free)"],
+  ["Quantity tiers on a collection with 200 variants, one campaign", "$29.90 (Essential)", "$0 (Free)"],
   ["Free gift added to the cart over $100", "$49.90 (Discounty)", "$0 (Free)"],
-  ["Five tiered campaigns on 3,000 variants", "$49.90 (Discounty)", "$5.99 (Starter)"],
+  ["Five tiered campaigns on collections with 3,000 variants", "$49.90 (Discounty)", "$5.99 (Starter)"],
 ];
 
 export default function DiscountyComparisonPage() {
@@ -47,8 +47,8 @@ export default function DiscountyComparisonPage() {
       description={description}
       category="App comparison"
       readingTime="5 min read"
-      reviewed="24 December 2026"
-      reviewedIso="2026-12-24"
+      reviewed="27 December 2026"
+      reviewedIso="2026-12-27"
       published="24 December 2026"
       publishedIso="2026-12-24"
       illustration={guideIllustrations.freeGiftCart}
@@ -132,7 +132,9 @@ export default function DiscountyComparisonPage() {
       </div>
       <p>
         Monthly list prices on 24 December 2026, before annual discounts. Both
-        apps also offer yearly billing.
+        apps also offer yearly billing. Prices assume your products can be
+        targeted by the chosen rule. Check exact variant selection limits
+        separately.
       </p>
 
       <h2>Moving from Discounty to MultiTier Discounts</h2>
