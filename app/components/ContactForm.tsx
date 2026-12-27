@@ -6,7 +6,10 @@ import { trackEvent } from "./Analytics";
 
 export function ContactForm() {
   const [status, setStatus] = useState("");
+  const [prepared, setPrepared] = useState("");
+  const [copyStatus, setCopyStatus] = useState("");
   const topicRef = useRef<HTMLSelectElement>(null);
+  const preparedRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
     const product = new URLSearchParams(window.location.search).get("product");
@@ -53,10 +56,33 @@ export function ContactForm() {
     } catch {
       // Measurement is optional; preparing the message must still work.
     }
+    setPrepared(body);
+    setCopyStatus("");
     setStatus("Your email app should open with this message prepared.");
     window.location.href = `mailto:${siteConfig.email}?subject=${encodeURIComponent(
       `[MerchantCanvas] ${topic}`,
     )}&body=${encodeURIComponent(body)}`;
+  }
+
+  function clearPrepared() {
+    // An edited form no longer matches the message shown for copying.
+    if (!prepared) return;
+    setPrepared("");
+    setCopyStatus("");
+    setStatus("");
+  }
+
+  async function copy(text: string, done: string) {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopyStatus(done);
+    } catch {
+      preparedRef.current?.focus();
+      preparedRef.current?.select();
+      setCopyStatus(
+        `Copying is blocked in this browser. Select the message and copy it, then send it to ${siteConfig.email}.`,
+      );
+    }
   }
 
   return (
@@ -64,6 +90,7 @@ export function ContactForm() {
       className="contact-form"
       aria-describedby="contact-form-requirements"
       onSubmit={submit}
+      onChange={clearPrepared}
     >
       <p id="contact-form-requirements" className="contact-form-intro">
         Required fields are marked below.
@@ -130,6 +157,36 @@ export function ContactForm() {
       <p className="form-status" aria-live="polite">
         {status}
       </p>
+      {prepared && (
+        <div className="form-copy">
+          <label>
+            <span className="field-label">
+              No email app opened? Copy this message and send it to{" "}
+              {siteConfig.email}
+            </span>
+            <textarea ref={preparedRef} rows={8} readOnly value={prepared} />
+          </label>
+          <div className="form-copy-actions">
+            <button
+              className="button button-small button-secondary"
+              type="button"
+              onClick={() => copy(prepared, "Message copied.")}
+            >
+              Copy message
+            </button>
+            <button
+              className="button button-small button-secondary"
+              type="button"
+              onClick={() => copy(siteConfig.email, "Email address copied.")}
+            >
+              Copy email address
+            </button>
+          </div>
+          <p className="form-status" aria-live="polite">
+            {copyStatus}
+          </p>
+        </div>
+      )}
     </form>
   );
 }

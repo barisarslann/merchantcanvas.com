@@ -4,8 +4,37 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { products, siteConfig } from "../content/site";
+import { useSiteLocale } from "../lib/locale";
 import { safeWriteStorage } from "../lib/storage.js";
 import { TrackedLink } from "./TrackedLink";
+
+const headerLabels = {
+  en: {
+    home: "MerchantCanvas home",
+    primary: "Primary navigation",
+    mobile: "Mobile navigation",
+    menu: "Menu",
+    install: "Install MTD",
+    theme: "Toggle color theme",
+    product: "MultiTier Discounts — live",
+    pages: {} as Record<string, string>,
+  },
+  tr: {
+    home: "MerchantCanvas ana sayfa",
+    primary: "Ana menü",
+    mobile: "Mobil menü",
+    menu: "Menü",
+    install: "MTD’yi yükle",
+    theme: "Renk temasını değiştir",
+    product: "MultiTier Discounts",
+    pages: {
+      "/apps": "Uygulamalar",
+      "/resources": "Kaynaklar",
+      "/about": "Hakkımızda",
+      "/contact": "İletişim",
+    } as Record<string, string>,
+  },
+};
 
 function setThemeFavicon(theme: "light" | "dark") {
   const href =
@@ -25,6 +54,8 @@ function setThemeFavicon(theme: "light" | "dark") {
 
 export function SiteHeader() {
   const multiTier = products["multitier-discounts"];
+  const locale = useSiteLocale();
+  const labels = headerLabels[locale];
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
   const mobileMenuButtonRef = useRef<HTMLButtonElement>(null);
@@ -34,6 +65,11 @@ export function SiteHeader() {
       document.documentElement.dataset.theme === "dark" ? "dark" : "light";
     setThemeFavicon(theme);
   }, []);
+
+  useEffect(() => {
+    // The built page already carries its language; this covers in-site navigation.
+    document.documentElement.lang = locale;
+  }, [locale]);
 
   useEffect(() => {
     if (!mobileMenuOpen) return;
@@ -73,7 +109,7 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="container header-inner">
-        <Link href="/" className="wordmark" aria-label="MerchantCanvas home">
+        <Link href="/" className="wordmark" aria-label={labels.home}>
           <Image
             className="brand-lockup brand-lockup-light"
             src="/brand/merchantcanvas-lockup-light.svg"
@@ -91,15 +127,19 @@ export function SiteHeader() {
             loading="eager"
           />
         </Link>
-        <nav className="desktop-nav" aria-label="Primary navigation">
+        <nav className="desktop-nav" aria-label={labels.primary}>
           {siteConfig.navigation.map((item) => (
             <Link key={item.href} href={item.href}>
-              {item.label}
+              {labels.pages[item.href] ?? item.label}
             </Link>
           ))}
         </nav>
         <TrackedLink
-          href={multiTier.installUrl!}
+          href={
+            locale === "tr"
+              ? `${multiTier.installUrl!}?locale=tr`
+              : multiTier.installUrl!
+          }
           className="button button-small button-primary header-cta"
           eventName="install_intent"
           eventData={{
@@ -108,14 +148,14 @@ export function SiteHeader() {
             destination: "shopify_app_store",
           }}
         >
-          Install MTD
+          {labels.install}
         </TrackedLink>
         <button
           type="button"
           className="theme-toggle"
           onClick={toggleTheme}
-          aria-label="Toggle color theme"
-          title="Toggle color theme"
+          aria-label={labels.theme}
+          title={labels.theme}
         >
           <span aria-hidden="true">◐</span>
         </button>
@@ -128,11 +168,11 @@ export function SiteHeader() {
             aria-controls="mobile-navigation"
             onClick={() => setMobileMenuOpen((open) => !open)}
           >
-            Menu
+            {labels.menu}
           </button>
           <nav
             id="mobile-navigation"
-            aria-label="Mobile navigation"
+            aria-label={labels.mobile}
             hidden={!mobileMenuOpen}
           >
             {siteConfig.navigation.map((item) => (
@@ -141,14 +181,14 @@ export function SiteHeader() {
                 href={item.href}
                 onClick={() => setMobileMenuOpen(false)}
               >
-                {item.label}
+                {labels.pages[item.href] ?? item.label}
               </Link>
             ))}
             <Link
               href="/apps/multitier-discounts"
               onClick={() => setMobileMenuOpen(false)}
             >
-              MultiTier Discounts — live
+              {labels.product}
             </Link>
           </nav>
         </div>

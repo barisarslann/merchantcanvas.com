@@ -3,6 +3,7 @@ import { Analytics } from "./components/Analytics";
 import { CookieConsent } from "./components/CookieConsent";
 import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
+import { SkipLink } from "./components/SkipLink";
 import { StructuredData } from "./components/StructuredData";
 import { siteConfig } from "./content/site";
 import {
@@ -123,9 +124,7 @@ export default function RootLayout({
               "<!-- THESIS: A multi-app Shopify portfolio should route visitors by a real workflow, not impress them with abstract studio theatre. OWN-WORLD: Cobalt and sun on clean light fields; azure and coral on deep-sea dark fields; compact sans type, hard color zones, precise lines, restrained radius. STORY: Understand the studio, see both apps, choose the relevant workflow, verify fit, act. FIRST VIEWPORT: Compact offer and actions left; two named product routes right; proof strip below. FORM: Swatch-book product index, grounded direction 7, seed 2e988220; the approved local comparison supplies the staging. -->",
           }}
         />
-        <a className="skip-link" href="#main-content">
-          Skip to content
-        </a>
+        <SkipLink />
         <StructuredData data={organizationSchema} />
         <Analytics />
         <SiteHeader />

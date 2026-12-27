@@ -188,6 +188,10 @@ test("MTD install calls to action and BundleCanvas coming-soon status stay truth
   ].filter((match) => /Shopify’dan yükle/i.test(match[2]));
   assert.equal(turkishInstall.length, 1, "Turkish guide install CTA");
   assert.equal(turkishInstall[0][1], `${installUrl}?locale=tr`, "Turkish guide install destination");
+  assert.match(turkishHtml, /aria-label="Ana menü"/);
+  assert.match(turkishHtml, /İçeriğe geç/);
+  assert.match(turkishHtml, /Çerez tercihleri/);
+  assert.doesNotMatch(turkishHtml, />(?:Skip to content|Cookie preferences|Install MTD|All apps)</);
 
   const bcHtml = await (await render("/apps/bundlecanvas")).text();
   assert.match(bcHtml, /Coming soon/i);

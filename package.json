@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "vinext dev",
     "build": "vinext build",
-    "build:pages": "next build",
+    "build:pages": "next build && node scripts/set-page-language.mjs",
     "start": "vinext start",
     "test": "npm run build && node --test tests/consent-and-conversion.test.mjs tests/consent-ui.test.mjs tests/measurement-actions.test.mjs tests/measurement-runtime.test.mjs tests/rendered-html.test.mjs tests/routes-and-discovery.test.mjs tests/seo-aeo.test.mjs tests/docs-guide.test.mjs tests/mtd-policies.test.mjs",
     "typecheck": "tsc --noEmit",

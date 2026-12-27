@@ -1932,6 +1932,16 @@ p {
   font-size: 0.76rem;
 }
 
+.form-copy {
+  margin-top: 12px;
+}
+
+.form-copy-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
 .contact-paths {
   display: grid;
   grid-template-columns: repeat(2, 1fr);

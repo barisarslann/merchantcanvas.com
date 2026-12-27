@@ -2,11 +2,38 @@
 
 import { useEffect, useRef, useState } from "react";
 import { CONSENT_LEVELS, createConsent } from "../lib/consent.js";
+import { useSiteLocale } from "../lib/locale";
 import { readConsent, saveConsentChoice } from "../lib/privacy";
+
+const consentLabels = {
+  en: {
+    region: "Cookie and analytics preferences",
+    title: "Your privacy choice",
+    text: "Analytics helps improve the site. Advertising measurement is separate and only runs when you accept it. Essential storage remembers your choice.",
+    error:
+      "Optional analytics and advertising are off on this page, but we couldn’t save your preference. Check your browser’s storage settings, then choose again to retry. Your choice may not be remembered on your next visit.",
+    advertising: "Analytics + advertising",
+    analytics: "Analytics only",
+    essential: "Essential only",
+    settings: "Cookie preferences",
+  },
+  tr: {
+    region: "Çerez ve analiz tercihleri",
+    title: "Gizlilik tercihiniz",
+    text: "Analiz, siteyi iyileştirmemize yardım eder. Reklam ölçümü ayrıdır ve yalnız siz kabul ederseniz çalışır. Zorunlu depolama, tercihinizi hatırlar.",
+    error:
+      "İsteğe bağlı analiz ve reklam ölçümü bu sayfada kapalı, ama tercihinizi kaydedemedik. Tarayıcınızın depolama ayarlarını kontrol edip yeniden seçin. Tercihiniz bir sonraki ziyaretinizde hatırlanmayabilir.",
+    advertising: "Analiz + reklam",
+    analytics: "Yalnız analiz",
+    essential: "Yalnız zorunlu",
+    settings: "Çerez tercihleri",
+  },
+};
 
 type ConsentLevel = "essential" | "analytics" | "analytics-advertising";
 
 export function CookieConsent() {
+  const labels = consentLabels[useSiteLocale()];
   const [visible, setVisible] = useState(false);
   const [saveError, setSaveError] = useState(false);
   const firstActionRef = useRef<HTMLButtonElement>(null);
@@ -71,22 +98,15 @@ export function CookieConsent() {
       id="cookie-preferences"
       className="cookie-banner"
       role="region"
-      aria-label="Cookie and analytics preferences"
+      aria-label={labels.region}
       aria-describedby={saveError ? "cookie-preferences-error" : undefined}
     >
       <div>
-        <strong>Your privacy choice</strong>
-        <p>
-          Analytics helps improve the site. Advertising measurement is separate
-          and only runs when you accept it. Essential storage remembers your
-          choice.
-        </p>
+        <strong>{labels.title}</strong>
+        <p>{labels.text}</p>
         {saveError && (
           <p id="cookie-preferences-error" role="alert">
-            Optional analytics and advertising are off on this page, but we
-            couldn’t save your preference. Check your browser’s storage settings,
-            then choose again to retry. Your choice may not be remembered on your
-            next visit.
+            {labels.error}
           </p>
         )}
       </div>
@@ -97,21 +117,21 @@ export function CookieConsent() {
           className="button button-primary"
           onClick={() => choose(CONSENT_LEVELS.advertising)}
         >
-          Analytics + advertising
+          {labels.advertising}
         </button>
         <button
           type="button"
           className="button button-secondary"
           onClick={() => choose(CONSENT_LEVELS.analytics)}
         >
-          Analytics only
+          {labels.analytics}
         </button>
         <button
           type="button"
           className="button button-quiet"
           onClick={() => choose(CONSENT_LEVELS.essential)}
         >
-          Essential only
+          {labels.essential}
         </button>
       </div>
     </aside>
@@ -119,6 +139,8 @@ export function CookieConsent() {
 }
 
 export function CookieSettingsButton() {
+  const labels = consentLabels[useSiteLocale()];
+
   return (
     <button
       id="cookie-settings-button"
@@ -133,7 +155,7 @@ export function CookieSettingsButton() {
         )
       }
     >
-      Cookie preferences
+      {labels.settings}
     </button>
   );
 }

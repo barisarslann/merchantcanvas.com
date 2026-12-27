@@ -4,6 +4,7 @@ import test from "node:test";
 import vm from "node:vm";
 import ts from "typescript";
 import { CONSENT_LEVELS, createConsent } from "../app/lib/consent.js";
+import { setPageLanguage } from "../scripts/set-page-language.mjs";
 
 // Execute the shipped TSX handlers with deterministic React/DOM adapters.
 // No provider scripts, external network, or browser persistence is used here.
@@ -76,6 +77,8 @@ async function harness(file, options = {}) {
         return saveSucceeds;
       },
     },
+    "../lib/locale": { useSiteLocale: () => options.locale ?? "en" },
+    "./Analytics": { trackEvent() {} },
     "../lib/storage.js": {
       safeWriteStorage(...args) { themeWrites.push(args); return false; },
     },
@@ -84,7 +87,7 @@ async function harness(file, options = {}) {
     "./TrackedLink": { TrackedLink: "tracked-link" },
     "../content/site": {
       products: { "multitier-discounts": { installUrl: "https://apps.shopify.com/multitier-discounts" } },
-      siteConfig: { navigation: [] },
+      siteConfig: { navigation: [{ label: "Contact", href: "/contact" }], email: "support@merchantcanvas.com" },
     },
   };
   const source = await readFile(new URL(`../app/components/${file}.tsx`, import.meta.url), "utf8");
@@ -102,6 +105,12 @@ async function harness(file, options = {}) {
     document,
     CustomEvent: MockCustomEvent,
     URL,
+    URLSearchParams,
+    navigator: options.navigator,
+    FormData: class {
+      constructor(form) { this.values = form.values; }
+      get(key) { return this.values[key]; }
+    },
   }, { filename: `${file}.tsx` });
   return {
     render(name = file) { hookIndex = 0; return exports[name](); },
@@ -232,4 +241,62 @@ test("theme and favicon still change when preference persistence is unavailable"
   assert.equal(ui.document.documentElement.style.colorScheme, "dark");
   assert.equal(ui.icons[0].href, "/favicon-dark.svg");
   assert.deepEqual(ui.themeWrites, [["localStorage", "merchantcanvas-theme", "dark"]]);
+});
+
+test("the header sets the page language and Turkish labels under /tr/", async () => {
+  for (const [locale, menu, contact, install, href] of [
+    ["en", "Menu", "Contact", "Install MTD", "https://apps.shopify.com/multitier-discounts"],
+    ["tr", "Menü", "İletişim", "MTD’yi yükle", "https://apps.shopify.com/multitier-discounts?locale=tr"],
+  ]) {
+    const ui = await harness("SiteHeader", { locale });
+    const tree = ui.render();
+    ui.flush();
+    assert.equal(ui.document.documentElement.lang, locale);
+    assert.equal(elements(tree, (node) => node.props?.className === "mobile-nav-toggle")[0].props.children, menu);
+    for (const link of elements(tree, (node) => node.props?.href === "/contact"))
+      assert.equal(link.props.children, contact);
+    const cta = elements(tree, (node) => node.type === "tracked-link")[0];
+    assert.equal(cta.props.children, install);
+    assert.equal(cta.props.href, href);
+  }
+});
+
+test("the prepared message stays on the page and can be copied without an email app", async () => {
+  const submit = (ui) => ui.render().props.onSubmit({
+    preventDefault() {},
+    currentTarget: {
+      checkValidity: () => true,
+      values: { name: "Ada", email: "ada@example.test", topic: "General question", message: "Ten boxes a day" },
+    },
+  });
+  const button = (ui, label) => elements(ui.render(), (node) => node.type === "button" && node.props.children === label)[0];
+  const shown = (ui) => elements(ui.render(), (node) => node.type === "textarea" && node.props.readOnly)[0];
+  const statuses = (ui) => elements(ui.render(), (node) => node.props?.className === "form-status").map((node) => node.props.children);
+
+  const copied = [];
+  const ui = await harness("ContactForm", { navigator: { clipboard: { writeText: async (text) => { copied.push(text); } } } });
+  assert.equal(shown(ui), undefined);
+  submit(ui);
+  assert.match(shown(ui).props.value, /Name: Ada[\s\S]*Ten boxes a day/);
+  await button(ui, "Copy message").props.onClick();
+  assert.ok(statuses(ui).includes("Message copied."));
+  await button(ui, "Copy email address").props.onClick();
+  assert.deepEqual(copied, [copied[0], "support@merchantcanvas.com"]);
+  assert.match(copied[0], /Ten boxes a day/);
+  ui.render().props.onChange();
+  assert.equal(shown(ui), undefined, "an edited form hides the old message");
+
+  const blocked = await harness("ContactForm", { navigator: {} });
+  submit(blocked);
+  await button(blocked, "Copy message").props.onClick();
+  assert.match(statuses(blocked).at(-1), /Select the message and copy it/);
+  assert.match(shown(blocked).props.value, /Ten boxes a day/);
+});
+
+test("the static export step marks Turkish pages as Turkish", () => {
+  assert.equal(
+    setPageLanguage('<!DOCTYPE html><html lang="en" data-x="1"><body lang="en">', "tr"),
+    '<!DOCTYPE html><html lang="tr" data-x="1"><body lang="en">',
+  );
+  assert.throws(() => setPageLanguage("<html><body>", "tr"));
 });
