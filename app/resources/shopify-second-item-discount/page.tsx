@@ -147,32 +147,36 @@ export default function SecondItemDiscountPage() {
         <li>Create a new Quantity Breaks campaign and choose “Discount each unit by position”.</li>
         <li>Select the eligible products or variants, up to 100.</li>
         <li>Set position 1 to 0% and position 2 to 50%.</li>
-        <li>For “Units after the last position”, choose “No further discount”.</li>
+        <li>Save the campaign and confirm that position 1 gets no discount.</li>
       </ol>
       <p>
-        This makes one unit half price, not every second unit. The last setting
-        decides what happens from the third unit on, so choose the offer you
-        mean:
+        Units of all the items you select are counted together. If the offer is
+        for one product on its own, select only that product.
+      </p>
+      <p>
+        These steps make one unit half price, not every second unit. You can
+        set up to five positions, and units after the last one stay at full
+        price. Set the positions for the offer you mean:
       </p>
       <div className="article-table" role="table" aria-label="Cart totals for units of the same $18 item">
         <div role="row" className="article-table-head">
           <span role="columnheader">Offer on an $18 item</span>
-          <span role="columnheader">Units after the last position</span>
+          <span role="columnheader">Position percentages</span>
           <span role="columnheader">Total for 2, 3 and 4 units</span>
         </div>
         <div role="row">
           <span role="cell">Only the second unit is half price</span>
-          <span role="cell">No further discount</span>
+          <span role="cell">0%, 50%</span>
           <span role="cell">$27, $45, $63</span>
         </div>
         <div role="row">
-          <span role="cell">Every unit after the first is half price</span>
-          <span role="cell">Keep the last rate</span>
+          <span role="cell">Units 2 to 5 are half price</span>
+          <span role="cell">0%, 50%, 50%, 50%, 50%</span>
           <span role="cell">$27, $36, $45</span>
         </div>
         <div role="row">
-          <span role="cell">One of each pair is half price</span>
-          <span role="cell">Repeat the position sequence</span>
+          <span role="cell">Units 2 and 4 are half price</span>
+          <span role="cell">0%, 50%, 0%, 50%</span>
           <span role="cell">$27, $45, $54</span>
         </div>
       </div>

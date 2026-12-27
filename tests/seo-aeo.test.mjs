@@ -957,3 +957,17 @@ test("Pages headers ship scoped HSTS and optional llms discovery", async () => {
   assert.doesNotMatch(commonHeaders, /includeSubDomains|preload/);
   assert.match(commonHeaders, /Link: <\/llms\.txt>; rel="describedby"/);
 });
+
+test("the second-item guide only names unit-position settings the MTD form offers", async () => {
+  const worker = await loadWorker();
+  const html = await (await render(worker, SECOND_ITEM_ROUTE)).text();
+  // The labels exist in MTD's translations, but its form offers no such choice.
+  assert.doesNotMatch(html, /Keep the last rate|Repeat the position sequence/);
+  for (const [positions, totals] of [
+    ["0%, 50%", "$27, $45, $63"],
+    ["0%, 50%, 50%, 50%, 50%", "$27, $36, $45"],
+    ["0%, 50%, 0%, 50%", "$27, $45, $54"],
+  ]) {
+    assert.ok(html.includes(`<span role="cell">${positions}</span><span role="cell">${totals}</span>`), positions);
+  }
+});
