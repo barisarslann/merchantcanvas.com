@@ -279,6 +279,53 @@ test("essential consent neither saves attribution nor carries campaign parameter
   assert.equal(h.analytics.preserveAttributionHref("/contact?product=multitier-discounts#form"), "/contact?product=multitier-discounts#form");
 });
 
+const listing = "https://apps.shopify.com/multitier-discounts";
+const listingLabel = (href) => Object.fromEntries(new URL(href).searchParams);
+
+test("App Store links carry only a fixed page label without analytics consent", () => {
+  for (const local of [{}, { [consentKey]: "essential" }]) {
+    const h = harness({
+      local,
+      url: "https://merchantcanvas.com/resources/shopify-tiered-discounts/?utm_source=meta&utm_content=free_gift&fbclid=FBCLICK&email=a@b.test",
+      session: { [attributionKey]: JSON.stringify({ utm_source: "stale" }) },
+    });
+    h.start();
+    const href = h.analytics.preserveAttributionHref(listing, "resource_tiered_cta");
+    assert.ok(href.startsWith(`${listing}?`));
+    assert.deepEqual(listingLabel(href), {
+      utm_source: "merchantcanvas.com", utm_medium: "referral",
+      utm_campaign: "resources/shopify-tiered-discounts", utm_content: "resource_tiered_cta",
+    });
+  }
+});
+
+test("App Store links carry the visitor's campaign, never click IDs, with analytics consent", () => {
+  const h = harness({
+    local: { [consentKey]: grant(true) },
+    url: "https://merchantcanvas.com/apps/multitier-discounts?utm_source=meta&utm_medium=paid_social&utm_campaign=mtd_pilot&utm_content=free_gift&fbclid=FBCLICK",
+  });
+  h.start();
+  const href = h.analytics.preserveAttributionHref(listing, "product_hero");
+  assertNoClickIds(href);
+  assert.deepEqual(listingLabel(href), {
+    utm_source: "meta", utm_medium: "paid_social", utm_campaign: "mtd_pilot", utm_content: "free_gift",
+  });
+});
+
+test("App Store label keeps the listing language and never forwards an unknown address", () => {
+  const home = harness({ url: "https://merchantcanvas.com/" });
+  home.start();
+  assert.deepEqual(listingLabel(home.analytics.preserveAttributionHref(`${listing}?locale=tr`)), {
+    locale: "tr", utm_source: "merchantcanvas.com", utm_medium: "referral", utm_campaign: "home",
+  });
+  const missing = harness({ url: "https://merchantcanvas.com/Private%20Person@example.test" });
+  missing.start();
+  assert.equal(listingLabel(missing.analytics.preserveAttributionHref(listing)).utm_campaign, "other");
+  for (const other of ["https://apps.shopify.com.evil.test/x", "https://example.com/a"]) {
+    assert.equal(home.analytics.preserveAttributionHref(other), other);
+  }
+});
+
 test("blocked history cleanup cannot leak the address-bar click IDs into measured page URLs", () => {
   const h = harness({
     local: { [consentKey]: grant() },

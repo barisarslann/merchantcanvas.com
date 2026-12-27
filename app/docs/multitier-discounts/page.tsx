@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
 import { StructuredData } from "../../components/StructuredData";
+import { TrackedLink } from "../../components/TrackedLink";
 import guide from "../../content/mtd-guide.json";
 import { absoluteUrl, pageMetadata, websiteId } from "../../lib/metadata";
 import { GuideNavigation, GuideTutorial } from "./GuideControls";
@@ -296,7 +297,17 @@ export default function MultiTierDiscountsGuide() {
             <p>{guide.footerNote}</p>
             <div className={styles.headerLinks}>
               <Link href="/apps/multitier-discounts">Product and plans</Link>
-              <a href="https://apps.shopify.com/multitier-discounts">Install from Shopify</a>
+              <TrackedLink
+                href="https://apps.shopify.com/multitier-discounts"
+                eventName="install_intent"
+                eventData={{
+                  product: "multitier-discounts",
+                  placement: "docs_footer",
+                  destination: "shopify_app_store",
+                }}
+              >
+                Install from Shopify
+              </TrackedLink>
               <Link href="/contact?product=multitier-discounts&intent=fit-check">Contact support</Link>
             </div>
             <p className={styles.legalLinks}>

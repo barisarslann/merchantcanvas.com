@@ -4,11 +4,12 @@ import { useEffect } from "react";
 import { CONSENT_LEVELS, createConsent } from "../lib/consent.js";
 import { CONSENT_EVENT, CONSENT_KEY, readConsent } from "../lib/privacy";
 import {
-  ATTRIBUTION_KEY, ATTRIBUTION_KEYS, clearAttribution, saveAttribution,
-  sanitizedPageUrl, sanitizedReferrer,
+  ATTRIBUTION_KEY, ATTRIBUTION_KEYS, clearAttribution, labelledListingHref,
+  saveAttribution, sanitizedPageUrl, sanitizedReferrer,
 } from "../lib/attribution.js";
 
 const OUTBOUND_TIMEOUT_MS = 500;
+const APP_STORE_ORIGIN = "https://apps.shopify.com/";
 type ConsentRecord = ReturnType<typeof createConsent>;
 type AnalyticsEvent = "view_product" | "select_app" | "contact_intent" | "install_intent";
 type MetaQueue = ((...args: unknown[]) => void) & {
@@ -286,8 +287,17 @@ export function trackOutboundEvent(name: AnalyticsEvent, parameters: Record<stri
   });
 }
 
-export function preserveAttributionHref(href: string) {
-  if (typeof window === "undefined" || !href.startsWith("/") || href.startsWith("//")) return href;
+export function preserveAttributionHref(href: string, placement?: string) {
+  if (typeof window === "undefined") return href;
+  if (href.startsWith(APP_STORE_ORIGIN)) {
+    try {
+      const campaign = readConsent()?.analytics ? saveAttribution() : {};
+      return labelledListingHref(href, window.location.pathname, placement, campaign);
+    } catch {
+      return href;
+    }
+  }
+  if (!href.startsWith("/") || href.startsWith("//")) return href;
   try {
     const consent = readConsent();
     const target = new URL(sanitizedPageUrl(new URL(href, window.location.origin).href, consent?.advertising === true));

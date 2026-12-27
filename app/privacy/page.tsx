@@ -95,6 +95,13 @@ export default function PrivacyPage() {
               advertising. The theme preference also uses local storage.
             </p>
             <p>
+              Install links to the Shopify App Store carry a fixed label that
+              names the MerchantCanvas page and button you used. It is the same
+              for every visitor and does not identify you. If you came from a
+              campaign link and gave analytics consent, it carries that
+              campaign’s UTM fields instead.
+            </p>
+            <p>
               If your browser blocks preference storage, optional measurement
               is disabled for the current page and the preference panel explains
               that the choice could not be saved. A future visit may require

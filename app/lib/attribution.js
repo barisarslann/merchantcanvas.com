@@ -86,6 +86,28 @@ export function sanitizedPageUrl(raw, allowAdvertising = false) {
   }
 }
 
+/** Name the page a click came from, so the App Store listing's own reports can
+ * tell our pages apart. The label is the same for every visitor; pass a
+ * visitor's campaign only after analytics consent.
+ * @param {string} href @param {string} pathname @param {string} [placement]
+ * @param {Record<string, string>} [campaign]
+ */
+export function labelledListingHref(href, pathname, placement = "", campaign = {}) {
+  const target = new URL(href);
+  const page = pathname.replace(/^\/+|\/+$/g, "");
+  const label = campaign.utm_source ? campaign : {
+    utm_source: "merchantcanvas.com",
+    utm_medium: "referral",
+    // An unknown address (a 404) must not carry visitor input to another site.
+    utm_campaign: !page ? "home" : /^[a-z0-9/-]{1,96}$/.test(page) ? page : "other",
+    ...(placement ? { utm_content: placement } : {}),
+  };
+  for (const key of ATTRIBUTION_KEYS) {
+    if (label[key]) target.searchParams.set(key, label[key]);
+  }
+  return target.href;
+}
+
 /** Avoid forwarding query values (including personal data) from another page. */
 export function sanitizedReferrer(raw) {
   try {

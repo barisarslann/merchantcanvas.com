@@ -35,7 +35,7 @@ export function TrackedLink({
 
         let resolvedHref = href;
         try {
-          resolvedHref = preserveAttributionHref(href);
+          resolvedHref = preserveAttributionHref(href, eventData?.placement);
         } catch {
           // A measurement failure must not change the intended destination.
         }
