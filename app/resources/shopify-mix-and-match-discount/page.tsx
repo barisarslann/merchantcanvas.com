@@ -25,8 +25,8 @@ export default function MixAndMatchDiscountPage() {
       description={description}
       category="Promotion operations"
       readingTime="6 min read"
-      reviewed="22 December 2026"
-      reviewedIso="2026-12-22"
+      reviewed="28 December 2026"
+      reviewedIso="2026-12-28"
       published="22 December 2026"
       publishedIso="2026-12-22"
       illustration={guideIllustrations.mixAndMatchSetup}
@@ -133,7 +133,8 @@ export default function MixAndMatchDiscountPage() {
         <li>In Products, select the products that count together. With none selected, every product in your store counts. Quantity breaks can’t be limited to a collection, so select the products themselves.</li>
         <li>In Quantity counting, choose All eligible products together. Quantities of all eligible products and variants are added up, and the tier they reach applies to all of them.</li>
         <li>In Rewards, enter each tier, for example 10% from 3 items and 15% from 5.</li>
-        <li>Save the campaign as an inactive draft, test it on an unpublished copy of your theme, then activate it.</li>
+        <li>Select Preview and test a cart below, at and above each tier.</li>
+        <li>Save the campaign. An inactive campaign gives no discount, so activate it at a quiet time and repeat the test in your own cart and checkout before you announce the offer.</li>
       </ol>
       <p>
         For example, with 10% from 3 items, a cart with two $24 notebooks and

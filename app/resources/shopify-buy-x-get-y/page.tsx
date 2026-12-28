@@ -25,8 +25,8 @@ export default function BuyXGetYPage() {
       description={description}
       category="Promotion operations"
       readingTime="6 min read"
-      reviewed="21 December 2026"
-      reviewedIso="2026-12-21"
+      reviewed="28 December 2026"
+      reviewedIso="2026-12-28"
       published="21 December 2026"
       publishedIso="2026-12-21"
       illustration={guideIllustrations.buyXGetYSetup}
@@ -129,7 +129,8 @@ export default function BuyXGetYPage() {
         <li>In Conditions, select the products the shopper buys.</li>
         <li>In Rewards, select the free product. Selecting the buy product doesn’t select the free one for you.</li>
         <li>To add the free item to the cart automatically, turn on automatic addition for the offer and enable Gift Auto-Add in your theme’s App embeds.</li>
-        <li>Save the campaign as an inactive draft, test it on an unpublished copy of your theme, then activate it.</li>
+        <li>Select Preview and add both the buy product and the free product to check the discount.</li>
+        <li>Save the campaign. An inactive campaign gives no discount, so activate it at a quiet time and repeat the test in your own cart and checkout before you announce the offer. Automatic addition also works only while the campaign is active.</li>
       </ol>
       <p>
         If the shopper removes the free item, it stays removed while the cart

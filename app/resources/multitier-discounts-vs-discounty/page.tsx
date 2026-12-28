@@ -47,8 +47,8 @@ export default function DiscountyComparisonPage() {
       description={description}
       category="App comparison"
       readingTime="5 min read"
-      reviewed="27 December 2026"
-      reviewedIso="2026-12-27"
+      reviewed="28 December 2026"
+      reviewedIso="2026-12-28"
       published="24 December 2026"
       publishedIso="2026-12-24"
       illustration={guideIllustrations.freeGiftCart}
@@ -141,9 +141,9 @@ export default function DiscountyComparisonPage() {
       <ol>
         <li>List each Discounty campaign: its type, tiers, products, schedule and who it targets.</li>
         <li>End any sale that changed product prices, and check that prices and compare-at prices are back to what you want.</li>
-        <li>Install MultiTier Discounts and rebuild each campaign. Save it as an inactive draft.</li>
-        <li>Test the drafts on an unpublished copy of your theme: each tier boundary, a gift, your most common code and each currency.</li>
-        <li>Turn off a Discounty campaign before you activate its replacement, so a cart never gets both. When the new campaigns work, uninstall Discounty.</li>
+        <li>Install MultiTier Discounts and rebuild each campaign. Check the discount with Preview, then save it as an inactive draft.</li>
+        <li>At a quiet time, turn off a Discounty campaign and then activate its replacement, so a cart never gets both.</li>
+        <li>Test the active campaign in your own cart and checkout, because a draft gives no discount: each tier boundary, a gift, your most common code and each currency. When the new campaigns work, uninstall Discounty.</li>
       </ol>
       <p>
         For setup steps, read the{" "}

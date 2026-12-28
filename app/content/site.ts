@@ -526,7 +526,7 @@ export const resources = [
     question:
       "How can a Shopify merchant give a free product when an order reaches an amount, for example a free notebook over $50?",
     readingTime: "6 min read",
-    reviewed: "27 December 2026",
+    reviewed: "28 December 2026",
     href: "/resources/shopify-free-gift-with-purchase",
     linkLabel: "Read the free gift with purchase guide",
     accent: "coral",
@@ -540,7 +540,7 @@ export const resources = [
     question:
       "How can a Shopify merchant run a buy one get one free offer, or give one product free with another?",
     readingTime: "6 min read",
-    reviewed: "21 December 2026",
+    reviewed: "28 December 2026",
     href: "/resources/shopify-buy-x-get-y",
     linkLabel: "Read the Buy X Get Y guide",
     accent: "coral",
@@ -554,7 +554,7 @@ export const resources = [
     question:
       "How can a Shopify merchant give $10 off at $75 and $25 off at $150 without both discounts applying at once?",
     readingTime: "6 min read",
-    reviewed: "27 December 2026",
+    reviewed: "28 December 2026",
     href: "/resources/shopify-spend-more-save-more",
     linkLabel: "Read the spend more, save more guide",
     accent: "coral",
@@ -568,7 +568,7 @@ export const resources = [
     question:
       "How can a Shopify merchant give 10% off any 3 items from a collection and 15% off any 5?",
     readingTime: "6 min read",
-    reviewed: "22 December 2026",
+    reviewed: "28 December 2026",
     href: "/resources/shopify-mix-and-match-discount",
     linkLabel: "Read the mix and match guide",
     accent: "coral",
@@ -582,7 +582,7 @@ export const resources = [
     question:
       "How can a Shopify Plus store rebuild the tiered discounts and gifts its Scripts used to give?",
     readingTime: "8 min read",
-    reviewed: "27 December 2026",
+    reviewed: "28 December 2026",
     href: "/resources/shopify-scripts-replacement",
     linkLabel: "Read the Scripts replacement guide",
     accent: "coral",
@@ -638,7 +638,7 @@ export const resources = [
     question:
       "How do Kite and MultiTier Discounts compare on price, order limits and targeting for Shopify discounts?",
     readingTime: "5 min read",
-    reviewed: "27 December 2026",
+    reviewed: "28 December 2026",
     href: "/resources/multitier-discounts-vs-kite",
     linkLabel: "Read the Kite comparison",
     accent: "coral",
@@ -652,7 +652,7 @@ export const resources = [
     question:
       "How do Discounty and MultiTier Discounts compare on tiers, gifts, variant limits and price editing?",
     readingTime: "5 min read",
-    reviewed: "27 December 2026",
+    reviewed: "28 December 2026",
     href: "/resources/multitier-discounts-vs-discounty",
     linkLabel: "Read the Discounty comparison",
     accent: "coral",

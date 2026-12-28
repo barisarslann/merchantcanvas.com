@@ -25,8 +25,8 @@ export default function SpendMoreSaveMorePage() {
       description={description}
       category="Promotion operations"
       readingTime="6 min read"
-      reviewed="27 December 2026"
-      reviewedIso="2026-12-27"
+      reviewed="28 December 2026"
+      reviewedIso="2026-12-28"
       published="21 December 2026"
       publishedIso="2026-12-21"
       illustration={guideIllustrations.spendProgressCart}
@@ -143,7 +143,8 @@ export default function SpendMoreSaveMorePage() {
         <li>For other currencies, open Currency-specific thresholds and enter each amount, for example CA$70 beside US$50. Amounts are not converted, and a currency without a threshold doesn’t qualify.</li>
         <li>For free shipping on a tier, turn on Add shipping discount to this tier and enter 100.</li>
         <li>In the theme editor, add the Cart Progress block to the cart template so shoppers see the amount still needed.</li>
-        <li>Save the campaign as an inactive draft, test it on an unpublished copy of your theme, then activate it.</li>
+        <li>Select Preview and test a cart below, at and above each minimum.</li>
+        <li>Save the campaign. An inactive campaign gives no discount, so activate it at a quiet time and repeat the test in your own cart and checkout before you announce the offer.</li>
       </ol>
       <p>
         In our demo store, a campaign gives 10% off from $36. With one $24

@@ -25,8 +25,8 @@ export default function FreeGiftWithPurchasePage() {
       description={description}
       category="Promotion operations"
       readingTime="6 min read"
-      reviewed="27 December 2026"
-      reviewedIso="2026-12-27"
+      reviewed="28 December 2026"
+      reviewedIso="2026-12-28"
       published="21 December 2026"
       publishedIso="2026-12-21"
       illustration={guideIllustrations.freeGiftCart}
@@ -135,7 +135,8 @@ export default function FreeGiftWithPurchasePage() {
         <li>In Rewards, enter the minimum, set the gift discount to 100% and select the gift product or its exact variants.</li>
         <li>In Gift delivery, set the quantity and turn on Auto-add gift to cart.</li>
         <li>In your theme, open App embeds, enable Gift Auto-Add and save. Without the embed, the gift is not added.</li>
-        <li>Save the campaign as an inactive draft, test it on an unpublished copy of your theme, then activate it.</li>
+        <li>Select Preview and add qualifying items and the gift to check the discount.</li>
+        <li>Save the campaign. An inactive campaign gives no discount, so activate it at a quiet time and repeat the test in your own cart and checkout before you announce the offer. Auto-add also works only while the campaign is active.</li>
       </ol>
       <p>
         In the demo store above, three $24 notebooks make $72, which passes the

@@ -43,8 +43,8 @@ export default function ScriptsReplacementPage() {
       description={description}
       category="Promotion operations"
       readingTime="8 min read"
-      reviewed="27 December 2026"
-      reviewedIso="2026-12-27"
+      reviewed="28 December 2026"
+      reviewedIso="2026-12-28"
       published="24 December 2026"
       publishedIso="2026-12-24"
       illustration={guideIllustrations.spendProgressCart}
@@ -157,7 +157,8 @@ export default function ScriptsReplacementPage() {
         <li>If you sell in other currencies, open Currency-specific thresholds and enter each amount, for example CA$140 beside US$100. Amounts are not converted, and a currency without a threshold doesn’t qualify.</li>
         <li>In Review &amp; launch, open Combination Settings and allow what the Script allowed. If the Script only worked for tagged customers, add the tags in Audience Targeting.</li>
         <li>Optional: in the theme editor, add the Cart Progress block to your cart so shoppers see how much more they need to spend.</li>
-        <li>Save the campaign as an inactive draft. On an unpublished copy of your theme, test one cent below, at and above each tier, your most common discount code and each currency. Then activate the campaign.</li>
+        <li>Select Preview and check the discount at each tier.</li>
+        <li>Save the campaign and activate it at a quiet time. An inactive campaign gives no discount, so test in your own cart and checkout after you activate it: one cent below, at and above each tier, your most common discount code and each currency.</li>
       </ol>
 
       <h2>Already moved your Scripts? Check that they apply</h2>

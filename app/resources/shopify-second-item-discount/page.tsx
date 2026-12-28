@@ -165,7 +165,7 @@ export default function SecondItemDiscountPage() {
 
       <h2>Set it up in MultiTier Discounts</h2>
       <ol>
-        <li>Create a campaign from the recipe “2nd item 50% off”. It counts all products in the store. Products already used by another active product or collection campaign can be left out.</li>
+        <li>Create a campaign from the recipe “2nd item 50% off”. It counts all products in the store. If another active campaign already discounts specific products, the app may leave those products out of this one automatically, so check them in your cart test.</li>
         <li>In Rewards, set “Tier 1 — item 2” to 30%. Select Add tier and set “Tier 2 — item 3” to 50%.</li>
         <li>Under Quantity and Sorting, keep the order on Price: High to Low and Maximum discounted quantity per product at 1.</li>
         <li>Select Preview, add products and compare the totals with the table above.</li>

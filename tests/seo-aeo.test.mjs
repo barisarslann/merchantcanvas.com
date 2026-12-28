@@ -127,13 +127,13 @@ const LAST_MODIFIED_BY_ROUTE = {
   [QUANTITY_VIDEO_ROUTE]: "2026-11-06",
   [SECOND_ITEM_ROUTE]: "2026-12-28",
   [TIERED_ROUTE]: "2026-12-22",
-  [FREE_GIFT_ROUTE]: "2026-12-27",
-  [BXGY_ROUTE]: "2026-12-21",
-  [SPEND_ROUTE]: "2026-12-27",
-  [MIX_MATCH_ROUTE]: "2026-12-22",
-  [SCRIPTS_ROUTE]: "2026-12-27",
-  [VS_KITE_ROUTE]: "2026-12-27",
-  [VS_DISCOUNTY_ROUTE]: "2026-12-27",
+  [FREE_GIFT_ROUTE]: "2026-12-28",
+  [BXGY_ROUTE]: "2026-12-28",
+  [SPEND_ROUTE]: "2026-12-28",
+  [MIX_MATCH_ROUTE]: "2026-12-28",
+  [SCRIPTS_ROUTE]: "2026-12-28",
+  [VS_KITE_ROUTE]: "2026-12-28",
+  [VS_DISCOUNTY_ROUTE]: "2026-12-28",
   [SCRIPT_TAGS_ROUTE]: "2026-12-24",
   [LIMIT_ROUTE]: "2026-12-24",
   "/resources/shopify-b2b-quote-approval-workflow": "2026-12-27",
@@ -1001,5 +1001,24 @@ test("the second-item guide matches how MTD counts repeated units since December
   for (const route of [FREE_APPS_ROUTE, "/apps/multitier-discounts"]) {
     const page = await (await render(worker, route)).text();
     assert.ok(page.includes(`href="${SECOND_ITEM_ROUTE}"`), route);
+  }
+});
+
+test("setup guides test a campaign after activation, not as an inactive draft", async () => {
+  const worker = await loadWorker();
+  for (const route of [
+    BXGY_ROUTE,
+    FREE_GIFT_ROUTE,
+    MIX_MATCH_ROUTE,
+    SPEND_ROUTE,
+    SCRIPTS_ROUTE,
+    VS_DISCOUNTY_ROUTE,
+    VS_KITE_ROUTE,
+  ]) {
+    const html = await (await render(worker, route)).text();
+    // An inactive campaign has no working Shopify discount, on any theme.
+    assert.doesNotMatch(html, /unpublished copy of your theme/, route);
+    assert.match(html, /gives no discount/, route);
+    assert.match(html, /Preview/, route);
   }
 });

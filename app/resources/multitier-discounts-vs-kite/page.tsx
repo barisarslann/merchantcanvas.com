@@ -49,8 +49,8 @@ export default function KiteComparisonPage() {
       description={description}
       category="App comparison"
       readingTime="5 min read"
-      reviewed="27 December 2026"
-      reviewedIso="2026-12-27"
+      reviewed="28 December 2026"
+      reviewedIso="2026-12-28"
       published="24 December 2026"
       publishedIso="2026-12-24"
       illustration={guideIllustrations.spendProgressCart}
@@ -136,9 +136,9 @@ export default function KiteComparisonPage() {
       <h2>Moving from Kite to MultiTier Discounts</h2>
       <ol>
         <li>List each Kite offer: its type, tiers, products, schedule and who it targets.</li>
-        <li>Install MultiTier Discounts and rebuild each offer as a campaign. Save it as an inactive draft.</li>
-        <li>Test the drafts on an unpublished copy of your theme: each tier boundary, a gift, your most common code and each currency.</li>
-        <li>Turn off a Kite offer before you activate its replacement, so a cart never gets both.</li>
+        <li>Install MultiTier Discounts and rebuild each offer as a campaign. Check the discount with Preview, then save it as an inactive draft.</li>
+        <li>At a quiet time, turn off a Kite offer and then activate its replacement, so a cart never gets both.</li>
+        <li>Test the active campaign in your own cart and checkout, because a draft gives no discount: each tier boundary, a gift, your most common code and each currency.</li>
         <li>When the new campaigns work, remove Kite’s widgets from your theme and uninstall it.</li>
       </ol>
       <p>
