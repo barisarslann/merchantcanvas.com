@@ -24,6 +24,7 @@ const testCarts = [
   ["$52, then the page is refreshed", "Still one gift at $0", "$52"],
   ["$52, then a $12 item is removed", "The gift leaves the cart", "$40"],
   ["$52, and the gift product is also bought", "One is paid for, one is free", "$60"],
+  ["$80, then the campaign is turned off or deleted", "The gift leaves the cart on the next page", "$80"],
   ["30% off code in the cart, combining on", "The gift stays free", "$36.40"],
   ["30% off code in the cart, combining off", "The gift leaves the cart and isn’t charged", "$36.40"],
   ["30% off code at checkout, combining on", "The gift stays free", "$36.40"],
