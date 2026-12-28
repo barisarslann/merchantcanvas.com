@@ -258,6 +258,18 @@ test("site-owned guide additions render inside their sections without touching t
   assert.doesNotMatch(imported, /UpCart|Slide Cart/, "cart drawer additions stay out of the imported JSON");
 });
 
+test("the guide tests a campaign after activation, not while it is inactive", async () => {
+  const text = visibleText(await render(ROUTE));
+  // An inactive campaign gives no discount, so a cart test has to follow activation.
+  assert.doesNotMatch(text, /save inactive(?:, then| and|, review and) test/i);
+  assert.doesNotMatch(text, /confirm it persisted\. Test an unselected product/);
+  assert.match(text, /Save and activate the campaign, then test the same quantities and a return to 1/);
+  assert.match(text, /After you activate the campaign, test a selected and an unselected product/);
+  assert.match(text, /then test the qualifying purchase and a cart missing the buy item/);
+  assert.match(text, /An inactive campaign adds no gift/);
+  assert.match(text, /all products, or up to 100 products or variants that you select/);
+});
+
 test("documentation has its own canonical and breadcrumb without duplicating the watch-page schema", async () => {
   const html = await render(ROUTE);
   const documents = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)]

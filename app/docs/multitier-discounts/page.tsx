@@ -23,6 +23,46 @@ FIRST VIEWPORT: Compact title and edition note, product links, sticky contents b
 FORM: Specified manual migration; 17 anchored sections and 13 on-demand tutorials; no concept seed.
 -->`;
 
+// Imported steps that told merchants to test a campaign while it was inactive.
+// An inactive campaign gives no discount, so that test could only fail. They are
+// corrected here so mtd-guide.json stays the recorded import. A phrase that is
+// missing stops the build: check this list again after a re-import.
+const corrections: readonly { section: string; from: string; to: string }[] = [
+  {
+    section: "quantity-breaks",
+    from: "Save inactive, then test quantities 1, 2, 3 and a return to 1.",
+    to: "Check quantities 1, 2 and 3 in Preview. Save and activate the campaign, then test the same quantities and a return to 1 in your cart and checkout.",
+  },
+  {
+    section: "product-selection",
+    from: "Save inactive, reopen and confirm it persisted. Test an unselected product.",
+    to: "Save inactive, reopen and confirm it persisted. After you activate the campaign, test a selected and an unselected product.",
+  },
+  {
+    section: "buy-x-get-y",
+    from: "Save inactive, then test the qualifying purchase and a cart missing the buy item.",
+    to: "Save and activate the campaign, then test the qualifying purchase and a cart missing the buy item. An inactive campaign gives no discount and adds no gift.",
+  },
+  {
+    section: "gifts",
+    from: "Enable Gift Auto-Add in the exact theme, save inactive, review and test.",
+    to: "Enable Gift Auto-Add in the exact theme. Save and activate the campaign at a quiet time, then test it in your cart and checkout. An inactive campaign adds no gift.",
+  },
+];
+
+for (const { section, from } of corrections) {
+  const imported = guide.sections.find((item) => item.id === section)?.parts ?? [];
+  const matches = imported.reduce((count, part) => count + (part.html ?? "").split(from).length - 1, 0);
+  if (matches !== 1) throw new Error(`Guide correction for "${section}" matches ${matches} times: ${from}`);
+}
+
+function correctedHtml(section: string, html = "") {
+  return corrections.reduce(
+    (text, item) => (item.section === section ? text.replace(item.from, item.to) : text),
+    html,
+  );
+}
+
 // Site-owned additions for app changes released after the imported edition.
 // Kept outside mtd-guide.json so a re-import of the source guide keeps them.
 const supplements: Record<string, ReactNode> = {
@@ -129,9 +169,12 @@ const supplements: Record<string, ReactNode> = {
           Create a new campaign from the recipe <strong>1st item 20% off, 2nd item 30% off</strong>. Or choose{" "}
           <strong>Quantity Breaks</strong> in Conditions, then <strong>Discount each unit by position</strong>.
         </li>
-        <li>Select the products or variants that count, up to 100.</li>
+        <li>Choose what counts: all products, or up to 100 products or variants that you select.</li>
         <li>In Rewards, set the percentage of each position. You can use up to 5 positions.</li>
-        <li>Review, save inactive and test before you activate.</li>
+        <li>
+          Check the totals in Preview. Save and activate the campaign at a quiet time, then test it in your cart and
+          checkout before you announce the offer. An inactive campaign gives no discount.
+        </li>
       </ol>
       <div className="table-wrap">
         <table>
@@ -148,8 +191,8 @@ const supplements: Record<string, ReactNode> = {
         </table>
       </div>
       <p>
-        All units of the selected items are counted together, highest price first. Only percentages work here, and
-        units after the last position stay at full price. An existing campaign cannot be switched to this mode: create
+        All units of these items are counted together, highest price first unless you choose lowest first. Only
+        percentages work here, and units after the last position stay at full price. An existing campaign cannot be switched to this mode: create
         a new one, then stop the old one. The storefront blocks do not show this offer yet, so describe it on the
         product page yourself. The cart and checkout show the price of each unit next to the line, in English.
       </p>
@@ -286,7 +329,7 @@ export default function MultiTierDiscountsGuide() {
                 return (
                   <Fragment key={`${section.id}-${index}`}>
                     {/* Build-time imported, allowlisted public guide HTML; never visitor input. */}
-                    <div className={styles.prose} dangerouslySetInnerHTML={{ __html: part.html ?? "" }} />
+                    <div className={styles.prose} dangerouslySetInnerHTML={{ __html: correctedHtml(section.id, part.html) }} />
                   </Fragment>
                 );
               })}

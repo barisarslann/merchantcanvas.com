@@ -121,7 +121,7 @@ const LAST_MODIFIED_BY_ROUTE = {
   "/apps/multitier-discounts/terms-of-service": "2026-11-15",
   "/apps/bundlecanvas": "2026-12-27",
   "/docs": "2026-11-11",
-  [DOCS_GUIDE_ROUTE]: "2026-11-15",
+  [DOCS_GUIDE_ROUTE]: "2026-12-28",
   "/resources": "2026-12-28",
   "/resources/shopify-quantity-breaks-guide": "2026-12-27",
   [QUANTITY_VIDEO_ROUTE]: "2026-11-06",
