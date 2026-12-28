@@ -25,8 +25,8 @@ export default function QuantityBreaksGuidePage() {
       description={description}
       category="Promotion operations"
       readingTime="9 min read"
-      reviewed="22 December 2026"
-      reviewedIso="2026-12-22"
+      reviewed="27 December 2026"
+      reviewedIso="2026-12-27"
       published="27 July 2026"
       publishedIso="2026-07-27"
       illustration={guideIllustrations.quantityBreaks}
@@ -39,13 +39,24 @@ export default function QuantityBreaksGuidePage() {
       ]}
     >
       <p className="answer-first">
-        A Shopify quantity break is a tiered promotion that rewards shoppers
-        for buying more eligible units or reaching a defined cart threshold.
-        It works best when a shopper can understand the next useful quantity at
-        a glance, the merchant can explain exactly which items qualify, and
-        checkout applies the same rule the storefront promised. The campaign
-        design therefore has three linked parts: economics, eligibility, and
-        communication.
+        A quantity break lowers the price when a shopper buys more units, for
+        example 10% off 2 units and 15% off 3 or more. A Shopify discount holds
+        one minimum, so you create one automatic discount per tier and stop
+        them from combining, and Shopify applies the best one. An app can keep
+        all the tiers in one campaign and show them on the product page.
+      </p>
+      <p>
+        We make <Link href="/apps/multitier-discounts">MultiTier Discounts</Link> (MTD). Its Free plan includes quantity
+        breaks for each cart line or across products, with one active campaign
+        at a time and no order or revenue limit. See how it compares with{" "}
+        <Link href="/resources/free-shopify-discount-apps">
+          nine other free discount apps
+        </Link>.
+      </p>
+      <p>
+        Whichever way you build it, plan three things first: the margin at
+        every tier, exactly which items qualify, and what the shopper sees
+        before checkout.
       </p>
 
       <h2>In MTD, choose quantity breaks or price positions</h2>

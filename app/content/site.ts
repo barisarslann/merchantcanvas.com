@@ -472,7 +472,7 @@ export const resources = [
     question:
       "How should a Shopify merchant plan quantity breaks that are understandable to shoppers and safe to operate?",
     readingTime: "9 min read",
-    reviewed: "27 July 2026",
+    reviewed: "27 December 2026",
     href: "/resources/shopify-quantity-breaks-guide",
     linkLabel: "Read the quantity-break planning guide",
     accent: "coral",
@@ -514,7 +514,7 @@ export const resources = [
     question:
       "How can a Shopify merchant give a free product when an order reaches an amount, for example a free notebook over $50?",
     readingTime: "6 min read",
-    reviewed: "21 December 2026",
+    reviewed: "27 December 2026",
     href: "/resources/shopify-free-gift-with-purchase",
     linkLabel: "Read the free gift with purchase guide",
     accent: "coral",
@@ -542,7 +542,7 @@ export const resources = [
     question:
       "How can a Shopify merchant give $10 off at $75 and $25 off at $150 without both discounts applying at once?",
     readingTime: "6 min read",
-    reviewed: "21 December 2026",
+    reviewed: "27 December 2026",
     href: "/resources/shopify-spend-more-save-more",
     linkLabel: "Read the spend more, save more guide",
     accent: "coral",
@@ -570,7 +570,7 @@ export const resources = [
     question:
       "How can a Shopify Plus store rebuild the tiered discounts and gifts its Scripts used to give?",
     readingTime: "8 min read",
-    reviewed: "24 December 2026",
+    reviewed: "27 December 2026",
     href: "/resources/shopify-scripts-replacement",
     linkLabel: "Read the Scripts replacement guide",
     accent: "coral",

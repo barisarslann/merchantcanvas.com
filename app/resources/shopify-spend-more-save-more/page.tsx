@@ -25,8 +25,8 @@ export default function SpendMoreSaveMorePage() {
       description={description}
       category="Promotion operations"
       readingTime="6 min read"
-      reviewed="21 December 2026"
-      reviewedIso="2026-12-21"
+      reviewed="27 December 2026"
+      reviewedIso="2026-12-27"
       published="21 December 2026"
       publishedIso="2026-12-21"
       illustration={guideIllustrations.spendProgressCart}
@@ -45,6 +45,15 @@ export default function SpendMoreSaveMorePage() {
         and stop them from combining, and Shopify applies the best one. For
         all tiers in one campaign, separate amounts per currency and a progress
         message in the cart, use an app.
+      </p>
+      <p>
+        We make <Link href="/apps/multitier-discounts">MultiTier Discounts</Link>, an app that keeps every spend tier in one
+        campaign and shows shoppers how much more they need to spend. The Free
+        plan includes both, with one active campaign at a time and no order or
+        revenue limit. See how it compares with{" "}
+        <Link href="/resources/free-shopify-discount-apps">
+          nine other free discount apps
+        </Link>.
       </p>
 
       <h2>Pick the reward for each tier</h2>

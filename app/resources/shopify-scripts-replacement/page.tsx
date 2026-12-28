@@ -43,8 +43,8 @@ export default function ScriptsReplacementPage() {
       description={description}
       category="Promotion operations"
       readingTime="8 min read"
-      reviewed="24 December 2026"
-      reviewedIso="2026-12-24"
+      reviewed="27 December 2026"
+      reviewedIso="2026-12-27"
       published="24 December 2026"
       publishedIso="2026-12-24"
       illustration={guideIllustrations.spendProgressCart}
@@ -62,9 +62,18 @@ export default function ScriptsReplacementPage() {
         discount: several spend or quantity tiers, a gift added to the cart
         automatically, or a separate threshold for each currency. Each Shopify
         discount holds one minimum, so a three-tier offer becomes three
-        discounts. An app can keep all the tiers in one campaign. MultiTier
-        Discounts rebuilds the common discount Scripts with Shopify Functions,
-        on any Shopify plan.
+        discounts. An app can keep all the tiers in one campaign.
+      </p>
+      <p>
+        We make <Link href="/apps/multitier-discounts">MultiTier Discounts</Link>, which rebuilds the common discount Scripts
+        with Shopify Functions, on any Shopify plan. The Free plan includes
+        spend tiers, quantity breaks, Buy X Get Y and automatic gifts, with one
+        active campaign at a time and no order or revenue limit. To run several
+        offers at once you need a paid plan, from $5.99 a month. See how it
+        compares with{" "}
+        <Link href="/resources/free-shopify-discount-apps">
+          nine other free discount apps
+        </Link>.
       </p>
 
       <h2>What Shopify’s own discounts do now</h2>

@@ -25,8 +25,8 @@ export default function FreeGiftWithPurchasePage() {
       description={description}
       category="Promotion operations"
       readingTime="6 min read"
-      reviewed="21 December 2026"
-      reviewedIso="2026-12-21"
+      reviewed="27 December 2026"
+      reviewedIso="2026-12-27"
       published="21 December 2026"
       publishedIso="2026-12-21"
       illustration={guideIllustrations.freeGiftCart}
@@ -44,6 +44,15 @@ export default function FreeGiftWithPurchasePage() {
         do this with a Buy X Get Y discount set to Free. The shopper has to add
         the gift to the cart, though: Shopify never adds it for them. If the
         gift should appear in the cart on its own, you need an app.
+      </p>
+      <p>
+        We make <Link href="/apps/multitier-discounts">MultiTier Discounts</Link>, an app that adds the gift when the cart
+        qualifies and removes it when the qualifying items leave. The Free plan
+        includes this, with one active campaign at a time and no order or
+        revenue limit. See how it compares with{" "}
+        <Link href="/resources/free-shopify-discount-apps">
+          nine other free discount apps
+        </Link>.
       </p>
 
       <h2>First decide what unlocks the gift</h2>
