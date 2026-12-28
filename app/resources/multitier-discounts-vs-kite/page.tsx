@@ -28,7 +28,7 @@ const rows = [
   ["Gift in checkout on Shopify Plus", "“Add free gifts at checkout (Plus Only)” on Pro ($99)", "Gift shown as a mystery gift in checkout on Plus ($24.99)"],
   ["Unique bulk codes", "Up to 10K (Starter) or 100K (Growth)", "One code per campaign"],
   ["Analytics", "“In-built analytics for every offer metric”", "Basic campaign analytics on every plan"],
-  ["Cart drawer apps listed", "All Slide Carts, iCart, UpCart and others", "None listed yet; test your cart drawer"],
+  ["Cart drawer apps listed", "All Slide Carts, iCart, UpCart and others", "None listed on the App Store; we tested UpCart and Slide Cart on 24 December 2026"],
   ["Admin languages", "English", "9 languages"],
   ["Free trial", "7 days", "14 days"],
   ["Reviews and badge", "4.9 from 1,502 reviews; Built for Shopify; launched June 2023", "3 reviews; no badge yet; launched January 2026"],

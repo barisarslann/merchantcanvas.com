@@ -245,7 +245,9 @@ const supplements: Record<string, ReactNode> = {
       <h3>Cart drawer apps</h3>
       <p>
         Gift Auto-Add works beside cart drawer apps such as UpCart and Slide Cart. When MTD adds or removes a gift,
-        the app&apos;s drawer shows the change, and MTD does not open the theme&apos;s own drawer over it.
+        the app&apos;s drawer shows the change, and MTD does not open the theme&apos;s own drawer over it. We tested
+        both on 24 December 2026, in our demo store on Shopify&apos;s Horizon theme. We have not tested other drawer
+        apps, such as iCart, Rebuy or Kaching.
       </p>
       <ul>
         <li>
