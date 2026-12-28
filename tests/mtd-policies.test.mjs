@@ -14,13 +14,14 @@ const BASE = "/apps/multitier-discounts";
 // 2026-12-11 (failed-save alerts and the uninstall setup summary); sections 2, 3 and 6
 // on 2026-12-21 (daily order counts); sections 6 and 9 on 2026-12-22 (encrypted database
 // backups in Cloudflare R2, EU); sections 2, 3, 4 and 6 on 2026-12-27 (daily order totals
-// and the duplicate order check); the rest are unchanged.
+// and the duplicate order check); section 8 on 2026-12-28 (customer redact requests);
+// the rest are unchanged.
 const POLICIES = [
   {
     route: `${BASE}/privacy-policy`,
     sibling: `${BASE}/terms-of-service`,
     title: "Privacy Policy",
-    lastUpdated: "December 27, 2026",
+    lastUpdated: "December 28, 2026",
     source: "https://multi-tier-discounts.barisarslan.com.tr/privacy-policy",
     sourceSha256: "65a897e9299e993aa81fff0d476f6bbabcd134f77bb8cf0b5dfce714a4ef195b",
     sections: [
@@ -31,7 +32,7 @@ const POLICIES = [
       "33fce429b9742474416903884d14485074b0ca280b25de71dfd4d55db3618954",
       "61bdc2316c9dd331cf98eca1fb6f6f8b432b5be538640c1f865ba883039e3d02",
       "77e38a6f37bc76bdc47235e3b9d32df58473b4aefe6664c08a70a7147c8d3627",
-      "2573801e103917e8d82d42cf15cb3fbc31a679eb57a897bbe9b33069adade353",
+      "1a147a585c7f7fbc8d095d6a2d6e961891ef302d6d73de968ba93a587de27c2d",
       "92ce3a07b106b7fd824f09594c3dcc8797bf97c39837cd7cddb2d785177ee11d",
       "473e7b02f793110a27a6fea29df21f8362413d9a5d4d9ef5ef23ecf5ccaa19f8",
       "1f1fe92b3e0a9ab7f970829d935a98486b06e00474715d33ccba5fdde9b0c09a",
@@ -129,4 +130,10 @@ test("app privacy says what the daily order totals hold and for how long", async
   assert.match(text, /it includes tax if your prices include tax, and later refunds are not deducted/);
   assert.match(text, /pseudonymized order reference and the time we received it, apart from the totals, for up to 3 days/);
   assert.match(text, /Daily order counts and totals: Kept for 90 days\./);
+});
+
+test("app privacy says what happens to order references on a customer redact request", async () => {
+  const text = visibleText(await render(`${BASE}/privacy-policy`));
+  assert.match(text, /We delete the stored references to that customer's orders or replace them with random values/);
+  assert.match(text, /Discount totals stay, without that link\./);
 });

@@ -27,8 +27,8 @@ export default function MultiTierDiscountsPrivacyPolicy() {
             <p className="eyebrow">MultiTier Discounts · MerchantCanvas</p>
             <h1>Privacy Policy</h1>
             <p><strong>Short version:</strong> We access only the Shopify data needed to run your discount campaigns. We do not sell your data. We do not use it for advertising. You can ask us to delete your data at any time.</p>
-            <span>Last updated: December 27, 2026</span>
-            <p><small>Moved to merchantcanvas.com on November 15, 2026. Updated on December 3, 2026 to describe setup diagnostics, internal email alerts and product usage analytics; on December 4, 2026 to clarify how long product usage analytics is kept; on December 11, 2026 to describe alerts about failed campaign saves and the setup summary in uninstall alerts; on December 21, 2026 to describe daily order counts; on December 22, 2026 to describe encrypted database backups; and on December 27, 2026 to describe daily order totals.</small></p>
+            <span>Last updated: December 28, 2026</span>
+            <p><small>Moved to merchantcanvas.com on November 15, 2026. Updated on December 3, 2026 to describe setup diagnostics, internal email alerts and product usage analytics; on December 4, 2026 to clarify how long product usage analytics is kept; on December 11, 2026 to describe alerts about failed campaign saves and the setup summary in uninstall alerts; on December 21, 2026 to describe daily order counts; on December 22, 2026 to describe encrypted database backups; on December 27, 2026 to describe daily order totals; and on December 28, 2026 to describe how customer redact requests are handled.</small></p>
           </div>
         </header>
         <div className={`container narrow legal-body ${styles.policyBody}`}>
@@ -119,7 +119,7 @@ export default function MultiTierDiscountsPrivacyPolicy() {
             <p>We implement all mandatory Shopify compliance webhooks:</p>
             <ul>
               <li><code>customers/data_request</code> - We acknowledge and handle requests in line with Shopify&apos;s compliance workflow. The app does not store direct customer profile fields such as name, email, phone, or address.</li>
-              <li><code>customers/redact</code> - We acknowledge redact requests and remove stored shop data where applicable under Shopify&apos;s compliance workflow.</li>
+              <li><code>customers/redact</code> - We delete the stored references to that customer&apos;s orders or replace them with random values, so our records can no longer be linked to those orders or to the customer. Discount totals stay, without that link.</li>
               <li><code>shop/redact</code> - We permanently delete all data associated with your shop within 30 days of receiving this request.</li>
             </ul>
           </section>
