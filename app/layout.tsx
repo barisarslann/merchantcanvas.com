@@ -28,6 +28,7 @@ export const metadata: Metadata = {
   verification: {
     other: {
       "facebook-domain-verification": "i2ivc5kyz4fjxw7wf420j9rjlk7etf",
+      "msvalidate.01": "CBE2B2AFA93977CE0A66C8443765B43F",
     },
   },
   icons: {
