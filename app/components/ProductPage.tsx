@@ -241,6 +241,11 @@ export function ProductPage({ product }: { product: Product }) {
                   <span>0{index + 1}</span>
                   <h3>{capability.title}</h3>
                   <p>{capability.copy}</p>
+                  {capability.link && (
+                    <Link className="text-link" href={capability.link.href}>
+                      {capability.link.label} <span aria-hidden="true">→</span>
+                    </Link>
+                  )}
                 </article>
               ))}
             </div>

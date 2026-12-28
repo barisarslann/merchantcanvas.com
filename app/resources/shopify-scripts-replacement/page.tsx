@@ -137,7 +137,7 @@ export default function ScriptsReplacementPage() {
         <Link href="/resources/shopify-spend-more-save-more">spend tiers</Link>,{" "}
         <Link href="/resources/shopify-quantity-breaks-guide">quantity breaks</Link>,{" "}
         <Link href="/resources/shopify-mix-and-match-discount">mix and match</Link>,{" "}
-        <Link href="/resources/shopify-second-item-discount">second-item discounts</Link>,{" "}
+        <Link href="/resources/shopify-second-item-discount">2nd and 3rd item discounts</Link>,{" "}
         <Link href="/resources/shopify-buy-x-get-y">Buy X Get Y</Link> and{" "}
         <Link href="/resources/shopify-free-gift-with-purchase">free gifts</Link>. For
         tier sizes, read the{" "}

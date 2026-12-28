@@ -66,7 +66,7 @@ export type Product = {
   notFor: string[];
   workflow: { step: string; title: string; copy: string }[];
   workflowLabels: [string, string, string, string];
-  capabilities: { title: string; copy: string }[];
+  capabilities: { title: string; copy: string; link?: { label: string; href: string } }[];
   plans: Plan[];
   pricingNote: string;
   policies?: { label: string; href: string }[];
@@ -170,6 +170,10 @@ export const products: Record<Product["slug"], Product> = {
         title: "Discount the second and third items differently",
         copy:
           "Configure separate price-position rewards, such as 30% off the second eligible item and 40% off the third. Choose the sorting rule; this is different from applying one quantity-break rate to a qualifying cart line.",
+        link: {
+          label: "See example carts and setup",
+          href: "/resources/shopify-second-item-discount",
+        },
       },
       {
         title: "Make eligibility legible to shoppers",
@@ -488,15 +492,15 @@ export const resources = [
   {
     slug: "shopify-second-item-discount",
     category: "Promotion operations",
-    title: "How to discount only the second item on Shopify",
+    title: "How to discount the 2nd and 3rd item on Shopify",
     description:
-      "Choose which item counts as second, check when Shopify's own Buy X Get Y discount is enough, and test repeated items before launch.",
+      "Example carts for 30% off the second item and 50% off the third, when Shopify's own Buy X Get Y discount is enough, and setup steps.",
     question:
-      "How can a Shopify merchant give a discount to the second item only, without discounting the whole cart?",
-    readingTime: "6 min read",
-    reviewed: "27 December 2026",
+      "How can a Shopify merchant give the second and third items in a cart different discounts?",
+    readingTime: "7 min read",
+    reviewed: "28 December 2026",
     href: "/resources/shopify-second-item-discount",
-    linkLabel: "Read the second-item discount guide",
+    linkLabel: "Read the 2nd and 3rd item discount guide",
     accent: "coral",
   },
   {

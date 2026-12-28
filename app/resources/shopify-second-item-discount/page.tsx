@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArticleLayout } from "../../components/ArticleLayout";
 import { TrackedLink } from "../../components/TrackedLink";
 import { mtdEducation, products } from "../../content/site";
@@ -5,13 +6,13 @@ import { guideIllustrations } from "../../content/guide-illustrations";
 import { pageMetadata } from "../../lib/metadata";
 
 const path = "/resources/shopify-second-item-discount";
-const title = "How to discount only the second item on Shopify";
+const title = "How to discount the 2nd and 3rd item on Shopify";
 const description =
-  "A second-item discount sounds simple until the cart holds different prices, repeated units or other offers. Decide which item counts as second, check whether Shopify's own discount is enough, and test the cart before launch.";
+  "Give the second item one discount and the third item another. See when Shopify's own discount is enough, what each cart should cost, and how to set it up so that repeated units count too.";
 
 export const metadata = pageMetadata(
-  "Discount only the second item on Shopify",
-  "How to discount only the second item in a Shopify cart: when Shopify's Buy X Get Y is enough, which item gets the reward, and what to test.",
+  "Discount the 2nd and 3rd item on Shopify",
+  "How to give 30% off the 2nd item and 50% off the 3rd in a Shopify cart: when Buy X Get Y is enough, example carts, setup steps and tests.",
   path,
 );
 
@@ -23,29 +24,80 @@ export default function SecondItemDiscountPage() {
       title={title}
       description={description}
       category="Promotion operations"
-      readingTime="6 min read"
-      reviewed="27 December 2026"
-      reviewedIso="2026-12-27"
+      readingTime="7 min read"
+      reviewed="28 December 2026"
+      reviewedIso="2026-12-28"
       published="19 November 2026"
       publishedIso="2026-11-19"
       illustration={guideIllustrations.quantityBreaks}
       path={path}
       takeaways={[
-        "Decide which item is the second: the cheaper one, the more expensive one, or the one added second.",
-        "Shopify's own Buy X Get Y discount can cover a simple second-item offer.",
+        "Shopify's own Buy X Get Y discount can cover one simple second-item offer.",
         "Use position rules when the second and third items need different rewards.",
-        "For two units of the same item, use a rule that counts units, not cart lines.",
+        "Decide which item is the second: the cheaper one, the more expensive one, or the one added second.",
+        "Test carts with repeated units and with more items than you have tiers.",
       ]}
     >
       <p className="answer-first">
-        To discount only the second item in a Shopify cart, you need a rule
-        that decides which eligible item counts as second and gives the reward
-        to that item alone. Shopify’s own Buy X Get Y discount covers a simple
-        version: in an automatic discount where the customer buys and gets from
-        the same product or collection, Shopify discounts the lower-priced item.
-        If the second and third items need different rewards, or you want to
-        choose how items are ordered, use a position rule in an app such as
-        MultiTier Discounts.
+        To discount the second or third item in a Shopify cart, you need a rule
+        that puts the items in order and gives each position its own reward.
+        Shopify’s own Buy X Get Y discount covers a simple version: in an
+        automatic discount where the customer buys and gets from the same
+        product or collection, Shopify discounts the lower-priced item. For
+        different rewards, such as 30% off the second item and 50% off the
+        third, use a position rule in an app.
+      </p>
+      <p>
+        We make <Link href="/apps/multitier-discounts">MultiTier Discounts</Link>, an app that gives the second, third and later
+        items their own discount across the whole store. The Free plan includes
+        it, with one active campaign at a time and no order or revenue limit.
+        See how it compares with{" "}
+        <Link href="/resources/free-shopify-discount-apps">
+          nine other free discount apps
+        </Link>.
+      </p>
+
+      <h2>30% off the second item, 50% off the third: what each cart costs</h2>
+      <p>
+        In this example the most expensive item counts as the first and stays at
+        full price.
+      </p>
+      <div className="article-table" role="table" aria-label="Example carts with 30% off the second item and 50% off the third">
+        <div role="row" className="article-table-head">
+          <span role="columnheader">Cart</span>
+          <span role="columnheader">Discount</span>
+          <span role="columnheader">Total</span>
+        </div>
+        <div role="row">
+          <span role="cell">One $30 item</span>
+          <span role="cell">None</span>
+          <span role="cell">$30</span>
+        </div>
+        <div role="row">
+          <span role="cell">$30 and $20</span>
+          <span role="cell">$6 off the $20 item</span>
+          <span role="cell">$44</span>
+        </div>
+        <div role="row">
+          <span role="cell">$30, $20 and $10</span>
+          <span role="cell">$6 off the $20 item, $5 off the $10 item</span>
+          <span role="cell">$49</span>
+        </div>
+        <div role="row">
+          <span role="cell">$40, $30, $20 and $10</span>
+          <span role="cell">$9 off the $30 item, $10 off the $20 item</span>
+          <span role="cell">$81</span>
+        </div>
+        <div role="row">
+          <span role="cell">Three units of one $20 item</span>
+          <span role="cell">$6 off one unit, $10 off another</span>
+          <span role="cell">$44</span>
+        </div>
+      </div>
+      <p>
+        The shopper can add the items in any order and pays the same. A fourth
+        item stays at full price unless you add a tier for it. These are example
+        calculations before tax and shipping, not customer results.
       </p>
 
       <h2>First decide which item is the second</h2>
@@ -78,7 +130,9 @@ export default function SecondItemDiscountPage() {
       </div>
       <p>
         Rewarding the cheaper item keeps the discount on the lower price.
-        Rewarding the more expensive item costs more on every mixed cart.
+        Rewarding the more expensive item costs more on every mixed cart: with
+        30% and 50% on the $30, $20 and $10 cart, ordering from low to high
+        gives $21 off instead of $11.
       </p>
 
       <h2>When Shopify’s own discount is enough</h2>
@@ -92,7 +146,9 @@ export default function SecondItemDiscountPage() {
       </p>
       <p>
         If your offer is one reward on the cheaper of two items from one
-        collection, try this first. You may not need an app.{" "}
+        collection, try this first. You may not need an app. One Buy X Get Y
+        discount holds one reward, though, so it can’t give the second item 30%
+        off and the third 50% off.{" "}
         <a href="https://help.shopify.com/en/manual/discounts/discount-types/buy-x-get-y">
           Read Shopify’s Buy X Get Y help page
         </a>.
@@ -100,7 +156,7 @@ export default function SecondItemDiscountPage() {
 
       <h2>When you need position rules</h2>
       <ul>
-        <li>The second and third items get different rewards, for example 30% and 40%.</li>
+        <li>The second and third items get different rewards, for example 30% and 50%.</li>
         <li>You want to choose the order: price high to low, price low to high, or cart order.</li>
         <li>Only some products, variants, collections or tags should fill a position.</li>
         <li>Each position should show its own discount message in the cart and at checkout.</li>
@@ -108,55 +164,66 @@ export default function SecondItemDiscountPage() {
       </ul>
 
       <h2>Set it up in MultiTier Discounts</h2>
+      <ol>
+        <li>Create a campaign from the recipe “2nd item 50% off”. It counts all products in the store. Products already used by another active product or collection campaign can be left out.</li>
+        <li>In Rewards, set “Tier 1 — item 2” to 30%. Select Add tier and set “Tier 2 — item 3” to 50%.</li>
+        <li>Under Quantity and Sorting, keep the order on Price: High to Low and Maximum discounted quantity per product at 1.</li>
+        <li>Select Preview, add products and compare the totals with the table above.</li>
+        <li>Save and activate the campaign. An inactive campaign gives no discount, so repeat the test in your own cart and checkout before you announce the offer.</li>
+      </ol>
       <p>
-        In MultiTier Discounts, a price-position campaign gives a reward to
-        each position you set. For a second-item offer, start from the “2 for 1
-        at 50% off” template: it discounts the second eligible item, with items
-        ordered by price from highest to lowest. In Quantity and Sorting, Price:
-        High to Low is the default and compares unit prices, not line totals.
-        The per-line quantity cap limits how many units on a line receive the
-        reward.
-      </p>
-      <p>
-        For example, with three different eligible items at $30, $20 and $10,
-        High to Low sorting, 30% on position 2 and 40% on position 3 give $6
-        off the $20 item and $4 off the $10 item: $50 before tax and shipping.
-        This is example arithmetic, not a customer result.
-      </p>
-      <p>
-        Related templates include “3 for 2 — cheapest free”, “3 for 2 — 3rd at
-        50% off” and “Tiered discount (25%, 50%, 75%)”. Every plan includes
-        this campaign type; the Free plan allows one active campaign.{" "}
+        To limit the offer to one collection, choose Collection Based in
+        Conditions and select the same collection in each tier. On the product
+        page, the app’s Mix and match offer block can show the offer.{" "}
         <a href={`${mtdEducation.guideUrl}#quantity-breaks`}>
           Follow the illustrated price-position setup
         </a>.
       </p>
 
+      <h2>First item at full price, every other item discounted</h2>
+      <p>
+        Give each later item its own tier with the same reward. With $25 items,
+        $10 off items 2 to 5 makes each of them $15, so three items cost $55.
+        Items after your last tier are full price again. Add as many tiers as
+        the number of items you want to cover.
+      </p>
+
+      <h2>Discount the first item too</h2>
+      <p>
+        For an offer such as 40% off the first item and 60% off the others,
+        price tiers don’t fit, because item 1 always stays at full price. Start
+        from the recipe “1st item 20% off, 2nd item 30% off” instead and set
+        five positions: 40%, 60%, 60%, 60% and 60%. Items at $30, $20 and $10
+        then cost $30 in total.
+      </p>
+      <p>
+        The app calls this Discount each unit by position. It has up to five
+        positions and works with percentages only. It can count all products, or
+        up to 100 products or variants that you select. The app’s product page
+        blocks don’t show this offer yet, so describe it there yourself.
+      </p>
+
       <h2>Two units of the same item</h2>
       <p>
-        Price-position rules count eligible cart lines. Two units of the same
-        variant on one line fill one position, not two. Shopify can also group
-        identical units on one line or split them by line properties, so do not
-        judge the result by the rows you see.
+        Two units of one product can fill two positions. With the “2nd item 50%
+        off” recipe, two units of an $18 item cost $27. Three cost $45, because
+        only one unit is discounted.
       </p>
       <p>
-        To give half price on the second unit of the same item, count units
-        instead of cart lines. In MultiTier Discounts:
-      </p>
-      <ol>
-        <li>Create a new Quantity Breaks campaign and choose “Discount each unit by position”.</li>
-        <li>Select the eligible products or variants, up to 100.</li>
-        <li>Set position 1 to 0% and position 2 to 50%.</li>
-        <li>Save the campaign and confirm that position 1 gets no discount.</li>
-      </ol>
-      <p>
-        Units of all the items you select are counted together. If the offer is
-        for one product on its own, select only that product.
+        Different products fill the positions first. With two units of a $30
+        item and one $20 item, the $20 item gets the reward and the cart costs
+        $70. To give it to the second $30 unit instead, use Discount each unit
+        by position with 0% and 50%: the same cart costs $65.
       </p>
       <p>
-        These steps make one unit half price, not every second unit. You can
-        set up to five positions, and units after the last one stay at full
-        price. Set the positions for the offer you mean:
+        In a price campaign, keep Maximum discounted quantity per product at 1.
+        With another number, positions count cart lines, and two units of one
+        product on their own get no reward.
+      </p>
+      <p>
+        “Half price on the second unit” can also mean every second unit. With
+        Discount each unit by position, set the positions for the offer you
+        mean:
       </p>
       <div className="article-table" role="table" aria-label="Cart totals for units of the same $18 item">
         <div role="row" className="article-table-head">
@@ -191,7 +258,8 @@ export default function SecondItemDiscountPage() {
       <p>
         Half off the second item is 25% off the pair when both items cost the
         same. When the second item is cheaper, the discount is a smaller share
-        of the order. Model the least profitable eligible cart, not the
+        of the order. Refunds follow the average price of a line: if a shopper
+        buys two units for $27 and returns one, Shopify suggests $13.50. Model the least profitable eligible cart, not the
         headline example, and decide whether the offer may combine with other
         product, order or shipping discounts.
       </p>
@@ -203,7 +271,8 @@ export default function SecondItemDiscountPage() {
           <li>One eligible item: no reward</li>
           <li>Two different eligible items: the reward lands on the item you chose</li>
           <li>Two units of the same variant on one line</li>
-          <li>Three or more items: later positions behave as planned</li>
+          <li>Three items: the second and third each get their own reward</li>
+          <li>More items than tiers: the extra items stay at full price</li>
           <li>An ineligible item in the cart does not take a position</li>
           <li>Remove an item: the reward moves or disappears as expected</li>
           <li>Product page, cart, mobile layout and checkout show the same result</li>

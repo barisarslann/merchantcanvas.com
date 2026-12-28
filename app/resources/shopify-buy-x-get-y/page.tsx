@@ -73,7 +73,7 @@ export default function BuyXGetYPage() {
       <p>
         If the offer is a percentage off the second and third items, read the{" "}
         <Link href="/resources/shopify-second-item-discount">
-          second-item discount guide
+          2nd and 3rd item discount guide
         </Link>{" "}
         instead.
       </p>

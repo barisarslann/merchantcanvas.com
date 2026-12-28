@@ -77,7 +77,7 @@ export default function MixAndMatchDiscountPage() {
         </Link>
         ; for item positions, read the{" "}
         <Link href="/resources/shopify-second-item-discount">
-          second-item discount guide
+          2nd and 3rd item discount guide
         </Link>
         .
       </p>

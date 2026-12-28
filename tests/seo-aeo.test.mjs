@@ -122,10 +122,10 @@ const LAST_MODIFIED_BY_ROUTE = {
   "/apps/bundlecanvas": "2026-12-27",
   "/docs": "2026-11-11",
   [DOCS_GUIDE_ROUTE]: "2026-11-15",
-  "/resources": "2026-12-27",
+  "/resources": "2026-12-28",
   "/resources/shopify-quantity-breaks-guide": "2026-12-27",
   [QUANTITY_VIDEO_ROUTE]: "2026-11-06",
-  [SECOND_ITEM_ROUTE]: "2026-12-27",
+  [SECOND_ITEM_ROUTE]: "2026-12-28",
   [TIERED_ROUTE]: "2026-12-22",
   [FREE_GIFT_ROUTE]: "2026-12-27",
   [BXGY_ROUTE]: "2026-12-21",
@@ -975,5 +975,31 @@ test("the second-item guide only names unit-position settings the MTD form offer
     ["0%, 50%, 0%, 50%", "$27, $45, $54"],
   ]) {
     assert.ok(html.includes(`<span role="cell">${positions}</span><span role="cell">${totals}</span>`), positions);
+  }
+});
+
+test("the second-item guide matches how MTD counts repeated units since December 2026", async () => {
+  const worker = await loadWorker();
+  const html = await (await render(worker, SECOND_ITEM_ROUTE)).text();
+  // Totals for 30% on item 2 and 50% on item 3, from the live discount code (MTD c33f76b).
+  for (const [cart, total] of [
+    ["$30 and $20", "$44"],
+    ["$30, $20 and $10", "$49"],
+    ["$40, $30, $20 and $10", "$81"],
+    ["Three units of one $20 item", "$44"],
+  ]) {
+    assert.match(
+      html,
+      new RegExp(`<span role="cell">${cart.replaceAll("$", "\\$")}</span><span role="cell">[^<]+</span><span role="cell">${total.replace("$", "\\$")}</span>`),
+      cart,
+    );
+  }
+  // Two units on one line used to fill one position; old recipe names are gone from the form.
+  assert.doesNotMatch(html, /fill one position, not two|2 for 1 at 50% off|3 for 2/);
+  // An inactive campaign gives no discount, so a cart test has to follow activation.
+  assert.match(html, /An inactive campaign gives no discount/);
+  for (const route of [FREE_APPS_ROUTE, "/apps/multitier-discounts"]) {
+    const page = await (await render(worker, route)).text();
+    assert.ok(page.includes(`href="${SECOND_ITEM_ROUTE}"`), route);
   }
 });

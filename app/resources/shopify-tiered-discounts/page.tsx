@@ -76,7 +76,7 @@ export default function TieredDiscountsPage() {
         product page and in the cart. If the offer is about the second and third
         items, read the{" "}
         <Link href="/resources/shopify-second-item-discount">
-          second-item discount guide
+          2nd and 3rd item discount guide
         </Link>{" "}
         instead.
       </p>

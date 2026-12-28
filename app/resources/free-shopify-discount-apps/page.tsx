@@ -154,7 +154,10 @@ export default function FreeDiscountAppsPage() {
       <ul>
         <li>
           Quantity breaks for each cart line, across products, or by item
-          position, with a different discount for the second and third item
+          position, with a{" "}
+          <Link href="/resources/shopify-second-item-discount">
+            different discount for the second and third item
+          </Link>
         </li>
         <li>Spend tiers that give a discount, a gift or free shipping</li>
         <li>Buy X Get Y and full-set offers</li>

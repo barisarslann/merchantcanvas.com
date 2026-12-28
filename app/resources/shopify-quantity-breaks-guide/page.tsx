@@ -83,7 +83,7 @@ export default function QuantityBreaksGuidePage() {
       </p>
       <p>
         <Link href="/resources/shopify-second-item-discount">
-          Plan a discount on the second item only
+          Give the 2nd and 3rd item different discounts
         </Link>, including when Shopify’s own Buy X Get Y discount is enough.
       </p>
       <p>
