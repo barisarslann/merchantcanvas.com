@@ -140,10 +140,8 @@ test("ships accessible form defaults and product answer markup", async () => {
     productHtml,
     /official public install URL is still awaiting owner confirmation/i,
   );
-  assert.match(
-    productHtml,
-    /role="img" aria-label="MultiTier Discounts workflow"/,
-  );
+  assert.match(productHtml, /Spend \$50, get an \$8 gift/);
+  assert.match(productHtml, /<dt>Shopper pays<\/dt><dd>\$52<\/dd>/);
   assert.match(productHtml, /src="\/images\/multitier-campaign-rules\.jpg"/);
   assert.doesNotMatch(productHtml, /\/_vinext\/image/);
 });
@@ -231,10 +229,11 @@ test("privacy and terms are final texts and the app page links its own policies"
 test("MTD page quotes one App Store review and dates the review count without rating markup", async () => {
   const mtdHtml = await (await render("/apps/multitier-discounts")).text();
   assert.match(mtdHtml, /Shopify App Store review/);
-  assert.match(mtdHtml, /Very easy navigation and campaign creation\. Very useful for both smaller and bigger gifting campaigns\./);
-  assert.match(mtdHtml, /<a href="https:\/\/fugazzifragrances\.com\/">Fugazzi Fragrances<\/a>/);
+  assert.match(mtdHtml, /Pealicious needed a discount setup MultiTier did not support yet\./);
+  assert.match(mtdHtml, /We tested it thoroughly in our store, including complex discount scenarios … everything worked beautifully\./);
+  assert.match(mtdHtml, /Pealicious, China/);
   assert.match(mtdHtml, /Rated 5 out of 5/);
-  assert.match(mtdHtml, /<time dateTime="2026-11-20">20 November 2026<\/time>|<time datetime="2026-11-20">20 November 2026<\/time>/i);
+  assert.match(mtdHtml, /<time dateTime="2026-11-18">18 November 2026<\/time>/i);
   assert.match(mtdHtml, /href="https:\/\/apps\.shopify\.com\/multitier-discounts\/reviews"/);
   assert.match(mtdHtml, /3 reviews on the Shopify App Store, all rated 5 out of 5\. Checked on (?:<!-- -->)?<time dateTime="2026-12-28">28 December 2026<\/time>/i);
   assert.doesNotMatch(mtdHtml, /"aggregateRating"|"reviewRating"/);

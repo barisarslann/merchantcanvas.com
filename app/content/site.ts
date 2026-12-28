@@ -66,6 +66,13 @@ export type Product = {
   notFor: string[];
   workflow: { step: string; title: string; copy: string }[];
   workflowLabels: [string, string, string, string];
+  /** A cart that was really tried on a development store; replaces the step list in the hero. */
+  exampleCart?: {
+    offer: string;
+    rows: { label: string; price: string; was?: string }[];
+    total: string;
+    note: string;
+  };
   capabilities: { title: string; copy: string; link?: { label: string; href: string } }[];
   plans: Plan[];
   pricingNote: string;
@@ -86,14 +93,14 @@ export type Product = {
     height: number;
   }[];
   review?: {
+    /** One line of background, so a shortened quote keeps its meaning. */
+    context: string;
     quote: string;
     rating: number;
     date: string;
     dateIso: string;
     merchant: string;
-    merchantUrl: string;
     location: string;
-    usage: string;
     sourceUrl: string;
     total: number;
     totalSummary: string;
@@ -114,9 +121,9 @@ export const products: Record<Product["slug"], Product> = {
     headline:
       "Shopify discounts for quantity breaks, product sets and gifts.",
     definition:
-      "MultiTier Discounts is a Shopify embedded app for tiered, quantity-break, cart-value, Buy X Get Y, and gift promotions with Shopify Functions-based checkout logic.",
+      "MultiTier Discounts is a Shopify app for tiered discounts, quantity breaks, Buy X Get Y, product sets and free gifts.",
     summary:
-      "Give the second and third eligible items different discounts, reward a complete set, or unlock a gift at a spending threshold. Choose who qualifies and test the result in Shopify checkout. The Free plan includes every standard campaign type, with one active campaign at a time and no order or revenue limit.",
+      "Give the second and third items different discounts, or add a gift when the cart reaches your target. The Free plan has every standard campaign type, one active campaign at a time. Plan prices do not grow with your orders.",
     availabilityStatus: "live",
     installUrl: "https://apps.shopify.com/multitier-discounts",
     primaryAction: "Install from Shopify",
@@ -147,48 +154,62 @@ export const products: Record<Product["slug"], Product> = {
       },
       {
         step: "02",
-        title: "Define qualification",
+        title: "Choose what qualifies",
         copy:
           "Set the products, variants, collections, tags, quantities, prices, or cart thresholds that make the offer eligible.",
       },
       {
         step: "03",
-        title: "Set the guardrails",
+        title: "Set dates and limits",
         copy:
           "Configure tiers, dates, limits, customer or country targeting, and discount combination rules.",
       },
       {
         step: "04",
-        title: "Guide and apply",
+        title: "Show it and test it",
         copy:
-          "Use storefront widgets to explain progress, then let Shopify Functions apply qualifying checkout logic.",
+          "Add the offer block to your theme and try a cart. Shopify applies the discount at checkout.",
       },
     ],
     workflowLabels: ["Offer", "Target", "Guardrails", "Checkout"],
+    exampleCart: {
+      offer: "Spend $50, get an $8 gift",
+      rows: [
+        { label: "First item", price: "$40" },
+        { label: "Second item", price: "$12" },
+        { label: "Gift, added automatically", price: "$0", was: "$8" },
+      ],
+      total: "$52",
+      note: "Take the $12 item out and the gift leaves the cart too. Tried in our demo store on 28 December 2026.",
+    },
     capabilities: [
       {
         title: "Discount the second and third items differently",
         copy:
-          "Configure separate price-position rewards, such as 30% off the second eligible item and 40% off the third. Choose the sorting rule; this is different from applying one quantity-break rate to a qualifying cart line.",
+          "Give each position its own discount, such as 30% off the second item and 50% off the third. You choose whether the cheaper or the more expensive item gets it.",
         link: {
           label: "See example carts and setup",
           href: "/resources/shopify-second-item-discount",
         },
       },
       {
-        title: "Make eligibility legible to shoppers",
+        title: "Add a free gift when the cart qualifies",
         copy:
-          "Product, quantity, cart-progress, cross-sell, and collection widgets help shoppers see what is missing or already unlocked.",
+          "Choose the gift and what earns it, such as a spending target. With auto-add on, the app puts the gift in the cart and takes it out when the cart no longer qualifies.",
+        link: {
+          label: "See how gift offers work",
+          href: "/resources/shopify-free-gift-with-purchase",
+        },
       },
       {
-        title: "Keep campaigns operationally controlled",
+        title: "Show shoppers how close they are",
         copy:
-          "Scheduling, usage limits, full-set requirements, combination rules, targeting, and high-discount confirmation reduce avoidable mistakes.",
+          "Blocks for product pages and the cart show what is missing and what is already unlocked.",
       },
       {
-        title: "Review use after orders arrive",
+        title: "Set dates, limits and rules",
         copy:
-          "Campaign analytics track processed-order usage, affected orders, and discount totals without pretending to guarantee an uplift.",
+          "Schedule an offer, limit how often it is used, and choose the customers, countries and other discounts it works with. Analytics then show the orders that used it.",
       },
     ],
     plans: [
@@ -341,15 +362,15 @@ export const products: Record<Product["slug"], Product> = {
       },
     ],
     review: {
+      context:
+        "Pealicious needed a discount setup MultiTier did not support yet. We built it, then they wrote:",
       quote:
-        "Very easy navigation and campaign creation. Very useful for both smaller and bigger gifting campaigns.",
+        "We tested it thoroughly in our store, including complex discount scenarios … everything worked beautifully.",
       rating: 5,
-      date: "20 November 2026",
-      dateIso: "2026-11-20",
-      merchant: "Fugazzi Fragrances",
-      merchantUrl: "https://fugazzifragrances.com/",
-      location: "Netherlands",
-      usage: "8 months using the app",
+      date: "18 November 2026",
+      dateIso: "2026-11-18",
+      merchant: "Pealicious",
+      location: "China",
       sourceUrl: "https://apps.shopify.com/multitier-discounts/reviews",
       total: 3,
       totalSummary: "all rated 5 out of 5",

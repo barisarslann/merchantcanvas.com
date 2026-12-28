@@ -162,7 +162,11 @@ export function ProductPage({ product }: { product: Product }) {
                   </a>
                 )}
               </div>
-              <ProductWorkflowVisual product={product} />
+              {product.exampleCart ? (
+                <ExampleCart cart={product.exampleCart} />
+              ) : (
+                <ProductWorkflowVisual product={product} />
+              )}
             </div>
           </div>
         </section>
@@ -171,7 +175,7 @@ export function ProductPage({ product }: { product: Product }) {
           <div className="container fit-grid">
             <div className="fit-card">
               <p className="eyebrow">Who it is for</p>
-              <h2>A focused fit for a defined workflow</h2>
+              <h2>Stores and teams it suits</h2>
               <ul className="plain-list">
                 {product.for.map((item) => (
                   <li key={item}>{item}</li>
@@ -180,7 +184,7 @@ export function ProductPage({ product }: { product: Product }) {
             </div>
             <div className="fit-card fit-card-green">
               <p className="eyebrow">When it is useful</p>
-              <h2>Use it when the process needs structure</h2>
+              <h2>What it helps with</h2>
               <ul className="plain-list">
                 {product.usefulWhen.map((item) => (
                   <li key={item}>{item}</li>
@@ -189,7 +193,7 @@ export function ProductPage({ product }: { product: Product }) {
             </div>
             <div className="fit-card fit-card-muted">
               <p className="eyebrow">Not the right fit if…</p>
-              <h2>Scope is a product decision</h2>
+              <h2>When to skip it</h2>
               <ul className="plain-list plain-list-cross">
                 {product.notFor.map((item) => (
                   <li key={item}>{item}</li>
@@ -203,13 +207,10 @@ export function ProductPage({ product }: { product: Product }) {
           <div className="container">
             <div className="section-heading light">
               <div>
-                <p className="eyebrow">How the workflow works</p>
-                <h2>From decision to Shopify outcome</h2>
+                <p className="eyebrow">How it works</p>
+                <h2>Set up in four steps</h2>
               </div>
-              <p>
-                The product is designed around a clear operational path, not a
-                disconnected feature list.
-              </p>
+              <p>You do it inside Shopify Admin.</p>
             </div>
             <ol className="workflow-steps">
               {product.workflow.map((item) => (
@@ -227,13 +228,9 @@ export function ProductPage({ product }: { product: Product }) {
           <div className="container">
             <div className="section-heading">
               <div>
-                <p className="eyebrow">Capabilities in merchant language</p>
+                <p className="eyebrow">Features</p>
                 <h2>What {product.name} helps you do</h2>
               </div>
-              <p>
-                Technical foundations matter after the operational outcome is
-                clear.
-              </p>
             </div>
             <div className="capability-grid">
               {product.capabilities.map((capability, index) => (
@@ -329,20 +326,16 @@ export function ProductPage({ product }: { product: Product }) {
                   <p className="eyebrow" id="product-review-heading">
                     Shopify App Store review
                   </p>
+                  <p>{product.review.context}</p>
                   <blockquote cite={product.review.sourceUrl}>
                     <p>“{product.review.quote}”</p>
                   </blockquote>
                   <figcaption>
-                    <span>
-                      <a href={product.review.merchantUrl}>{product.review.merchant}</a>
-                      {`, ${product.review.location}`}
-                    </span>
+                    <span>{`${product.review.merchant}, ${product.review.location}`}</span>
                     {" · "}
                     <span>{`Rated ${product.review.rating} out of 5`}</span>
                     {" · "}
                     <time dateTime={product.review.dateIso}>{product.review.date}</time>
-                    {" · "}
-                    <span>{product.review.usage}</span>
                   </figcaption>
                 </figure>
                 <p>
@@ -364,13 +357,13 @@ export function ProductPage({ product }: { product: Product }) {
                 <p className="eyebrow">Plans, pricing, and availability</p>
                 <h2>
                   {product.plans.length > 0
-                    ? "Choose by workflow depth, not feature count"
+                    ? "Plans differ by how many offers you run"
                     : "Plans will be published before launch"}
                 </h2>
               </div>
               <p>
                 {product.plans.length > 0
-                  ? "Clear limits and suitability make the package differences easy to scan."
+                  ? "Every plan has the same standard campaign types. Prices do not grow with your orders."
                   : "The limits are in the answers below, so you can check the fit now."}
               </p>
             </div>
@@ -483,6 +476,37 @@ export function ProductPage({ product }: { product: Product }) {
         </section>
       </main>
     </>
+  );
+}
+
+function ExampleCart({ cart }: { cart: NonNullable<Product["exampleCart"]> }) {
+  return (
+    <div className="product-visual">
+      <div className="visual-header">
+        <span>{cart.offer}</span>
+        <span>Example cart</span>
+      </div>
+      <dl className="visual-cart">
+        {cart.rows.map((row) => (
+          <div key={row.label}>
+            <dt>{row.label}</dt>
+            <dd>
+              {row.was && (
+                <>
+                  <del>{row.was}</del>{" "}
+                </>
+              )}
+              {row.price}
+            </dd>
+          </div>
+        ))}
+        <div className="visual-cart-total">
+          <dt>Shopper pays</dt>
+          <dd>{cart.total}</dd>
+        </div>
+      </dl>
+      <p>{cart.note}</p>
+    </div>
   );
 }
 

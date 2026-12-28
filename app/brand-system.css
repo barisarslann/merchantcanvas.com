@@ -913,6 +913,40 @@ html[data-theme="dark"] .button-primary:hover {
   letter-spacing: 0.03em;
 }
 
+.visual-cart {
+  margin: 0;
+}
+
+.visual-cart > div {
+  display: flex;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--line);
+  gap: var(--space-3);
+  justify-content: space-between;
+}
+
+.visual-cart > div:last-child {
+  border-bottom: 0;
+}
+
+.visual-cart dd {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.visual-cart del {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.visual-cart-total {
+  color: var(--ink);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
 .product-visual > p {
   margin: 0;
   padding: 18px 22px;
@@ -1175,7 +1209,7 @@ html[data-theme="dark"] .button-primary:hover {
 }
 
 .review-quote blockquote {
-  margin: 0 0 16px;
+  margin: 12px 0 16px;
 }
 
 .review-quote blockquote p {
@@ -1193,13 +1227,6 @@ html[data-theme="dark"] .button-primary:hover {
 .review-quote figcaption span,
 .review-quote figcaption time {
   white-space: nowrap;
-}
-
-.review-quote figcaption a {
-  color: var(--interactive-accent);
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 .review-quote + p {
