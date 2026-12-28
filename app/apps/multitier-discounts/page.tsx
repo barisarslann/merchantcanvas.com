@@ -6,7 +6,7 @@ const product = products["multitier-discounts"];
 
 export const metadata = pageMetadata(
   "MultiTier: Tiered Discounts for Shopify",
-  "Install MultiTier Discounts for Shopify quantity breaks, cart-value, Buy X Get Y, and supported gift campaigns with Functions-based checkout logic.",
+  "Quantity breaks, spend tiers, Buy X Get Y and gifts for Shopify. The Free plan has every standard campaign type, one active campaign and no order limit.",
   "/apps/multitier-discounts",
 );
 

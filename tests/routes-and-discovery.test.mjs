@@ -228,7 +228,7 @@ test("privacy and terms are final texts and the app page links its own policies"
   assert.match(packages, /href="\/apps\/multitier-discounts\/terms-of-service"/);
 });
 
-test("MTD page shows the one public App Store review without rating markup", async () => {
+test("MTD page quotes one App Store review and dates the review count without rating markup", async () => {
   const mtdHtml = await (await render("/apps/multitier-discounts")).text();
   assert.match(mtdHtml, /Shopify App Store review/);
   assert.match(mtdHtml, /Very easy navigation and campaign creation\. Very useful for both smaller and bigger gifting campaigns\./);
@@ -236,6 +236,7 @@ test("MTD page shows the one public App Store review without rating markup", asy
   assert.match(mtdHtml, /Rated 5 out of 5/);
   assert.match(mtdHtml, /<time dateTime="2026-11-20">20 November 2026<\/time>|<time datetime="2026-11-20">20 November 2026<\/time>/i);
   assert.match(mtdHtml, /href="https:\/\/apps\.shopify\.com\/multitier-discounts\/reviews"/);
+  assert.match(mtdHtml, /3 reviews on the Shopify App Store, all rated 5 out of 5\. Checked on (?:<!-- -->)?<time dateTime="2026-12-28">28 December 2026<\/time>/i);
   assert.doesNotMatch(mtdHtml, /"aggregateRating"|"reviewRating"/);
 
   const bcHtml = await (await render("/apps/bundlecanvas")).text();

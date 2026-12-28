@@ -116,7 +116,7 @@ const PUBLISHED_BY_ROUTE = {
 const LAST_MODIFIED_BY_ROUTE = {
   "/": "2026-12-27",
   "/apps": "2026-12-27",
-  "/apps/multitier-discounts": "2026-12-27",
+  "/apps/multitier-discounts": "2026-12-28",
   "/apps/multitier-discounts/privacy-policy": "2026-12-27",
   "/apps/multitier-discounts/terms-of-service": "2026-11-15",
   "/apps/bundlecanvas": "2026-12-27",

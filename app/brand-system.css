@@ -1202,6 +1202,11 @@ html[data-theme="dark"] .button-primary:hover {
   text-underline-offset: 3px;
 }
 
+.review-quote + p {
+  margin-top: 16px;
+  color: var(--muted);
+}
+
 .closing-cta-actions {
   display: flex;
   gap: var(--space-3);

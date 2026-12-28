@@ -319,28 +319,34 @@ export function ProductPage({ product }: { product: Product }) {
         {product.review && (
           <section className="section review-section" aria-labelledby="product-review-heading">
             <div className="container related-resource">
-              <figure className="review-quote">
-                <p className="eyebrow" id="product-review-heading">
-                  Shopify App Store review
+              <div>
+                <figure className="review-quote">
+                  <p className="eyebrow" id="product-review-heading">
+                    Shopify App Store review
+                  </p>
+                  <blockquote cite={product.review.sourceUrl}>
+                    <p>“{product.review.quote}”</p>
+                  </blockquote>
+                  <figcaption>
+                    <span>
+                      <a href={product.review.merchantUrl}>{product.review.merchant}</a>
+                      {`, ${product.review.location}`}
+                    </span>
+                    {" · "}
+                    <span>{`Rated ${product.review.rating} out of 5`}</span>
+                    {" · "}
+                    <time dateTime={product.review.dateIso}>{product.review.date}</time>
+                    {" · "}
+                    <span>{product.review.usage}</span>
+                  </figcaption>
+                </figure>
+                <p>
+                  {`${product.review.total} reviews on the Shopify App Store, ${product.review.totalSummary}. Checked on `}
+                  <time dateTime={product.review.checkedIso}>{product.review.checked}</time>.
                 </p>
-                <blockquote cite={product.review.sourceUrl}>
-                  <p>“{product.review.quote}”</p>
-                </blockquote>
-                <figcaption>
-                  <span>
-                    <a href={product.review.merchantUrl}>{product.review.merchant}</a>
-                    {`, ${product.review.location}`}
-                  </span>
-                  {" · "}
-                  <span>{`Rated ${product.review.rating} out of 5`}</span>
-                  {" · "}
-                  <time dateTime={product.review.dateIso}>{product.review.date}</time>
-                  {" · "}
-                  <span>{product.review.usage}</span>
-                </figcaption>
-              </figure>
+              </div>
               <a className="button button-secondary" href={product.review.sourceUrl}>
-                Read it on the App Store
+                Read all {product.review.total} on the App Store
               </a>
             </div>
           </section>
@@ -365,6 +371,14 @@ export function ProductPage({ product }: { product: Product }) {
             </div>
             {product.plans.length > 0 && <PricingGrid plans={product.plans} />}
             <p className="pricing-note">{product.pricingNote}</p>
+            {product.slug === "multitier-discounts" && (
+              <p className="pricing-note">
+                Looking for a free app?{" "}
+                <Link href="/resources/free-shopify-discount-apps">
+                  Compare the Free plan with nine other free discount apps
+                </Link>
+              </p>
+            )}
             {product.policies && (
               <p className="pricing-note">
                 Before you install:{" "}

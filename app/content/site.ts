@@ -95,6 +95,10 @@ export type Product = {
     location: string;
     usage: string;
     sourceUrl: string;
+    total: number;
+    totalSummary: string;
+    checked: string;
+    checkedIso: string;
   };
 };
 
@@ -112,7 +116,7 @@ export const products: Record<Product["slug"], Product> = {
     definition:
       "MultiTier Discounts is a Shopify embedded app for tiered, quantity-break, cart-value, Buy X Get Y, and gift promotions with Shopify Functions-based checkout logic.",
     summary:
-      "Give the second and third eligible items different discounts, reward a complete set, or unlock a gift at a spending threshold. Choose who qualifies and test the result in Shopify checkout. The Free plan includes every standard campaign type for one active campaign.",
+      "Give the second and third eligible items different discounts, reward a complete set, or unlock a gift at a spending threshold. Choose who qualifies and test the result in Shopify checkout. The Free plan includes every standard campaign type, with one active campaign at a time and no order or revenue limit.",
     availabilityStatus: "live",
     installUrl: "https://apps.shopify.com/multitier-discounts",
     primaryAction: "Install from Shopify",
@@ -250,7 +254,7 @@ export const products: Record<Product["slug"], Product> = {
       },
     ],
     pricingNote:
-      "Every plan includes the standard campaign types; plans differ by the number of active campaigns, and the checkout mystery-gift presentation is Plus-only. Unlimited means no app-side cap; Shopify's own discount limits still apply. The public Shopify App Store listing shows Free, Starter, Pro, and Plus. Plus is available only to eligible Shopify Plus stores and is presented separately here from the three standard plans.",
+      "Every plan includes the standard campaign types; plans differ by the number of active campaigns, and the checkout mystery-gift presentation is Plus-only. Unlimited means no app-side cap; Shopify's own discount limits still apply. The public Shopify App Store listing shows Free, Starter, Pro, and Plus; we checked these plans against it on 28 December 2026. Plus is available only to eligible Shopify Plus stores and is presented separately here from the three standard plans.",
     policies: [
       { label: "Privacy policy", href: "/apps/multitier-discounts/privacy-policy" },
       { label: "Terms of service", href: "/apps/multitier-discounts/terms-of-service" },
@@ -260,7 +264,7 @@ export const products: Record<Product["slug"], Product> = {
       {
         question: "What does the Free plan include?",
         answer:
-          "One active campaign with every standard campaign type: tiered and quantity-break discounts, Buy X Get Y, cart-value and shipping rewards, and gift offers, with targeting, schedules, automatic or code discounts, and analytics. The app sets no order or revenue limit. Starter and Pro add more active campaigns. The checkout mystery-gift presentation needs the Plus plan and Shopify Plus.",
+          "The Free plan costs $0 and has no end date. You get one active campaign at a time with every standard campaign type: tiered and quantity-break discounts, Buy X Get Y, cart-value and shipping rewards, and gift offers. Targeting by customer tag and country, schedules, automatic or code discounts, and analytics are included too. The app sets no order or revenue limit. Starter allows 10 active campaigns, and Pro has no app-side cap. The checkout mystery-gift presentation needs the Plus plan and Shopify Plus.",
       },
       {
         question: "Are quantity breaks the same as second-item discounts?",
@@ -343,6 +347,10 @@ export const products: Record<Product["slug"], Product> = {
       location: "Netherlands",
       usage: "8 months using the app",
       sourceUrl: "https://apps.shopify.com/multitier-discounts/reviews",
+      total: 3,
+      totalSummary: "all rated 5 out of 5",
+      checked: "28 December 2026",
+      checkedIso: "2026-12-28",
     },
   },
   // Claims below are limited to what was tried on a development store. Limits were
