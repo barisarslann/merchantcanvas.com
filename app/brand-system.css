@@ -1282,6 +1282,12 @@ html[data-theme="dark"] .button-primary:hover {
   max-width: 75ch;
 }
 
+/* Links inside guide text look like links; buttons and arrow links keep their own style. */
+.article-body a:not(.button, .text-link) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .article-illustration {
   margin: 0 0 32px;
 }
