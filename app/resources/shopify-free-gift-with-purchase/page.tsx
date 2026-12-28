@@ -16,6 +16,20 @@ export const metadata = pageMetadata(
   path,
 );
 
+// Our own demo-store carts, 28 December 2026. Totals were read in the cart or on
+// the checkout page; no order was placed.
+const testCarts = [
+  ["$48, below the minimum", "No gift is added", "$48"],
+  ["$50, exactly the minimum", "One gift at $0", "$50"],
+  ["$52, then the page is refreshed", "Still one gift at $0", "$52"],
+  ["$52, then a $12 item is removed", "The gift leaves the cart", "$40"],
+  ["$52, and the gift product is also bought", "One is paid for, one is free", "$60"],
+  ["30% off code in the cart, combining on", "The gift stays free", "$36.40"],
+  ["30% off code in the cart, combining off", "The gift leaves the cart and isn’t charged", "$36.40"],
+  ["30% off code at checkout, combining on", "The gift stays free", "$36.40"],
+  ["30% off code at checkout, combining off", "The code replaces the gift discount, so the gift is charged at $8", "$42"],
+];
+
 export default function FreeGiftWithPurchasePage() {
   const multiTier = products["multitier-discounts"];
 
@@ -183,11 +197,48 @@ export default function FreeGiftWithPurchasePage() {
           <li>Remove the gift: it stays removed for the same cart</li>
           <li>Remove the qualifying items: the gift leaves too</li>
           <li>The gift product is out of stock</li>
-          <li>Your most common discount code with the gift in the cart</li>
+          <li>Your most common discount code, entered in the cart and then at checkout</li>
           <li>Each currency or market you sell in</li>
           <li>Checkout shows the gift at $0 and the right quantities</li>
         </ul>
       </div>
+
+      <h2>What we saw in our own test carts</h2>
+      <p>
+        We ran these carts with MultiTier Discounts on 28 December 2026, in our
+        demo store on Shopify’s Horizon theme. The offer: spend $50, get an $8
+        product free, added automatically, one per order. The code
+        rows use the $52 cart.
+      </p>
+      <div className="article-table" role="table" aria-label="Free gift test carts and what the shopper pays">
+        <div role="row" className="article-table-head">
+          <span role="columnheader">Cart</span>
+          <span role="columnheader">What happened</span>
+          <span role="columnheader">Shopper pays</span>
+        </div>
+        {testCarts.map(([cart, result, total]) => (
+          <div role="row" key={cart}>
+            <span role="cell">{cart}</span>
+            <span role="cell"><b className="article-table-label">What happened</b>{result}</span>
+            <span role="cell"><b className="article-table-label">Shopper pays</b>{total}</span>
+          </div>
+        ))}
+      </div>
+      <p>
+        “Combining on” means that both the gift campaign and the code allow it.
+        If either one doesn’t, you get the “off” result.
+      </p>
+      <p>
+        The last row is the one to plan for. MultiTier Discounts can take the
+        gift out of the cart, but not once the shopper is on the checkout page.
+        If you hand out discount codes, turn on combining in the gift campaign
+        and in the code’s own settings in Shopify, then try the code at
+        checkout.
+      </p>
+      <p>
+        These carts cover one theme and US dollars. We placed no order, and we
+        didn’t test a sold-out gift or other currencies.
+      </p>
 
       <div className="article-cta">
         <div>
