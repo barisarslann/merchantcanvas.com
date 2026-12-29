@@ -125,7 +125,7 @@ const LAST_MODIFIED_BY_ROUTE = {
   "/resources": "2026-12-30",
   "/resources/shopify-quantity-breaks-guide": "2026-12-30",
   [QUANTITY_VIDEO_ROUTE]: "2026-11-06",
-  [SECOND_ITEM_ROUTE]: "2026-12-28",
+  [SECOND_ITEM_ROUTE]: "2026-12-30",
   [TIERED_ROUTE]: "2026-12-30",
   [FREE_GIFT_ROUTE]: "2026-12-28",
   [BXGY_ROUTE]: "2026-12-28",
@@ -967,12 +967,15 @@ test("Pages headers ship scoped HSTS and optional llms discovery", async () => {
 test("the second-item guide only names unit-position settings the MTD form offers", async () => {
   const worker = await loadWorker();
   const html = await (await render(worker, SECOND_ITEM_ROUTE)).text();
-  // The labels exist in MTD's translations, but its form offers no such choice.
-  assert.doesNotMatch(html, /Keep the last rate|Repeat the position sequence/);
+  // "After the last item" is in the form since MTD 99217bd (29 December 2026), for the first 20 items.
+  for (const label of ["Which products count?", "Only products I choose", "After the last item", "Repeat from the start (first 20 items)", "Keep the last rate"]) {
+    assert.ok(html.includes(label), label);
+  }
+  assert.match(html, /items after the 20th stay at\s+full price/);
   for (const [positions, totals] of [
-    ["0%, 50%", "$27, $45, $63"],
-    ["0%, 50%, 50%, 50%, 50%", "$27, $36, $45"],
-    ["0%, 50%, 0%, 50%", "$27, $45, $54"],
+    ["0%, 50%, then no more discounts", "$27, $45, $63"],
+    ["0%, 50%, then keep the last rate", "$27, $36, $45"],
+    ["0%, 50%, then repeat from the start", "$27, $45, $54"],
   ]) {
     assert.ok(html.includes(`<span role="cell">${positions}</span><span role="cell">${totals}</span>`), positions);
   }

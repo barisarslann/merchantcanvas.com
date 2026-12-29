@@ -207,9 +207,16 @@ const supplements: Record<string, ReactNode> = {
       </div>
       <p>
         All units of these items are counted together, highest price first unless you choose lowest first. Only
-        percentages work here, and units after the last position stay at full price. An existing campaign cannot be switched to this mode: create
+        percentages work here. An existing campaign cannot be switched to this mode: create
         a new one, then stop the old one. The storefront blocks do not show this offer yet, so describe it on the
         product page yourself. The cart and checkout show the price of each unit next to the line, in English.
+      </p>
+      <p>
+        <strong>After the last item:</strong> units after the last position stay at full price unless you change this
+        setting. <strong>Repeat from the start</strong> starts the percentages again, so 0% and 50% give half price on
+        units 2, 4, 6 and so on. <strong>Keep the last rate</strong> gives the last percentage to every later unit.
+        Both cover the first 20 units. The cart and checkout then show a short text such as &ldquo;Multi-buy: 50%
+        off&rdquo; instead of the unit prices.
       </p>
       <p>
         <strong>Refunds:</strong> Shopify refunds the average discounted price of a line. If a customer buys two units

@@ -498,7 +498,7 @@ export const resources = [
     question:
       "How can a Shopify merchant give the second and third items in a cart different discounts?",
     readingTime: "7 min read",
-    reviewed: "28 December 2026",
+    reviewed: "30 December 2026",
     href: "/resources/shopify-second-item-discount",
     linkLabel: "Read the 2nd and 3rd item discount guide",
     accent: "coral",

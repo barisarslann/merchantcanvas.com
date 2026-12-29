@@ -25,8 +25,8 @@ export default function SecondItemDiscountPage() {
       description={description}
       category="Promotion operations"
       readingTime="7 min read"
-      reviewed="28 December 2026"
-      reviewedIso="2026-12-28"
+      reviewed="30 December 2026"
+      reviewedIso="2026-12-30"
       published="19 November 2026"
       publishedIso="2026-11-19"
       illustration={guideIllustrations.quantityBreaks}
@@ -165,27 +165,56 @@ export default function SecondItemDiscountPage() {
 
       <h2>Set it up in MultiTier Discounts</h2>
       <ol>
-        <li>Create a campaign from the recipe “2nd item 50% off”. It counts all products in the store. If another active campaign already discounts specific products, the app may leave those products out of this one automatically, so check them in your cart test.</li>
+        <li>Create a campaign from the recipe “2nd item 50% off”. In Conditions, leave “Which products count?” on “All products”. If another active campaign already discounts specific products, the app may leave those products out of this one automatically, so check them in your cart test.</li>
         <li>In Rewards, set “Tier 1 — item 2” to 30%. Select Add tier and set “Tier 2 — item 3” to 50%.</li>
         <li>Under Quantity and Sorting, keep the order on Price: High to Low and Maximum discounted quantity per product at 1.</li>
         <li>Select Preview, add products and compare the totals with the table above.</li>
         <li>Save and activate the campaign. An inactive campaign gives no discount, so repeat the test in your own cart and checkout before you announce the offer.</li>
       </ol>
       <p>
-        To limit the offer to one collection, choose Collection Based in
-        Conditions and select the same collection in each tier. On the product
-        page, the app’s Mix and match offer block can show the offer.{" "}
+        To limit the offer to one collection, answer “Which products count?”
+        with “Products in a collection” and select the collection. Every tier
+        then uses it. On the product page, the app’s Mix and match offer block
+        can show the offer.{" "}
         <a href={`${mtdEducation.guideUrl}#quantity-breaks`}>
           Follow the illustrated price-position setup
         </a>.
       </p>
 
-      <h2>First item at full price, every other item discounted</h2>
+      <h2>First item at full price, all later items discounted</h2>
       <p>
         Give each later item its own tier with the same reward. With $25 items,
         $10 off items 2 to 5 makes each of them $15, so three items cost $55.
         Items after your last tier are full price again. Add as many tiers as
         the number of items you want to cover.
+      </p>
+      <p>
+        For a percentage on products you select yourself, one tier is enough:
+        set “After the last item” to “Keep the last rate”, and items 2 to 20
+        all get the same percentage.
+      </p>
+
+      <h2>Every second item at half price</h2>
+      <p>
+        On its own, “2nd item 50% off” discounts one item per order. To give
+        half price on items 2, 4, 6 and so on, let the offer repeat:
+      </p>
+      <ol>
+        <li>Create a campaign from the recipe “2nd item 50% off”.</li>
+        <li>In Conditions, answer “Which products count?” with “Only products I choose”. Select up to 100 products or variants.</li>
+        <li>Set “After the last item” to “Repeat from the start (first 20 items)”. The form then shows which items get the discount.</li>
+        <li>Save and activate the campaign, then test carts with two, three and four items.</li>
+      </ol>
+      <p>
+        All units of the products you chose are counted together, starting with
+        the most expensive. With items at $40, $30, $20 and $10, the $30 and
+        $10 items are half price and the cart costs $80. Other products in the
+        cart don’t take a position and stay at full price.
+      </p>
+      <p>
+        Repeating works with percentages only, and items after the 20th stay at
+        full price. The app’s product page blocks don’t show this offer yet, so
+        describe it there yourself.
       </p>
 
       <h2>Discount the first item too</h2>
@@ -222,28 +251,28 @@ export default function SecondItemDiscountPage() {
       </p>
       <p>
         “Half price on the second unit” can also mean every second unit. With
-        Discount each unit by position, set the positions for the offer you
-        mean:
+        Discount each unit by position, the percentages and the “After the last
+        item” setting decide which offer you get:
       </p>
       <div className="article-table" role="table" aria-label="Cart totals for units of the same $18 item">
         <div role="row" className="article-table-head">
           <span role="columnheader">Offer on an $18 item</span>
-          <span role="columnheader">Position percentages</span>
+          <span role="columnheader">Percentages, then after the last item</span>
           <span role="columnheader">Total for 2, 3 and 4 units</span>
         </div>
         <div role="row">
           <span role="cell">Only the second unit is half price</span>
-          <span role="cell">0%, 50%</span>
+          <span role="cell">0%, 50%, then no more discounts</span>
           <span role="cell">$27, $45, $63</span>
         </div>
         <div role="row">
-          <span role="cell">Units 2 to 5 are half price</span>
-          <span role="cell">0%, 50%, 50%, 50%, 50%</span>
+          <span role="cell">Every unit after the first is half price</span>
+          <span role="cell">0%, 50%, then keep the last rate</span>
           <span role="cell">$27, $36, $45</span>
         </div>
         <div role="row">
-          <span role="cell">Units 2 and 4 are half price</span>
-          <span role="cell">0%, 50%, 0%, 50%</span>
+          <span role="cell">Every second unit is half price</span>
+          <span role="cell">0%, 50%, then repeat from the start</span>
           <span role="cell">$27, $45, $54</span>
         </div>
       </div>
@@ -272,7 +301,7 @@ export default function SecondItemDiscountPage() {
           <li>Two different eligible items: the reward lands on the item you chose</li>
           <li>Two units of the same variant on one line</li>
           <li>Three items: the second and third each get their own reward</li>
-          <li>More items than tiers: the extra items stay at full price</li>
+          <li>More items than tiers: the extra items stay at full price, or get the discount you set for after the last item</li>
           <li>An ineligible item in the cart does not take a position</li>
           <li>Remove an item: the reward moves or disappears as expected</li>
           <li>Product page, cart, mobile layout and checkout show the same result</li>
