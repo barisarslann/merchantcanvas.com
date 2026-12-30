@@ -124,7 +124,7 @@ const LAST_MODIFIED_BY_ROUTE = {
   [DOCS_GUIDE_ROUTE]: "2026-12-30",
   "/resources": "2026-12-28",
   "/resources/shopify-quantity-breaks-guide": "2026-12-30",
-  [QUANTITY_VIDEO_ROUTE]: "2026-11-06",
+  [QUANTITY_VIDEO_ROUTE]: "2026-12-30",
   [SECOND_ITEM_ROUTE]: "2026-12-30",
   [TIERED_ROUTE]: "2026-12-30",
   [FREE_GIFT_ROUTE]: "2026-12-28",
@@ -1031,6 +1031,12 @@ test("guides name Quantity counting as MTD's form does since 29 December 2026", 
     }
   }
   assert.match(pages[DOCS_GUIDE_ROUTE], /A new campaign counts all chosen products together/);
+  assert.doesNotMatch(pages[DOCS_GUIDE_ROUTE], /Buy More of One Cart Line|unlimited discounted quantity per line/);
+  // The recorded narration still describes the old default, so both players carry a note.
+  assert.match(pages[DOCS_GUIDE_ROUTE], /Changed since this video:/);
+  const video = await (await render(worker, QUANTITY_VIDEO_ROUTE)).text();
+  assert.match(video, /Changed since this video:/);
+  assert.doesNotMatch(video, /one-unit lines do not combine/);
   const turkish = await (await render(worker, TR_GUIDE_ROUTE)).text();
   assert.doesNotMatch(turkish, /3 adet sayılmaz/);
   assert.match(turkish, /Her ürün ayrı ayrı/);

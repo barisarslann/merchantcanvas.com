@@ -34,6 +34,17 @@ const corrections: readonly { section: string; from: string; to: string }[] = [
     to: "Check quantities 1, 2 and 3 in Preview. Save and activate the campaign, then test the same quantities and a return to 1 in your cart and checkout.",
   },
   // Since 29 December 2026 a new campaign counts the chosen products together.
+  { section: "quantity-breaks", from: "<h3>Buy More of One Cart Line</h3>", to: "<h3>Buy More Units</h3>" },
+  {
+    section: "quantity-breaks",
+    from: "Use unlimited discounted quantity per line if every qualifying unit should receive that rate.",
+    to: "Every counted unit receives the rate of the tier it reaches. There is no unit limit to set.",
+  },
+  {
+    section: "quantity-breaks",
+    from: "Use Quantity Breaks when every unit on a qualifying line should receive the same highest-matching rate;",
+    to: "Use Quantity Breaks when every counted unit should receive the same highest-matching rate;",
+  },
   {
     section: "quantity-breaks",
     from: "<strong>Each cart line</strong> is evaluated separately. One unit of each of two products does not create a two-unit line. Different properties can also keep the same variant on separate lines.",
@@ -68,6 +79,17 @@ function correctedHtml(section: string, html = "") {
     html,
   );
 }
+
+// Shown under a tutorial when the app no longer matches what its narration says.
+const tutorialNotes: Record<string, ReactNode> = {
+  "02": (
+    <p>
+      <strong>Changed since this video:</strong> a new campaign counts all chosen products together. At 0:55 the video
+      says each cart line counts separately. To get that, choose <strong>Each product on its own</strong> in Quantity
+      counting. The offer in the video covers one product, so its results stay the same.
+    </p>
+  ),
+};
 
 // Site-owned additions for app changes released after the imported edition.
 // Kept outside mtd-guide.json so a re-import of the source guide keeps them.
@@ -158,10 +180,6 @@ const supplements: Record<string, ReactNode> = {
           <strong>Each product on its own</strong> to count only units of the same product and variant. Campaigns saved
           before 29 December 2026 keep their own choice. Until then, the form called these options All eligible products
           together and Each cart line separately.
-        </li>
-        <li>
-          <strong>No quantity limit:</strong> every unit of a line that reaches a tier gets its percentage. There is
-          no discounted-quantity limit to set.
         </li>
         <li>
           <strong>Fixed amounts:</strong>{" "}a fixed amount comes off each cart line once, not off every unit. With
@@ -382,7 +400,13 @@ export default function MultiTierDiscountsGuide() {
               {section.parts.map((part, index) => {
                 if ("tutorialId" in part) {
                   const video = guide.videos.find((item) => item.id === part.tutorialId);
-                  return video ? <GuideTutorial key={video.id} video={video} /> : null;
+                  if (!video) return null;
+                  return (
+                    <Fragment key={video.id}>
+                      <GuideTutorial video={video} />
+                      {tutorialNotes[video.id] ? <div className={styles.prose}>{tutorialNotes[video.id]}</div> : null}
+                    </Fragment>
+                  );
                 }
                 return (
                   <Fragment key={`${section.id}-${index}`}>

@@ -94,9 +94,15 @@ export default function QuantityBreaksVideoPage() {
             <section className={styles.summary} aria-labelledby="video-notes">
               <h2 id="video-notes">What to test in your cart</h2>
               <p>
-                In the Fieldnote Supply demo, two eligible notebooks on one cart
-                line get 10% off; three or more get 15% off. The tiers do not
-                stack, and two one-unit lines do not combine to qualify.
+                In the Fieldnote Supply demo, two Cobalt notebooks get 10% off;
+                three or more get 15% off. The tiers do not stack.
+              </p>
+              <p>
+                <strong>Changed since this video:</strong> a new campaign counts
+                all chosen products together, so one unit each of two chosen
+                products reaches the two-unit tier. At 0:55 the video says each
+                cart line counts separately. To get that, choose Each product on
+                its own in Quantity counting.
               </p>
               <p>
                 Check the product widget, cart, and checkout at each tier. Then
