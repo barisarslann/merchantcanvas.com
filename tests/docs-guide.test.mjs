@@ -243,7 +243,9 @@ test("site-owned guide additions render inside their sections without touching t
   assert.match(visibleText(section("combinations")), /Discount Code is now under More options in the Offer step/);
   assert.match(quantityText, /Discount each unit by position/);
   assert.match(quantityText, /Two units of a \$100 item\s*\$20 \+ \$30\s*\$150/);
-  assert.match(quantityText, /a fixed amount comes off each cart line once, not off every unit/);
+  assert.match(quantityText, /Off every unit takes \$15 off three units/);
+  assert.match(quantityText, /Once per cart line takes \$5 off a line/);
+  assert.doesNotMatch(quantityText, /not off every unit/);
   assert.match(quantityText, /Tier 1 — item 2/);
   assert.match(quantityText, /Shopify suggests \$75, not \$80 or \$70/);
   assert.match(visibleText(section("cart-value")), /choose Once per order in Rewards/);

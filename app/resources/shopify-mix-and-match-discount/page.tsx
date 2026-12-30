@@ -139,9 +139,10 @@ export default function MixAndMatchDiscountPage() {
       <p>
         For example, with 10% from 3 items, a cart with two $24 notebooks and
         one $12 notebook has 3 eligible items, so all three get 10% off and $60
-        becomes $54. Add two more and all five get the 15% tier. Use
-        percentages for this offer: a fixed amount comes off once per
-        discounted cart line, not once per unit.
+        becomes $54. Add two more and all five get the 15% tier. With a fixed
+        amount, choose Off every unit in Rewards to discount each item. Once
+        per cart line takes the amount off a line one time, whatever its
+        quantity.
       </p>
       <p>
         To reward items from one collection, choose Collection Based in

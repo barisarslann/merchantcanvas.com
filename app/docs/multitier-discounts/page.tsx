@@ -182,9 +182,10 @@ const supplements: Record<string, ReactNode> = {
           together and Each cart line separately.
         </li>
         <li>
-          <strong>Fixed amounts:</strong>{" "}a fixed amount comes off each cart line once, not off every unit. With
-          &ldquo;$5 off from 3 units,&rdquo; three units on one line save $5 in total. To discount every unit, use a
-          percentage.
+          <strong>Fixed amounts:</strong>{" "}Rewards asks &ldquo;How is the amount taken off?&rdquo; With &ldquo;$5 off
+          from 3 units,&rdquo; <strong>Off every unit</strong> takes $15 off three units.{" "}
+          <strong>Once per cart line</strong> takes $5 off a line, whatever its quantity. Campaigns saved before
+          30 December 2026 keep once per cart line until you change them.
         </li>
         <li>
           <strong>Price tier names:</strong>{" "}price tiers leave item 1 at full price, so the form names them
