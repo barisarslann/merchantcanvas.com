@@ -25,8 +25,8 @@ export default function QuantityBreaksGuidePage() {
       description={description}
       category="Promotion operations"
       readingTime="9 min read"
-      reviewed="27 December 2026"
-      reviewedIso="2026-12-27"
+      reviewed="30 December 2026"
+      reviewedIso="2026-12-30"
       published="27 July 2026"
       publishedIso="2026-07-27"
       illustration={guideIllustrations.quantityBreaks}
@@ -61,17 +61,16 @@ export default function QuantityBreaksGuidePage() {
 
       <h2>In MTD, choose quantity breaks or price positions</h2>
       <p>
-        MTD Quantity Breaks have a Quantity counting choice. With Each cart
-        line separately, two units on one line can qualify for a two-unit
-        tier; one unit of each of two different products does not create a
-        two-unit line. Split lines can matter even when the variant is the
-        same. With All eligible products together, the quantities of all
-        eligible products are added up and the tier they reach applies to all
-        of them. The{" "}
+        MTD Quantity Breaks have a Quantity counting choice. A new campaign
+        starts with All chosen products together: their quantities are added
+        up, and the tier they reach applies to all of them. The{" "}
         <Link href="/resources/shopify-mix-and-match-discount">
           mix and match guide
         </Link>{" "}
-        covers that setup.
+        covers that setup. With Each product on its own, only units of the same
+        product and variant count together, so one unit of each of two products
+        does not reach a two-unit tier. Shopify can also keep the same variant
+        on two cart lines, and each line then counts by itself.
       </p>
       <p>
         For different rewards on the second and third eligible units, configure

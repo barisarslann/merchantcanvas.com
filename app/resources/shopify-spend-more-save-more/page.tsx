@@ -25,8 +25,8 @@ export default function SpendMoreSaveMorePage() {
       description={description}
       category="Promotion operations"
       readingTime="6 min read"
-      reviewed="28 December 2026"
-      reviewedIso="2026-12-28"
+      reviewed="30 December 2026"
+      reviewedIso="2026-12-30"
       published="21 December 2026"
       publishedIso="2026-12-21"
       illustration={guideIllustrations.spendProgressCart}
@@ -129,6 +129,7 @@ export default function SpendMoreSaveMorePage() {
         <li>The cart should show how much more the shopper needs to spend.</li>
         <li>Each currency needs its own threshold instead of one converted amount.</li>
         <li>A tier should add free shipping or a gift, not only a discount.</li>
+        <li>Used, sale or demo items should stay out of the offer.</li>
       </ul>
 
       <h2>Set it up in MultiTier Discounts</h2>
@@ -164,6 +165,36 @@ export default function SpendMoreSaveMorePage() {
         </Link>.
       </p>
 
+      <h2 id="leave-items-out">Leave out used, sale or demo items</h2>
+      <p>
+        Shopify’s Amount off orders discount has no setting that leaves items
+        out. With Shopify’s own discounts, use Amount off products for a
+        collection that holds only the items in the offer. Only those items
+        then count toward the minimum purchase amount.
+      </p>
+      <p>
+        In MultiTier Discounts, a new Cart value campaign with percentage tiers
+        can leave items out:
+      </p>
+      <ol>
+        <li>In Rewards, under Discounted items, choose All products except these and pick the collections or products to leave out. To name the items in the offer instead, choose Only these products and collections.</li>
+        <li>By default, only the discounted items count toward each minimum. To count the other items too, select Count excluded items toward the spending threshold.</li>
+        <li>Check that every used or sale item really is in an excluded collection. Search your products for words such as “used” or “demo”, and add the ones that are missing.</li>
+        <li>Test one new item, one excluded item and a cart with both.</li>
+      </ol>
+      <p>
+        For example, with 10% off from $100, a cart with a $120 new item and an
+        $80 demo item gets $12 off. The demo item stays at full price and does
+        not count toward the $100. With the $80 demo item and a $60 new item,
+        there is no discount.
+      </p>
+      <p>
+        This choice works with percentage tiers only, without a shipping reward
+        or a maximum discount, and you make it when you create the campaign.
+        Cart Progress doesn’t show a campaign that leaves items out, so describe
+        the offer in a banner or on the product page yourself.
+      </p>
+
       <h2>Check the margin at each threshold</h2>
       <p>
         The most expensive cart for you is the one that just reaches a tier.
@@ -184,6 +215,7 @@ export default function SpendMoreSaveMorePage() {
           <li>One cent below, at and just above every threshold</li>
           <li>A cart between two tiers</li>
           <li>A sale or product discount that lowers the subtotal</li>
+          <li>An item the offer should leave out, alone and with eligible items</li>
           <li>Your most common discount code with each tier</li>
           <li>Each currency or market you sell in</li>
           <li>A free shipping tier with a real address and delivery rates</li>

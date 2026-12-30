@@ -31,8 +31,8 @@ export const guideIllustrations = {
     src: "/images/shopify-mix-and-match-discount-setup.jpg",
     width: 1200,
     height: 900,
-    alt: "Conditions step of a Quantity Breaks campaign with three notebooks selected and Quantity counting set to All eligible products together.",
-    caption: "Real campaign form in the MultiTier Discounts demo store, not a customer result. The three notebooks count together toward each tier.",
+    alt: "Conditions step of a Quantity Breaks campaign with three notebooks selected and Quantity counting set to count them all together.",
+    caption: "Real campaign form in the MultiTier Discounts demo store, not a customer result. The three notebooks count together toward each tier. The form now calls this option All chosen products together.",
   },
   discountsTr: {
     src: "/images/shopify-indirim-rehberi-tr.png",

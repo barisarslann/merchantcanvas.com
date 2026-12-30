@@ -25,8 +25,8 @@ export default function TieredDiscountsPage() {
       description={description}
       category="Promotion operations"
       readingTime="6 min read"
-      reviewed="22 December 2026"
-      reviewedIso="2026-12-22"
+      reviewed="30 December 2026"
+      reviewedIso="2026-12-30"
       published="28 November 2026"
       publishedIso="2026-11-28"
       illustration={guideIllustrations.quantityBreaks}
@@ -143,7 +143,10 @@ export default function TieredDiscountsPage() {
         minimum for each tier, with an optional maximum. Amounts are not
         converted between currencies: enter each supported currency’s
         threshold. A tier can also add a shipping discount, where 100 means free
-        shipping.
+        shipping. Percentage tiers can{" "}
+        <Link href="/resources/shopify-spend-more-save-more#leave-items-out">
+          leave out used, sale or demo items
+        </Link>.
       </p>
       <p>
         <a href={`${mtdEducation.guideUrl}#quantity-breaks`}>
@@ -156,16 +159,16 @@ export default function TieredDiscountsPage() {
 
       <h2>Different products in one cart</h2>
       <p>
-        With Each cart line separately, Quantity Breaks count units on one cart
-        line. Three units of one variant reach a three-unit tier; one unit each
-        of three different products does not. Shopify can also split the same
-        variant into separate lines, so don’t judge the result by the rows you
-        see. If different products should count together, choose All eligible
-        products together in Quantity counting, and test that exact cart. The{" "}
+        A new Quantity Breaks campaign counts All chosen products together, so
+        one unit each of three different products reaches a three-unit tier. The{" "}
         <Link href="/resources/shopify-mix-and-match-discount">
           mix and match guide
         </Link>{" "}
-        covers this setup.
+        covers this setup. If only units of the same product should count,
+        choose Each product on its own in Quantity counting. Three units of one
+        variant then reach the tier and three different products do not.
+        Shopify can split the same variant into separate lines, and each line
+        counts by itself, so test that cart too.
       </p>
 
       <h2>Check the margin at every tier</h2>

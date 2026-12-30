@@ -26,8 +26,8 @@ export default function TurkishDiscountGuidePage() {
       description={description}
       category="Kampanya rehberi"
       readingTime="6 dk okuma"
-      reviewed="30 Kasım 2026"
-      reviewedIso="2026-11-30"
+      reviewed="30 Aralık 2026"
+      reviewedIso="2026-12-30"
       published="20 Kasım 2026"
       publishedIso="2026-11-20"
       illustration={guideIllustrations.discountsTr}
@@ -212,10 +212,11 @@ export default function TurkishDiscountGuidePage() {
         <li>Uygulamanın arayüzü Türkçe de kullanılabiliyor. Kurulum rehberi ve videolar İngilizce.</li>
       </ul>
       <p>
-        Adet kademesi her sepet satırında ayrı hesaplanır. Aynı üründen 3 adet
-        bir satırdır ve 3 adet kademesine girer; üç farklı üründen birer adet
-        3 adet sayılmaz. Farklı ürünlere sırayla indirim vermek için sıraya
-        göre indirim kuralını kullanın.
+        Yeni adet kampanyasında seçtiğiniz ürünler birlikte sayılır: üç farklı
+        üründen birer adet, 3 adet kademesine girer. Yalnız aynı ürünün
+        adetleri sayılsın istiyorsanız “Her ürün ayrı ayrı” seçeneğini
+        işaretleyin. İkinci ve üçüncü ürüne farklı oran vermek için sıraya göre
+        indirim kuralını kullanın.
       </p>
 
       <h2>Yayına almadan önce test edin</h2>

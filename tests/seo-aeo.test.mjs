@@ -116,29 +116,29 @@ const PUBLISHED_BY_ROUTE = {
 const LAST_MODIFIED_BY_ROUTE = {
   "/": "2026-12-27",
   "/apps": "2026-12-27",
-  "/apps/multitier-discounts": "2026-12-28",
+  "/apps/multitier-discounts": "2026-12-30",
   "/apps/multitier-discounts/privacy-policy": "2026-12-28",
   "/apps/multitier-discounts/terms-of-service": "2026-11-15",
   "/apps/bundlecanvas": "2026-12-27",
   "/docs": "2026-11-11",
-  [DOCS_GUIDE_ROUTE]: "2026-12-28",
-  "/resources": "2026-12-28",
-  "/resources/shopify-quantity-breaks-guide": "2026-12-27",
+  [DOCS_GUIDE_ROUTE]: "2026-12-30",
+  "/resources": "2026-12-30",
+  "/resources/shopify-quantity-breaks-guide": "2026-12-30",
   [QUANTITY_VIDEO_ROUTE]: "2026-11-06",
   [SECOND_ITEM_ROUTE]: "2026-12-28",
-  [TIERED_ROUTE]: "2026-12-22",
+  [TIERED_ROUTE]: "2026-12-30",
   [FREE_GIFT_ROUTE]: "2026-12-28",
   [BXGY_ROUTE]: "2026-12-28",
-  [SPEND_ROUTE]: "2026-12-28",
-  [MIX_MATCH_ROUTE]: "2026-12-28",
-  [SCRIPTS_ROUTE]: "2026-12-28",
+  [SPEND_ROUTE]: "2026-12-30",
+  [MIX_MATCH_ROUTE]: "2026-12-30",
+  [SCRIPTS_ROUTE]: "2026-12-30",
   [VS_KITE_ROUTE]: "2026-12-28",
   [VS_DISCOUNTY_ROUTE]: "2026-12-28",
   [SCRIPT_TAGS_ROUTE]: "2026-12-24",
-  [LIMIT_ROUTE]: "2026-12-24",
+  [LIMIT_ROUTE]: "2026-12-30",
   "/resources/shopify-b2b-quote-approval-workflow": "2026-12-27",
   [FREE_APPS_ROUTE]: "2026-12-27",
-  [TR_GUIDE_ROUTE]: "2026-11-30",
+  [TR_GUIDE_ROUTE]: "2026-12-30",
   "/about": "2026-12-27",
   "/contact": "2026-12-27",
   "/privacy": "2026-12-27",
@@ -1002,6 +1002,48 @@ test("the second-item guide matches how MTD counts repeated units since December
     const page = await (await render(worker, route)).text();
     assert.ok(page.includes(`href="${SECOND_ITEM_ROUTE}"`), route);
   }
+});
+
+test("guides name Quantity counting as MTD's form does since 29 December 2026", async () => {
+  const worker = await loadWorker();
+  const pages = {};
+  for (const route of [
+    "/apps/multitier-discounts",
+    "/resources/shopify-quantity-breaks-guide",
+    DOCS_GUIDE_ROUTE,
+    TIERED_ROUTE,
+    MIX_MATCH_ROUTE,
+    SCRIPTS_ROUTE,
+    LIMIT_ROUTE,
+  ]) {
+    pages[route] = (await (await render(worker, route)).text()).replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
+  }
+  // MTD 99217bd: a new campaign starts with "All chosen products together" (NEW_QUANTITY_SCOPE).
+  for (const [route, text] of Object.entries(pages)) {
+    assert.match(text, /All chosen products together|all chosen products together|Each product on its own/, route);
+    assert.doesNotMatch(text, /separately by default|counted once per cart line, the default/, route);
+    // The setup guide may name the old options once, for campaigns saved before.
+    if (route !== DOCS_GUIDE_ROUTE) {
+      assert.doesNotMatch(text, /All eligible products together|Each cart line separately/, route);
+    }
+  }
+  assert.match(pages[DOCS_GUIDE_ROUTE], /A new campaign counts all chosen products together/);
+  const turkish = await (await render(worker, TR_GUIDE_ROUTE)).text();
+  assert.doesNotMatch(turkish, /3 adet sayılmaz/);
+  assert.match(turkish, /Her ürün ayrı ayrı/);
+});
+
+test("the spend-more guide explains leaving items out, with its limits", async () => {
+  const worker = await loadWorker();
+  const html = await (await render(worker, SPEND_ROUTE)).text();
+  assert.match(html, /id="leave-items-out"/);
+  for (const label of ["Discounted items", "All products except these", "Only these products and collections", "Count excluded items toward the spending threshold"]) {
+    assert.ok(html.includes(label), label);
+  }
+  assert.match(html, /percentage tiers only/);
+  assert.match(html, /Cart Progress doesn’t show a campaign that leaves items out/);
+  const tiered = await (await render(worker, TIERED_ROUTE)).text();
+  assert.ok(tiered.includes(`href="${SPEND_ROUTE}#leave-items-out"`));
 });
 
 test("setup guides test a campaign after activation, not as an inactive draft", async () => {

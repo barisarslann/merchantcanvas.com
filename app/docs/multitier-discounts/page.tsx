@@ -33,6 +33,12 @@ const corrections: readonly { section: string; from: string; to: string }[] = [
     from: "Save inactive, then test quantities 1, 2, 3 and a return to 1.",
     to: "Check quantities 1, 2 and 3 in Preview. Save and activate the campaign, then test the same quantities and a return to 1 in your cart and checkout.",
   },
+  // Since 29 December 2026 a new campaign counts the chosen products together.
+  {
+    section: "quantity-breaks",
+    from: "<strong>Each cart line</strong> is evaluated separately. One unit of each of two products does not create a two-unit line. Different properties can also keep the same variant on separate lines.",
+    to: "A new campaign counts all chosen products together, so one unit of each of two chosen products reaches the 2-unit tier. With <strong>Each product on its own</strong> it does not, and different properties can keep the same variant on separate lines that count separately.",
+  },
   {
     section: "product-selection",
     from: "Save inactive, reopen and confirm it persisted. Test an unselected product.",
@@ -108,6 +114,12 @@ const supplements: Record<string, ReactNode> = {
         <li>Drag the block above the Buy buttons, then click <strong>Save</strong>.</li>
         <li>Back in MTD, the offer shows <strong>Added to theme template</strong>. Open the product page and check the offer as a customer.</li>
       </ol>
+      <p>
+        <strong>Collection offers and store-wide offers on the 2nd or 3rd item</strong> are quicker. After you save,
+        select <strong>Turn on in theme editor</strong>. The editor opens with <strong>Product page offer</strong>{" "}
+        already turned on, so you only click <strong>Save</strong>. The offer then appears above the Buy buttons of the
+        products it covers. To place the block yourself instead, select <strong>Choose the spot myself</strong>.
+      </p>
     </>
   ),
   widgets: (
@@ -116,8 +128,9 @@ const supplements: Record<string, ReactNode> = {
       <p>Two newer product page blocks. MTD suggests them through <strong>Add to product page</strong>.</p>
       <ul>
         <li>
-          <strong>Quantity offer cards</strong> are for percentage quantity breaks counted once per cart line, the
-          default. Each tier is a card with its unit price and total.
+          <strong>Quantity offer cards</strong> are for percentage quantity breaks that count{" "}
+          <strong>Each product on its own</strong>. Each tier is a card with its unit price and total. When all chosen
+          products count together, MTD suggests <strong>Quantity Tiers</strong> instead.
         </li>
         <li>
           <strong>Mix and match offer</strong>, formerly Collection offer, is for collection offers and for
@@ -140,9 +153,11 @@ const supplements: Record<string, ReactNode> = {
           <strong>Recipe name:</strong> start from the <strong>Quantity breaks</strong> recipe in Choose campaign type.
         </li>
         <li>
-          <strong>Quantity counting:</strong> Quantity Breaks counts <strong>Each cart line separately</strong> by
-          default. Choose <strong>All eligible products together</strong> to add up the units of every selected
-          product.
+          <strong>Quantity counting:</strong> a new campaign starts with <strong>All chosen products together</strong>,
+          which adds up the units of every selected product, or of all products when you select none. Choose{" "}
+          <strong>Each product on its own</strong> to count only units of the same product and variant. Campaigns saved
+          before 29 December 2026 keep their own choice. Until then, the form called these options All eligible products
+          together and Each cart line separately.
         </li>
         <li>
           <strong>No quantity limit:</strong> every unit of a line that reaches a tier gets its percentage. There is
@@ -229,6 +244,16 @@ const supplements: Record<string, ReactNode> = {
       </p>
     </>
   ),
+  launch: (
+    <>
+      <h3>Changes since this edition</h3>
+      <p>
+        <strong>One use per customer:</strong> a code campaign can now stop a customer from using the code twice. In
+        Review &amp; launch, turn on <strong>Limit to one use per customer</strong>. Shopify recognizes a customer by
+        their account, or by the email or phone entered at checkout. Automatic discounts don&apos;t have this limit.
+      </p>
+    </>
+  ),
   "cart-value": (
     <>
       <h3>Once per order</h3>
@@ -238,6 +263,30 @@ const supplements: Record<string, ReactNode> = {
         the spending threshold unless you enable that option. The reward applies only in the store currency. Existing
         campaigns keep their original calculation.
       </p>
+      <h3 id="cart-value-items">Only some products</h3>
+      <p>
+        A new percentage cart-value discount can cover only part of your catalog, for example everything except used
+        and sale items. In Rewards, under <strong>Discounted items</strong>, choose{" "}
+        <strong>Only these products and collections</strong> or <strong>All products except these</strong>. You can list
+        up to 100 products and 20 collections.
+      </p>
+      <ul>
+        <li>
+          Only the discounted items count toward the spending threshold. To count the other items too, select{" "}
+          <strong>Count excluded items toward the spending threshold</strong>.
+        </li>
+        <li>It works with percentage tiers only, without a shipping reward or a maximum discount.</li>
+        <li>A campaign saved without this limit can&apos;t get it later. Create a new campaign instead.</li>
+        <li>
+          The Cart goal bar and Cart Progress blocks don&apos;t show this campaign, so describe the offer on the page
+          yourself.
+        </li>
+        <li>
+          A collection only covers the products that are in it. Search your products for words such as
+          &ldquo;used&rdquo; or &ldquo;demo&rdquo;, add any that are missing from the collection, then test one of them
+          in the cart.
+        </li>
+      </ul>
     </>
   ),
   theme: (

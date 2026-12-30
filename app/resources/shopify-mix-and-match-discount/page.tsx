@@ -25,8 +25,8 @@ export default function MixAndMatchDiscountPage() {
       description={description}
       category="Promotion operations"
       readingTime="6 min read"
-      reviewed="28 December 2026"
-      reviewedIso="2026-12-28"
+      reviewed="30 December 2026"
+      reviewedIso="2026-12-30"
       published="22 December 2026"
       publishedIso="2026-12-22"
       illustration={guideIllustrations.mixAndMatchSetup}
@@ -34,7 +34,7 @@ export default function MixAndMatchDiscountPage() {
       takeaways={[
         "Only the selected products or collections count toward a Shopify minimum quantity, so one discount can cover a mix of items.",
         "Each quantity tier is its own discount. Don’t let the tiers combine, and Shopify applies the best one.",
-        "In MultiTier Discounts, All eligible products together adds up different products and applies the tier they reach to all of them.",
+        "In MultiTier Discounts, a new quantity campaign adds up all chosen products and applies the tier they reach to all of them.",
         "Test mixed carts, split cart lines and every tier boundary before launch.",
       ]}
     >
@@ -124,14 +124,14 @@ export default function MixAndMatchDiscountPage() {
       <h2>Set it up in MultiTier Discounts</h2>
       <p>
         In MultiTier Discounts, mix and match is a Quantity Breaks campaign
-        that counts all eligible products together, and one campaign holds all
+        that counts all chosen products together, and one campaign holds all
         the tiers. Every plan includes it; the Free plan allows one active
         campaign.
       </p>
       <ol>
         <li>Start a new campaign from the Quantity breaks recipe. Conditions opens with Quantity Breaks.</li>
         <li>In Products, select the products that count together. With none selected, every product in your store counts. Quantity breaks can’t be limited to a collection, so select the products themselves.</li>
-        <li>In Quantity counting, choose All eligible products together. Quantities of all eligible products and variants are added up, and the tier they reach applies to all of them.</li>
+        <li>In Quantity counting, keep All chosen products together. A new campaign starts with it. Three different products count as 3, and the tier they reach applies to all of them.</li>
         <li>In Rewards, enter each tier, for example 10% from 3 items and 15% from 5.</li>
         <li>Select Preview and test a cart below, at and above each tier.</li>
         <li>Save the campaign. An inactive campaign gives no discount, so activate it at a quiet time and repeat the test in your own cart and checkout before you announce the offer.</li>
@@ -148,7 +148,9 @@ export default function MixAndMatchDiscountPage() {
         Conditions instead. The offer starts when a product from the collection
         is in the cart, and in Rewards you can discount the 2nd, 3rd… item from
         the same collection. The Mix and match offer block can show this offer
-        on the product page, for example “Buy 2 or more items from Tees”.
+        on the product page, for example “Buy 2 or more items from Tees”. After
+        you save, Turn on in theme editor opens your theme with the offer
+        already turned on, so you only click Save there.
       </p>
       <p>
         <a href={`${mtdEducation.guideUrl}#quantity-breaks`}>

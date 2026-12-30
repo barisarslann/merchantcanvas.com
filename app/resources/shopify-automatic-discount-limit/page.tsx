@@ -25,8 +25,8 @@ export default function AutomaticDiscountLimitPage() {
       description={description}
       category="Promotion operations"
       readingTime="6 min read"
-      reviewed="24 December 2026"
-      reviewedIso="2026-12-24"
+      reviewed="30 December 2026"
+      reviewedIso="2026-12-30"
       published="24 December 2026"
       publishedIso="2026-12-24"
       illustration={guideIllustrations.quantityBreaks}
@@ -162,8 +162,8 @@ export default function AutomaticDiscountLimitPage() {
       </p>
       <ul>
         <li>
-          Quantity breaks can count each cart line separately. A cart line is
-          one variant, and each line reaches its tier on its own. One campaign
+          With Each product on its own, quantity breaks count each cart line by
+          itself. A cart line is one variant. One campaign
           with three tiers can cover many products, where Shopify’s own
           discounts would need one discount per product for each tier. Every
           product in a campaign shares its tiers. A different set of tiers is

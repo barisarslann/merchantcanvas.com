@@ -18,8 +18,8 @@ export const metadata = pageMetadata(
 
 const patterns = [
   ["Spend tiers", "10% off from $100, 15% off from $200", "Tiered discount with the Cart value condition, all tiers in one campaign"],
-  ["Quantity breaks", "10% off 3 or more of one product, 15% off 6 or more", "Quantity Breaks, counting each cart line separately"],
-  ["Mix and match", "Any 6 of these products, 15% off each", "Quantity Breaks, counting all eligible products together"],
+  ["Quantity breaks", "10% off 3 or more of one product, 15% off 6 or more", "Quantity Breaks, with Each product on its own"],
+  ["Mix and match", "Any 6 of these products, 15% off each", "Quantity Breaks, with All chosen products together"],
   ["Item position", "2nd item 50% off, or 1st item 20% and 2nd item 30% off", "A price-position rule, or Discount each unit by position (percentages, up to 5 positions)"],
   ["Buy X Get Y", "Buy one, get one free", "Buy X Get Y campaign; the free item can be added to the cart automatically"],
   ["Free gift", "A gift over $100, added to the cart", "Gift offer with Auto-add gift to cart and the Gift Auto-Add app embed turned on"],
@@ -43,8 +43,8 @@ export default function ScriptsReplacementPage() {
       description={description}
       category="Promotion operations"
       readingTime="8 min read"
-      reviewed="28 December 2026"
-      reviewedIso="2026-12-28"
+      reviewed="30 December 2026"
+      reviewedIso="2026-12-30"
       published="24 December 2026"
       publishedIso="2026-12-24"
       illustration={guideIllustrations.spendProgressCart}
