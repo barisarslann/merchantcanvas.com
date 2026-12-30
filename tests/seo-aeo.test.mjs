@@ -45,6 +45,7 @@ const PUBLIC_ROUTES = [
   "/apps/multitier-discounts/terms-of-service",
   "/apps/bundlecanvas",
   "/apps/bundlecanvas/privacy-policy",
+  "/apps/bundlecanvas/terms-of-service",
   "/docs",
   DOCS_GUIDE_ROUTE,
   ...BC_GUIDE_ROUTES,
@@ -137,6 +138,7 @@ const LAST_MODIFIED_BY_ROUTE = {
   "/apps/multitier-discounts/terms-of-service": "2026-11-15",
   "/apps/bundlecanvas": "2026-12-30",
   "/apps/bundlecanvas/privacy-policy": "2026-12-30",
+  "/apps/bundlecanvas/terms-of-service": "2026-12-30",
   "/docs": "2026-12-30",
   ...Object.fromEntries(BC_GUIDE_ROUTES.map((route) => [route, "2026-12-30"])),
   [DOCS_GUIDE_ROUTE]: "2026-12-30",
@@ -160,7 +162,7 @@ const LAST_MODIFIED_BY_ROUTE = {
   "/about": "2026-12-27",
   "/contact": "2026-12-27",
   "/privacy": "2026-12-27",
-  "/terms": "2026-12-27",
+  "/terms": "2026-12-30",
 };
 
 async function loadWorker() {

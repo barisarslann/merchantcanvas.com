@@ -31,6 +31,7 @@ test("renders every required public route with metadata", async () => {
     "/apps/multitier-discounts/terms-of-service",
     "/apps/bundlecanvas",
     "/apps/bundlecanvas/privacy-policy",
+    "/apps/bundlecanvas/terms-of-service",
     "/docs",
     "/docs/multitier-discounts",
     "/docs/bundlecanvas",
@@ -227,10 +228,10 @@ test("the withdrawn B2B app is gone from every page and its old address redirect
 });
 
 test("privacy and terms are final texts and the app page links its own policies", async () => {
-  for (const route of ["/privacy", "/terms"]) {
+  for (const [route, date] of [["/privacy", "27 December 2026"], ["/terms", "30 December 2026"]]) {
     const html = await (await render(route)).text();
     assert.doesNotMatch(html, /draft|before launch|legal review|owner must/i, route);
-    assert.match(html, /Last updated: 27 December 2026/, route);
+    assert.ok(html.includes(`Last updated: ${date}`), route);
   }
   const mtdHtml = await (await render("/apps/multitier-discounts")).text();
   const packages = mtdHtml.slice(mtdHtml.indexOf('id="packages"'));

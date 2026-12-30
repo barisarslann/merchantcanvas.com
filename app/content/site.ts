@@ -462,7 +462,10 @@ export const products: Record<Product["slug"], Product> = {
       },
     ],
     guide: { label: "Read the merchant guide", href: "/docs/bundlecanvas" },
-    policies: [{ label: "Privacy policy", href: "/apps/bundlecanvas/privacy-policy" }],
+    policies: [
+      { label: "Privacy policy", href: "/apps/bundlecanvas/privacy-policy" },
+      { label: "Terms of service", href: "/apps/bundlecanvas/terms-of-service" },
+    ],
     plans: [],
     pricingNote:
       "Pricing: to be announced. Plans and prices will be published here and on the Shopify App Store listing before launch.",

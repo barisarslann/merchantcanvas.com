@@ -21,7 +21,7 @@ export default function TermsPage() {
               These terms cover your use of merchantcanvas.com. Installing or
               using one of our Shopify apps is covered by that app’s own terms.
             </p>
-            <span>Last updated: 27 December 2026</span>
+            <span>Last updated: 30 December 2026</span>
           </div>
         </header>
         <div className={`container legal-body ${styles.policyBody}`}>
@@ -72,6 +72,14 @@ export default function TermsPage() {
               </Link>{" "}
               and the{" "}
               <Link href="/apps/multitier-discounts/privacy-policy">
+                privacy policy
+              </Link>
+              . For BundleCanvas, read the{" "}
+              <Link href="/apps/bundlecanvas/terms-of-service">
+                terms of service
+              </Link>{" "}
+              and the{" "}
+              <Link href="/apps/bundlecanvas/privacy-policy">
                 privacy policy
               </Link>
               . If they differ from these website terms, the app’s own terms apply
