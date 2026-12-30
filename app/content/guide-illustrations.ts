@@ -1,9 +1,9 @@
 export const guideIllustrations = {
   quantityBreaks: {
-    src: "/images/shopify-quantity-breaks-guide.png",
+    src: "/images/shopify-quantity-breaks-vs-item-discounts.png",
     width: 1200,
     height: 900,
-    alt: "Quantity breaks count units on one cart line; price-position rules give the second and third eligible units different rewards.",
+    alt: "Quantity breaks give every counted unit the same rate, such as 10% off from 3 units; price-position rules give the second and third items different discounts.",
     caption: "Illustrative campaign mechanics, not an app screenshot or customer result. Eligibility and sorting determine the actual discount.",
   },
   freeGiftCart: {
@@ -28,11 +28,11 @@ export const guideIllustrations = {
     caption: "Real cart in the MultiTier Discounts demo store, not a customer result. Cart Progress shows $26 left to reach the $50 reward.",
   },
   mixAndMatchSetup: {
-    src: "/images/shopify-mix-and-match-discount-setup.jpg",
+    src: "/images/shopify-mix-and-match-quantity-counting.jpg",
     width: 1200,
     height: 900,
-    alt: "Conditions step of a Quantity Breaks campaign with three notebooks selected and Quantity counting set to count them all together.",
-    caption: "Real campaign form in the MultiTier Discounts demo store, not a customer result. The three notebooks count together toward each tier. The form now calls this option All chosen products together.",
+    alt: "Conditions step of a Quantity Breaks campaign with three notebooks selected and Quantity counting set to All chosen products together.",
+    caption: "Real campaign form in the MultiTier Discounts demo store, not a customer result. The three notebooks count together toward each tier.",
   },
   discountsTr: {
     src: "/images/shopify-indirim-rehberi-tr.png",

@@ -122,7 +122,7 @@ const LAST_MODIFIED_BY_ROUTE = {
   "/apps/bundlecanvas": "2026-12-27",
   "/docs": "2026-11-11",
   [DOCS_GUIDE_ROUTE]: "2026-12-30",
-  "/resources": "2026-12-30",
+  "/resources": "2026-12-28",
   "/resources/shopify-quantity-breaks-guide": "2026-12-30",
   [QUANTITY_VIDEO_ROUTE]: "2026-11-06",
   [SECOND_ITEM_ROUTE]: "2026-12-30",

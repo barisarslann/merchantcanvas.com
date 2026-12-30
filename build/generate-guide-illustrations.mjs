@@ -22,12 +22,13 @@ const save=async(name,geometry,labels)=>{
   await sharp(background(geometry)).composite(layers).png({palette:true,compressionLevel:9}).toFile(target);
   console.log(`${name}: 1200x900`);
 };
-await save('shopify-quantity-breaks-guide',
+// public/images is cached for a year, so a changed drawing gets a new file name.
+await save('shopify-quantity-breaks-vs-item-discounts',
   '<rect x="0" y="180" width="1200" height="270" fill="#fff"/><path d="M48 480H1152" stroke="#cfd8ef"/><rect x="48" y="738" width="1104" height="110" rx="12" fill="#164bff"/>',[
     ['Two different discount rules',48,48,58],
     ['Quantity breaks',48,210,54,blue],
-    ['3 × the same eligible SKU',48,300,50],
-    ['Quantity is evaluated on each cart line.',48,382,36],
+    ['3 or more units: 10% off',48,300,50],
+    ['Every counted unit gets the same rate.',48,382,36],
     ['Price positions',48,520,54,blue],
     ['$30 first  ·  $20 second  ·  $10 third',48,610,44],
     ['Second: 30% off   ·   Third: 40% off',48,672,38],
