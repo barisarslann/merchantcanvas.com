@@ -77,6 +77,7 @@ export type Product = {
   plans: Plan[];
   pricingNote: string;
   policies?: { label: string; href: string }[];
+  guide?: { label: string; href: string };
   faq: { question: string; answer: string }[];
   resource?: {
     title: string;
@@ -378,8 +379,8 @@ export const products: Record<Product["slug"], Product> = {
       checkedIso: "2026-12-28",
     },
   },
-  // Claims below are limited to what was tried on a development store. Limits were
-  // compared with BundleCanvas docs/help at ee42a2f on 27 December 2026.
+  // Claims below are limited to what was tried on a development store. They were
+  // compared with BundleCanvas docs/help on 29 December 2026.
   bundlecanvas: {
     slug: "bundlecanvas",
     name: "BundleCanvas",
@@ -447,7 +448,7 @@ export const products: Record<Product["slug"], Product> = {
       {
         title: "Orders your team can pack",
         copy:
-          "Checkout and the order list every product in the box with its own SKU, and stock comes off those products rather than the box product.",
+          "Checkout lists every product in the box, and the order shows each one with its SKU. Stock comes off those products, not off the box product.",
       },
       {
         title: "Know before a box sells out",
@@ -460,6 +461,8 @@ export const products: Record<Product["slug"], Product> = {
           "One button in Settings gives your products back and stops every box. You can also download a file with your box settings.",
       },
     ],
+    guide: { label: "Read the merchant guide", href: "/docs/bundlecanvas" },
+    policies: [{ label: "Privacy policy", href: "/apps/bundlecanvas/privacy-policy" }],
     plans: [],
     pricingNote:
       "Pricing: to be announced. Plans and prices will be published here and on the Shopify App Store listing before launch.",

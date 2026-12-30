@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { products } from "../content/site";
 import { pageMetadata } from "../lib/metadata";
 import styles from "./multitier-discounts/guide.module.css";
 
@@ -24,6 +25,13 @@ export default function DocumentationPage() {
           <p>Follow 17 illustrated sections and 13 tutorials covering first setup, quantity breaks, gifts, storefront widgets, and checkout checks.</p>
           <Link className="button button-primary" href="/docs/multitier-discounts">Open the merchant guide</Link>
           <p>Examples use synthetic Fieldnote Supply products. Test your own theme, qualifying cart, and checkout before launching.</p>
+        </div>
+      </section>
+      <section className="section section-soft">
+        <div className="container narrow">
+          <h2>BundleCanvas</h2>
+          <p>Ten short guides for selling boxes and sets: first setup, theme, orders, stock, gift notes and limits.{products.bundlecanvas.availabilityStatus === "coming-soon" && " BundleCanvas is coming soon and cannot be installed yet."}</p>
+          <Link className="button button-secondary" href="/docs/bundlecanvas">Open the BundleCanvas guide</Link>
         </div>
       </section>
     </main>

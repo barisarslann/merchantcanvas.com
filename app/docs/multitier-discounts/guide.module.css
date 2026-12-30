@@ -13,13 +13,29 @@
 .sidebar ol { margin: 0; padding-left: 28px; list-style: decimal; color: var(--muted); }
 .sidebar li { padding-left: 4px; margin-bottom: 4px; }
 .sidebar a { display: block; padding: 7px 4px; font-size: .9rem; line-height: 1.45; color: var(--ink-soft); }
-.sidebar a[aria-current="location"] { color: var(--interactive-accent); font-weight: 750; text-decoration: underline; text-underline-offset: 4px; }
+.sidebar a[aria-current] { color: var(--interactive-accent); font-weight: 750; text-decoration: underline; text-underline-offset: 4px; }
+.guideGroup { margin-bottom: 24px; }
+.guideGroup > p { margin: 0 0 4px; font-size: .9rem; font-weight: 700; color: var(--ink); }
+.guideGroup ul { margin: 0; padding: 0; list-style: none; }
+.guideGroup li { padding: 0; margin: 0; }
+.guideGroup li ul { margin: 0 0 8px 4px; padding-left: 12px; border-left: 1px solid var(--line); }
+.guideIndex { padding-top: 36px; padding-bottom: 72px; }
+.guideIndex section { margin-bottom: 40px; }
+.guideIndex h2 { margin: 0 0 8px; font-size: 1.35rem; line-height: 1.3; letter-spacing: -.02em; }
+.guideIndex ul { margin: 0; padding: 0; list-style: none; }
+.guideIndex li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 4px 32px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.guideIndex li:last-child { border-bottom: 0; }
+.guideIndex li a { color: var(--interactive-accent); font-weight: 650; text-decoration: underline; text-underline-offset: 4px; }
+.guideIndex li p { margin: 0; color: var(--ink-soft); }
+.guideIndexFooter { margin: 0; color: var(--ink-soft); }
 .mobileContents { display: none; }
 .content { min-width: 0; max-width: 850px; line-height: 1.75; overflow-wrap: anywhere; }
 .content > section { margin-bottom: 48px; padding-bottom: 36px; border-bottom: 1px solid var(--line); scroll-margin-top: 100px; }
 .content h2 { font-size: 1.55rem; line-height: 1.3; letter-spacing: -.02em; margin: 0 0 20px; }
 .content h3 { font-size: 1.15rem; line-height: 1.4; margin: 28px 0 12px; }
+.prose h2 { margin-top: 44px; }
 .prose p { max-width: 75ch; margin: 16px 0; }
+.prose > :first-child { margin-top: 0; }
 .prose ol, .prose ul { padding-left: 24px; margin: 16px 0; }
 .prose ol { list-style: decimal; }
 .prose ul { list-style: disc; }
@@ -61,6 +77,8 @@
   .guideHeader { padding-block: 24px; }
   .guideHeader h1 { font-size: 1.8rem !important; }
   .layout { display: block; padding-top: 24px; }
+  .guideIndex { padding-top: 24px; }
+  .guideIndex li { grid-template-columns: minmax(0, 1fr); }
   .sidebar { position: static; max-height: none; margin-bottom: 32px; overflow: visible; }
   .desktopContents { display: none; }
   .mobileContents { display: block; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; }

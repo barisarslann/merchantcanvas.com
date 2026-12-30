@@ -23,6 +23,20 @@ const LIMIT_ROUTE = "/resources/shopify-automatic-discount-limit";
 const FREE_APPS_ROUTE = "/resources/free-shopify-discount-apps";
 // Guides whose image is a real demo-store screenshot rather than an illustration.
 const REAL_SCREENSHOT_ROUTES = new Set([FREE_GIFT_ROUTE, BXGY_ROUTE, SPEND_ROUTE, MIX_MATCH_ROUTE, SCRIPTS_ROUTE, VS_KITE_ROUTE, VS_DISCOUNTY_ROUTE, SCRIPT_TAGS_ROUTE, FREE_APPS_ROUTE]);
+const BC_GUIDE_ROUTES = [
+  "",
+  "/getting-started",
+  "/box-types",
+  "/add-to-your-theme",
+  "/box-links",
+  "/gift-note",
+  "/orders-and-stock",
+  "/box-watch",
+  "/shopify-flow",
+  "/limits",
+  "/leaving-bundlecanvas",
+].map((page) => `/docs/bundlecanvas${page}`);
+
 const PUBLIC_ROUTES = [
   "/",
   "/apps",
@@ -30,8 +44,10 @@ const PUBLIC_ROUTES = [
   "/apps/multitier-discounts/privacy-policy",
   "/apps/multitier-discounts/terms-of-service",
   "/apps/bundlecanvas",
+  "/apps/bundlecanvas/privacy-policy",
   "/docs",
   DOCS_GUIDE_ROUTE,
+  ...BC_GUIDE_ROUTES,
   "/resources",
   "/resources/shopify-quantity-breaks-guide",
   QUANTITY_VIDEO_ROUTE,
@@ -119,8 +135,10 @@ const LAST_MODIFIED_BY_ROUTE = {
   "/apps/multitier-discounts": "2026-12-30",
   "/apps/multitier-discounts/privacy-policy": "2026-12-30",
   "/apps/multitier-discounts/terms-of-service": "2026-11-15",
-  "/apps/bundlecanvas": "2026-12-27",
-  "/docs": "2026-11-11",
+  "/apps/bundlecanvas": "2026-12-30",
+  "/apps/bundlecanvas/privacy-policy": "2026-12-30",
+  "/docs": "2026-12-30",
+  ...Object.fromEntries(BC_GUIDE_ROUTES.map((route) => [route, "2026-12-30"])),
   [DOCS_GUIDE_ROUTE]: "2026-12-30",
   "/resources": "2026-12-28",
   "/resources/shopify-quantity-breaks-guide": "2026-12-30",

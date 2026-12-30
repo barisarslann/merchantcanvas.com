@@ -161,6 +161,11 @@ export function ProductPage({ product }: { product: Product }) {
                     Read the setup guide and {mtdEducation.tutorialCount} English tutorials
                   </a>
                 )}
+                {product.guide && (
+                  <Link className="text-link" href={product.guide.href}>
+                    {product.guide.label}
+                  </Link>
+                )}
               </div>
               {product.exampleCart ? (
                 <ExampleCart cart={product.exampleCart} />
