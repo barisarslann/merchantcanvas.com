@@ -16,23 +16,23 @@ const BASE = "/apps/multitier-discounts";
 // backups in Cloudflare R2, EU); sections 2, 3, 4 and 6 on 2026-12-27 (daily order totals
 // and the duplicate order check); section 8 on 2026-12-28 (customer redact requests);
 // section 3 on 2026-12-30 (campaign turn-off answers); section 5 on 2026-12-30 (Shopify
-// Sidekick);
+// Sidekick); sections 2 to 6 on 2026-12-31 (optional campaign email alerts);
 // the rest are unchanged.
 const POLICIES = [
   {
     route: `${BASE}/privacy-policy`,
     sibling: `${BASE}/terms-of-service`,
     title: "Privacy Policy",
-    lastUpdated: "December 30, 2026",
+    lastUpdated: "December 31, 2026",
     source: "https://multi-tier-discounts.barisarslan.com.tr/privacy-policy",
     sourceSha256: "65a897e9299e993aa81fff0d476f6bbabcd134f77bb8cf0b5dfce714a4ef195b",
     sections: [
       "67706688fcaaa70077a44a264d51378364d7fba5eb2cf0322b314a203fc706e6",
-      "8c3f98a0f2703dcf20f2b8cbcc36fb4d046b4855ff929f511da6bd97054bc8ec",
-      "d9a2eaed3e41d25103ccac2280b7c7fd8fd503a11ef111a171e7d8eb457ea4a5",
-      "5641d216db5cae2d062c182bf6191b642d8094ae5d2c11336300b29dd22109f1",
-      "67f74a8acb9ae2af11c1b40634aea2413362a4571c6e4e723b33649580438634",
-      "61bdc2316c9dd331cf98eca1fb6f6f8b432b5be538640c1f865ba883039e3d02",
+      "8f403a6f4393439f474566020c1200b37a819753b57b03d733c857cb10544b28",
+      "c2ff19506530d90408ecbc6c9ae1fb29dbe93fae040c4589d97c53a8fd7b3b41",
+      "b0a5b3c650037cebcd8b7d1f98d3b5ef505e01010eb60842f8ad0141311dcc84",
+      "340f81d45ced37281bbd85f0e042302e6612f8bee3b4c8a812832dcca66535ae",
+      "ea20be0f58dcd87ec76f963b999024c8653f6778b491008e01c0642fdc01ef91",
       "77e38a6f37bc76bdc47235e3b9d32df58473b4aefe6664c08a70a7147c8d3627",
       "1a147a585c7f7fbc8d095d6a2d6e961891ef302d6d73de968ba93a587de27c2d",
       "92ce3a07b106b7fd824f09594c3dcc8797bf97c39837cd7cddb2d785177ee11d",
@@ -144,6 +144,14 @@ test("app privacy says what a campaign turn-off answer holds", async () => {
   const text = visibleText(await render(`${BASE}/privacy-policy`));
   assert.match(text, /If you turn off a recently saved campaign, the app may ask why\./);
   assert.match(text, /We do not store free text or customer data\./);
+});
+
+test("app privacy says what optional campaign alerts store and when it is deleted", async () => {
+  const text = visibleText(await render(`${BASE}/privacy-policy`));
+  assert.match(text, /If you never turn them on, we store no email address\./);
+  assert.match(text, /They contain no shopper data, review requests or promotions\./);
+  assert.match(text, /The address is deleted when you turn alerts off, when you uninstall the app, or on a shop deletion request\./);
+  assert.match(text, /An address you don't confirm is deleted after 7 days\./);
 });
 
 test("app privacy says what Shopify Sidekick passes to the app", async () => {
